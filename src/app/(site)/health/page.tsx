@@ -10,6 +10,7 @@ import {
   unreachableByReason,
 } from "@/lib/source-health";
 import { loadSourceHealth } from "@/lib/source-health-loader";
+import { DRIFT_REASON_LABELS, snapshotDrift } from "@/lib/source-drift";
 import { PROGRAMS } from "@/lib/programs-data";
 import { programHref } from "@/lib/rights-packages";
 import { SourceHealthTable, type HealthRow } from "@/components/civic/source-health-table";
@@ -78,6 +79,9 @@ export default function SourceHealthPage() {
   const catalogCount = kindCounts["catalog-source"] ?? 0;
   // Why the unreachable entries failed, counted from this snapshot.
   const unreachableReasons = unreachableByReason(entries);
+  // Links the catalog changed after the snapshot: counted from the data
+  // layer on every render, never typed into this file.
+  const drift = snap ? snapshotDrift(snap) : [];
 
   // Rule verification, counted from the data layer on every render.
   const recordsNeedingReview = PROGRAMS.filter((p) => p.verification.status === "needs-review");
@@ -149,6 +153,41 @@ export default function SourceHealthPage() {
               ))}
               . These come from one request on one network; they are not a verdict on the site.
             </p>
+          ) : null}
+
+          {drift.length > 0 ? (
+            <section className="mt-12" aria-labelledby="drift-heading" data-testid="snapshot-drift">
+              <h2 id="drift-heading" className="text-lg font-semibold text-zinc-50">
+                Changed in the catalog since this snapshot ({drift.length})
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
+                The snapshot records what was requested on {fmtDate(snap.generatedAt)} and is kept
+                as it was written. A link the catalog changed after that date is listed here with
+                the change; its result appears in the next snapshot.
+              </p>
+              <ul className="mt-4 space-y-2">
+                {drift.map((d) => (
+                  <li key={d.id} className="rounded-xl border border-cf-line bg-cf-raised p-4 text-sm" data-drift-id={d.id}>
+                    <span className="font-medium text-zinc-100">{d.title}</span>
+                    <span className="text-zinc-500"> · {d.reasons.map((r) => DRIFT_REASON_LABELS[r]).join("; ")}</span>
+                    {d.snapshotUrl && d.currentUrl && d.snapshotUrl !== d.currentUrl ? (
+                      <span className="mt-2 block font-mono text-xs leading-relaxed text-zinc-500">
+                        checked then: <span className="text-zinc-400">{d.snapshotUrl}</span>
+                        <br />
+                        linked now:{" "}
+                        <a href={d.currentUrl} target="_blank" rel="noopener noreferrer" className="text-cf-cyan hover:underline">
+                          {d.currentUrl}
+                        </a>{" "}
+                        (not in this snapshot)
+                      </span>
+                    ) : null}
+                    {d.currentCheckedAt ? (
+                      <span className="mt-1 block text-xs text-zinc-500">record verified again on {d.currentCheckedAt}</span>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </section>
           ) : null}
 
           <section className="mt-12" aria-labelledby="review-heading">

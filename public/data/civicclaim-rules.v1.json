@@ -10,7 +10,7 @@
     "jurisdictions": 28,
     "regions": 7
   },
-  "dataHash": "sha256:9f759448c119f42612d355b73f8234077461e57496100779146f62dbd1df7d98",
+  "dataHash": "sha256:703e1dfde0f22282a470f5b0d0466eb01838a486e7cd083450f81db1225dd93e",
   "rules": [
     {
       "id": "ae-social-welfare",
@@ -925,7 +925,7 @@
       "category": "benefit",
       "agency": "Familienkasse (Federal Employment Agency)",
       "summary": "Monthly payment from the German state for every child, paid until 18 (or 25 if in education).",
-      "sourceUrl": "https://www.familien-wegweiser.de/",
+      "sourceUrl": "https://www.arbeitsagentur.de/news/kindergeld-steigt-2026",
       "applyUrl": "https://www.arbeitsagentur.de/familie-und-kinder/kindergeld",
       "officialQuote": {
         "text": "€259 per child per month from 1 January 2026; €255 per child per month in 2025. Apply in writing; retroactive payment limited to 6 months",

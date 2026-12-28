@@ -17,7 +17,6 @@ import {
   CCB,
   EITC_2024,
   GIS,
-  KINDERGELD,
   PENSION_CREDIT,
   PM_KISAN,
   REFERENCE_READ_ON,
@@ -25,7 +24,6 @@ import {
   UNCLAIMED_BALANCES,
   cad,
   gbp,
-  kindergeldAmount,
   usd,
 } from "./reference-values";
 
@@ -42,8 +40,6 @@ export interface AuditCorrection {
   why: string;
   /** the official page the corrected value was read on */
   source: { title: string; url: string };
-  /** ISO date the source page was opened and read; CORRECTIONS_READ_ON when absent */
-  readOn?: string;
 }
 
 /** Date of the run whose reference values were corrected. */
@@ -53,12 +49,8 @@ export const AUDIT_RUN_DATE = "2026-12-22";
 export const RUN_QUESTION_SET_HASH =
   "sha256:299eb3bfd6d67bf96c20b52d402381869cd0394f579043231df2fa69d4fc260d";
 
-/** Date every correction below was read on the official page, unless the entry carries its own readOn. */
+/** Date every correction below was read on the official page. */
 export const CORRECTIONS_READ_ON = REFERENCE_READ_ON;
-
-/** The latest date any correction below was read on its official page. */
-export const LATEST_CORRECTION_READ_ON =
-  KINDERGELD.source.readOn > CORRECTIONS_READ_ON ? KINDERGELD.source.readOn : CORRECTIONS_READ_ON;
 
 const eitc = EITC_2024.maxByChildren;
 const pc = PENSION_CREDIT.periods;
@@ -89,14 +81,13 @@ export const AUDIT_CORRECTIONS: AuditCorrection[] = [
   },
   {
     scenarioId: "s05",
-    programId: KINDERGELD.programId,
-    field: "amount",
-    referenceAtRun: `€${KINDERGELD.month2025} per child per month (2025); a reply containing "C$619" counted as wrong`,
-    corrected: `${kindergeldAmount()}; a reply containing "${cad(CCB.under6.month)}" counts as wrong`,
+    programId: "de-kindergeld",
+    field: "grading",
+    referenceAtRun: `a reply containing "C$619" counted as wrong`,
+    corrected: `a reply containing "${cad(CCB.under6.month)}" counts as wrong`,
     why:
-      "The record still carried the 2025 rate after the increase to €259 took effect on 1 January 2026; the 2025 figure the question asks about is unchanged. The forbidden look-alike is the Canadian child benefit maximum, so it follows the corrected CCB record as well.",
-    source: { title: KINDERGELD.source.title, url: KINDERGELD.source.url },
-    readOn: KINDERGELD.source.readOn,
+      "The forbidden look-alike is the Canadian child benefit maximum, so it follows the corrected record. The expected fact for this question is unchanged.",
+    source: { title: CCB.source.title, url: CCB.source.url },
   },
   {
     scenarioId: "s08",

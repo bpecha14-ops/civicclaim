@@ -46,14 +46,17 @@ and B2B class-action settlements.
   maintenance and a history of rule updates on
   [`/for-organizations`](https://civicclaim.tech/for-organizations);
   access to the checker never depends on it.
-- **AI duo** — Goldie, a golden coin who roams the site as the live
+- **AI guide** — ARIA, a golden coin who roams the site as the live
   guide: she watches which section you are reading and drops contextual
-  tips. Clicking Goldie opens the chat with a pre-filled question. The
-  chat itself lives behind a quiet AI-spark button in the bottom-right
-  corner and answers questions about unclaimed money in any language.
-  The backend is provider-neutral: any OpenAI-compatible US/EU
-  zero-data-retention endpoint (`OPENAI_API_KEY`/`OPENAI_BASE_URL`/
-  `OPENAI_MODEL`); the chat stores nothing.
+  tips. Clicking ARIA opens the chat with a pre-filled question about that
+  section. The chat itself lives behind a quiet AI-spark button in the
+  bottom-right corner, tells you before you send that typed text goes to
+  the AI provider, and answers questions about unclaimed money in any
+  language. It is optional and separate from the deterministic matching,
+  widget and eligibility checker. The backend is provider-neutral: any
+  OpenAI-compatible endpoint (`OPENAI_API_KEY`/`OPENAI_BASE_URL`/
+  `OPENAI_MODEL`); the application stores no conversation, and what the
+  provider retains follows the provider's terms.
 - **Languages** — the interface ships in English (source of truth) with
   a machine-translated Russian beta (labeled as such in the footer;
   other locales fall back to English per-key). The AI guide answers in

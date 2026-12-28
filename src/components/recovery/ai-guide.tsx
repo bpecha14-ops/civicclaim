@@ -525,7 +525,7 @@ export function AiGuide() {
           onPointerUp={onCoinPointerUp}
           onPointerCancel={onCoinPointerUp}
           aria-label={t("guide.avatarLabel")}
-          title={t("guide.askGoldie")}
+          title={t("guide.askARIA")}
           animate={
             reduceMotion
               ? { left: 0 }

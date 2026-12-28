@@ -49,18 +49,31 @@ export default function PrivacyPage() {
 
         <section>
           <h2 className="text-lg font-semibold text-zinc-50">
-            The AI guide (Goldie)
+            The AI guide (ARIA)
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            When you type a message to Goldie, that text is sent to the
-            configured model provider (an OpenAI-compatible US/EU endpoint
-            with a zero-data-retention configuration) solely to generate a
-            reply — the wizard never does this, only the chat. We never
-            send your name, files or eligibility answers, because the chat
-            never has them. Conversations are not stored by CivicClaim
-            after the reply is generated, are not used for training, and
-            the guide is constrained to explain already-verified text. Any
-            machine-translated content is labeled as such in the interface.
+            ARIA is an optional chat, separate from the matching engine, the
+            widget and the public eligibility checker, which use no AI model
+            at all. The chat runs only when you open it and press Send. The
+            panel tells you before you send: the text you type, together with
+            the latest messages of that conversation, is transmitted to the
+            external AI provider configured for CivicClaim — an
+            OpenAI-compatible endpoint, or a fallback provider in preview
+            environments — to generate a reply. Do not type names, file
+            numbers, account details or other personal data into the chat.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            CivicClaim&apos;s own code does not write the conversation to a
+            database or a log. While a reply is generated the message text is
+            held in the server&apos;s memory, together with a short-lived
+            in-memory count of requests per network address that limits the
+            chat to twelve requests a minute. What the provider retains is
+            governed by the provider&apos;s own terms and configuration, not by
+            CivicClaim. The eligibility check never sends anything: its
+            answers stay in your browser and are never read by the chat. The
+            only text placed into the chat for you is a fixed question about
+            the section you are reading. Any machine-translated content is
+            labeled as such in the interface.
           </p>
         </section>
 

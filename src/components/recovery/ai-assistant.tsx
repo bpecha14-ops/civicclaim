@@ -256,7 +256,7 @@ export function AiAssistant() {
                   {t("assistant.online")}
                   <span className="text-zinc-600">·</span>
                   <span className="font-mono text-[10px] text-zinc-500">
-                    AI guide · zero retention
+                    {t("assistant.privacyTag")}
                   </span>
                   <a
                     href="/method#ai"
@@ -376,6 +376,13 @@ export function AiAssistant() {
 
             {/* Input */}
             <div className="border-t border-amber-400/15 p-3">
+              {/* Shown before any message can be sent. */}
+              <p
+                className="mb-2 rounded-lg border border-amber-400/20 bg-amber-400/5 px-2.5 py-2 text-[11px] leading-relaxed text-zinc-400"
+                data-testid="assistant-disclosure"
+              >
+                {t("assistant.disclosure")}
+              </p>
               <div className="flex items-end gap-2">
                 <Textarea
                   ref={inputRef}

@@ -12,17 +12,17 @@ import { WORLD_COUNTRIES, WORLD_VERIFIED_USD_B } from "@/lib/world-registry";
  * The system prompt is built from the live programs database so the guide
  * never drifts from what the site actually shows.
  *
- * PROVIDER ABSTRACTION (data-residency friendly):
+ * PROVIDER ABSTRACTION:
  *   1. OPENAI_API_KEY (+ optional OPENAI_BASE_URL, OPENAI_MODEL) — any
- *      OpenAI-compatible endpoint: OpenAI, Azure OpenAI (US/EU regions),
- *      Groq, Together, vLLM… Point the base URL at a US/EU
- *      zero-data-retention deployment and chat text never leaves that
- *      jurisdiction.
+ *      OpenAI-compatible endpoint: OpenAI, Azure OpenAI, Groq, Together,
+ *      vLLM… Choose the provider and region; where chat text is processed
+ *      and how long it is kept there follows that provider's configuration
+ *      and terms, which CivicClaim does not control or verify.
  *   2. ZAI_BASE_URL + ZAI_API_KEY (or .z-ai-config) — sandbox fallback.
  *   3. null — no provider configured; the route degrades gracefully and
  *      the deterministic tools keep working without any LLM.
- * Only the typed chat text is sent to the configured provider; it is
- * never stored by CivicClaim (see /privacy).
+ * Only the typed chat text (the last twelve messages) is sent to the
+ * configured provider. This route stores no conversation: see /privacy.
  */
 
 const MessageSchema = z.object({
@@ -74,8 +74,7 @@ interface ProviderState {
 
 const globalForAI = globalThis as unknown as { ARIAProvider?: ProviderState };
 
-/** Minimal OpenAI-compatible client over fetch — works with any
- *  US/EU zero-data-retention endpoint (OpenAI, Azure OpenAI, gateways). */
+/** Minimal OpenAI-compatible client over fetch — works with any compatible endpoint (OpenAI, Azure OpenAI, gateways). */
 function makeOpenAIClient(baseUrl: string, apiKey: string, model: string): ChatClient {
   const root = baseUrl.replace(/\/+$/, "");
   return {
@@ -126,8 +125,8 @@ async function resolveProvider(): Promise<ProviderState> {
   if (state && state.ready !== null) return state;
   state = { client: null, ready: null, label: null };
 
-  // 1. OpenAI-compatible production endpoint (preferred: US/EU,
-  //    zero-data-retention configurable per provider contract).
+  // 1. OpenAI-compatible endpoint. Retention and processing location
+  //    follow the provider's configuration and terms.
   const openaiKey = process.env.OPENAI_API_KEY;
   if (openaiKey) {
     const baseUrl = process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1";
@@ -293,7 +292,8 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ reply: reply.trim() });
   } catch (err) {
-    console.error("ai-chat failed:", err);
+    // Log the failure's type only: never the request, the chat text or the provider's response body.
+    console.error("ai-chat failed:", err instanceof Error ? err.name : "Error");
     return NextResponse.json(
       { error: "ARIA hit a snag — please try again in a moment." },
       { status: 500 }

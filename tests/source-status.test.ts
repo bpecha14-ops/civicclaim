@@ -9,6 +9,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { join } from "node:path";
@@ -37,8 +38,7 @@ import {
 import { loadSourceHealth } from "@/lib/source-health-loader";
 import { PROGRAMS } from "@/lib/programs-data";
 import { WORLD_COUNTRIES } from "@/lib/world-registry";
-import { DATA_SOURCES } from "@/lib/data-sources";
-import { programHref } from "@/lib/rights-packages";
+import { currentLinks, snapshotDrift } from "@/lib/source-drift";
 
 const root = join(process.cwd());
 
@@ -487,24 +487,75 @@ describe("committed snapshot matches the data layer it came from", () => {
     }
   });
 
-  it("covers exactly the links the data layer ships today, under the same ids", () => {
-    const expected = new Map<string, string>();
-    for (const p of PROGRAMS) {
-      expected.set(`program:${p.id}:source`, p.sourceUrl);
-      expected.set(`program:${p.id}:apply`, p.applyUrl);
-    }
-    for (const c of WORLD_COUNTRIES) for (const s of c.sources ?? []) expected.set(`registry:${c.code}:${s.id}`, s.url);
-    for (const s of DATA_SOURCES) expected.set(`catalog:${s.id}`, s.url);
-    expect(new Set(snap!.entries.map((e) => e.id))).toEqual(new Set(expected.keys()));
-    for (const e of snap!.entries) expect(e.url, e.id).toBe(expected.get(e.id));
+  it("is a historical record: the tool's own output, byte-for-byte as committed for its date", () => {
+    const bytes = readFileSync(join(root, "data/source-health.json"), "utf8");
+    // written by scripts/check-sources.mjs and never re-formatted or re-ordered by hand
+    expect(bytes).toBe(`${JSON.stringify(JSON.parse(bytes), null, 2)}\n`);
+    // A catalog edit after a snapshot never rewrites the snapshot. The
+    // snapshot of 26 December is pinned by the hash of its exact bytes; a
+    // later scheduled run writes a new snapshot with its own date.
+    const pinned: Record<string, string> = {
+      "2026-12-26T06:43:30.848Z": "8b7eca60e420fd68215c7b2de69be84e89b5ada95f55bbcaa5b563a2a95ef9a2",
+    };
+    const pin = pinned[JSON.parse(bytes).generatedAt];
+    if (pin) expect(createHash("sha256").update(bytes).digest("hex")).toBe(pin);
+  });
+
+  it("covers every link as the data layer shipped it on the snapshot date and lists its drift from today explicitly", () => {
+    const links = currentLinks();
+    const drift = snapshotDrift(snap!, links);
+    // The only differences between the 26 December snapshot and the data
+    // layer of 28 December are the Kindergeld record: its source page (the
+    // amount is read on the Federal Employment Agency page) and the date it
+    // was verified again. Anything else is an unlisted edit.
+    expect(drift).toEqual([
+      {
+        id: "program:de-kindergeld:source",
+        title: expect.stringContaining("Kindergeld"),
+        reasons: ["url", "rechecked"],
+        snapshotUrl: "https://www.familien-wegweiser.de/",
+        currentUrl: "https://www.arbeitsagentur.de/news/kindergeld-steigt-2026",
+        snapshotCheckedAt: "2026-12-11",
+        currentCheckedAt: "2026-12-28",
+      },
+      {
+        id: "program:de-kindergeld:apply",
+        title: expect.stringContaining("Kindergeld"),
+        reasons: ["rechecked"],
+        snapshotUrl: "https://www.arbeitsagentur.de/familie-und-kinder/kindergeld",
+        currentUrl: "https://www.arbeitsagentur.de/familie-und-kinder/kindergeld",
+        snapshotCheckedAt: "2026-12-11",
+        currentCheckedAt: "2026-12-28",
+      },
+    ]);
+    // Every other entry still describes the link it was asked about, under
+    // the same id, address, record path and verification date.
+    const drifted = new Set(drift.map((d) => d.id));
     for (const e of snap!.entries) {
+      if (drifted.has(e.id)) continue;
+      const cur = links.get(e.id);
+      expect(cur, e.id).toBeDefined();
+      expect(e.url, e.id).toBe(cur!.url);
       if (e.kind === "program-source" || e.kind === "program-apply") {
-        const p = PROGRAMS.find((x) => x.id === e.id.split(":")[1]);
-        expect(e.programPath, e.id).toBe(programHref(p!));
-        expect(e.checkedAt, e.id).toBe(p!.verification.lastChecked);
+        expect(e.programPath, e.id).toBe(cur!.programPath);
+        expect(e.checkedAt, e.id).toBe(cur!.checkedAt);
       } else {
         expect(e.checkedAt, e.id).toBeNull();
       }
+    }
+    expect(new Set(snap!.entries.map((e) => e.id))).toEqual(new Set(links.keys()));
+  });
+
+  it("a record that drifted was verified after the snapshot, and the snapshot entry stays as it was", () => {
+    const snapshotDate = snap!.generatedAt.slice(0, 10);
+    for (const d of snapshotDrift(snap!)) {
+      const p = PROGRAMS.find((x) => d.id === `program:${x.id}:source` || d.id === `program:${x.id}:apply`);
+      if (!p) continue;
+      expect(p.verification.status, d.id).toBe("verified");
+      expect(p.verification.lastChecked > snapshotDate, d.id).toBe(true);
+      const entry = snap!.entries.find((e) => e.id === d.id)!;
+      expect(entry.url, d.id).toBe(d.snapshotUrl);
+      expect(entry.checkedAt, d.id).toBe(d.snapshotCheckedAt);
     }
   });
 

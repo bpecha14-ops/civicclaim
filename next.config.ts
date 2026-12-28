@@ -107,6 +107,30 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // The review worksheet is a self-contained page: inline script and
+        // style only, no connection to any server, no framing, no form.
+        // A later entry overrides the defaults above for /review only.
+        source: "/review",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex" },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'none'",
+              "script-src 'unsafe-inline'",
+              "style-src 'unsafe-inline'",
+              "img-src 'none'",
+              "font-src 'none'",
+              "connect-src 'none'",
+              "frame-ancestors 'none'",
+              "base-uri 'none'",
+              "form-action 'none'",
+            ].join("; "),
+          },
+        ],
+      },
     ];
   },
 };

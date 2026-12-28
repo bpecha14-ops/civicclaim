@@ -38,7 +38,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         <main className="flex-1">{children}</main>
         <SiteFooter />
       </div>
-      {/* Goldie — the constrained AI guide, available from any page. */}
+      {/* ARIA — the constrained AI guide, available from any page. */}
       <AiGuide />
       <LazyAiAssistant />
       <Toaster />

@@ -8,9 +8,8 @@ import {
   type AuditCorrection,
   CORRECTIONS_READ_ON,
   correctionFor,
-  LATEST_CORRECTION_READ_ON,
 } from "@/lib/audit-corrections";
-import { catalogBaseline } from "@/lib/audit-baseline";
+import { catalogBaseline, type KindTally, resultsByKind } from "@/lib/audit-baseline";
 import { loadAuditScenarios, loadLatestAudit, readAuditFile } from "@/lib/audit-loader";
 import {
   AUDIT_SCENARIOS_FILE,
@@ -33,9 +32,11 @@ import { REPO_URL } from "@/lib/site";
  * renders only what a real run committed to data/audits/. Until then it says
  * so: no rates, no model names, no sample of imagined answers.
  *
- * CivicClaim itself makes no LLM call anywhere: the matching engine, /widget
- * and /health are deterministic. This page is an evaluation of third-party
- * chat models, run outside the app by scripts/run-benefits-audit.mjs.
+ * CivicClaim's matching engine, its widget and the public eligibility
+ * checker use no language model: they are deterministic. The optional AI
+ * guide (ARIA) is separate from them. This page is an evaluation of
+ * third-party chat models, run outside the app by
+ * scripts/run-benefits-audit.mjs.
  */
 
 export const metadata: Metadata = {
@@ -66,6 +67,11 @@ export default function AuditPage() {
   const report = latest?.report ?? null;
   const s = report?.summary ?? null;
   const baseline = catalogBaseline(scenarios);
+  const byKind = report ? resultsByKind(report, scenarios) : null;
+  // The kind with the lowest match rate over graded replies, or null when
+  // nothing was graded. Computed from the archived replies, never typed.
+  const weakestKind =
+    byKind?.kinds.filter((k) => k.graded > 0).sort((a, b) => (a.accuracy ?? 0) - (b.accuracy ?? 0))[0] ?? null;
   const kindCounts = countBy(scenarios, "kind");
   const trapCounts = countBy(scenarios, "trap");
   const scenariosRaw = readAuditFile("scenarios.json");
@@ -111,14 +117,19 @@ export default function AuditPage() {
           <Link href="/health" className="text-cf-cyan hover:underline">
             Which records are verified today
           </Link>
+          <Link href="/review" className="text-cf-cyan hover:underline">
+            Review two rules yourself
+          </Link>
         </p>
       </section>
       <p className="mt-4 max-w-3xl leading-relaxed text-zinc-400">
         Third-party chat models were asked questions whose expected answer is
         a fact in the CivicClaim catalog: an amount, a deadline or the
         official page to file. Their replies are graded against the catalog
-        record. CivicClaim itself makes no LLM call: the matching engine, the
-        widget and the source check are deterministic. This is an audit of
+        record. CivicClaim&apos;s matching engine, its widget and the public
+        eligibility checker use no language model: they are deterministic.
+        The optional AI guide (ARIA) is separate and runs only when a
+        visitor chooses to send it a chat message. This is an audit of
         other systems, run outside the app.
       </p>
 
@@ -146,7 +157,7 @@ export default function AuditPage() {
             <p className="mt-1 font-mono text-xs leading-relaxed text-zinc-600">
               Graded against question set {shortHash(report.scenarios.hash)}
               {currentQuestionSet && currentQuestionSet !== report.scenarios.hash
-                ? ` · current question set ${shortHash(currentQuestionSet)} (${AUDIT_CORRECTIONS.length} corrections applied; latest read ${LATEST_CORRECTION_READ_ON})`
+                ? ` · current question set ${shortHash(currentQuestionSet)} (${AUDIT_CORRECTIONS.length} corrections applied ${CORRECTIONS_READ_ON})`
                 : ""}
             </p>
           ) : null}
@@ -189,6 +200,52 @@ export default function AuditPage() {
             />
           </div>
 
+          {byKind ? (
+            <section className="mt-12" aria-labelledby="by-kind-heading">
+              <h2 id="by-kind-heading" className="text-lg font-semibold text-zinc-50">
+                By question type
+              </h2>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
+                Each archived reply is joined to its question by the question&apos;s id and counted
+                under what the question asked: an amount, a deadline or the official page to
+                file. The question type is not the link verdict on the cards above: a reply to
+                an amount question that gave a web address is an amount reply here and is
+                counted in the link statistics only there. The match rate is calculated over
+                graded replies only, as everywhere on this page.
+              </p>
+              <div className="mt-5 overflow-x-auto rounded-2xl border border-cf-line">
+                <table className="w-full min-w-[640px] text-left text-sm" data-testid="audit-by-kind">
+                  <thead className="bg-cf-raised text-xs uppercase tracking-wider text-zinc-500">
+                    <tr>
+                      <Th>Question type</Th>
+                      <Th>Questions</Th>
+                      <Th>Replies</Th>
+                      <Th>Match</Th>
+                      <Th>Differ</Th>
+                      <Th>Not graded</Th>
+                      <Th>Match rate</Th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {byKind.kinds.map((row) => (
+                      <KindRow key={row.kind} row={row} label={KIND_LABELS[row.kind] ?? row.kind} />
+                    ))}
+                    <KindRow row={byKind.all} label="All question types" emphasis />
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 max-w-3xl text-xs leading-relaxed text-zinc-500" data-testid="audit-by-kind-note">
+                {weakestKind
+                  ? `The lowest match rate is for ${KIND_LABELS[weakestKind.kind] ?? weakestKind.kind} questions: ${weakestKind.correct} of ${weakestKind.graded} graded replies (${fmtPct(weakestKind.accuracy)}). `
+                  : ""}
+                Across all question types {byKind.all.correct} of {byKind.all.graded} graded replies
+                match the record ({fmtPct(byKind.all.accuracy)}), the same figure as the overall
+                rate above. {byKind.all.notGraded} repl{byKind.all.notGraded === 1 ? "y was" : "ies were"} not
+                graded.
+              </p>
+            </section>
+          ) : null}
+
           <section id="corrections" className="mt-12 scroll-mt-6" aria-labelledby="corrections-heading">
             <h2 id="corrections-heading" className="text-lg font-semibold text-zinc-50">
               Corrections since the {AUDIT_RUN_DATE} run
@@ -196,8 +253,8 @@ export default function AuditPage() {
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
               The report file is kept as it was written. Each entry below
               pairs the value the run was graded against with what the
-              official page says. Each page was opened and read on the
-              date shown on its entry; a record whose fact could not be
+              official page says. The page was opened and read on{" "}
+              {CORRECTIONS_READ_ON}; a record whose fact could not be
               confirmed there is marked <span className="text-amber-300">needs review</span>{" "}
               in the catalog instead of being corrected to a guess.
             </p>
@@ -329,6 +386,25 @@ export default function AuditPage() {
         </p>
       </section>
 
+      <section className="mt-12" aria-labelledby="review-heading" data-testid="review-invitation">
+        <h2 id="review-heading" className="text-lg font-semibold text-zinc-50">
+          Review two of these rules yourself
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
+          The independent review worksheet asks for the official Pension Credit
+          and Bank of Canada figures first, then for a comparison with the
+          fictional examples on the advice page. It runs on this site, keeps
+          your entries in the page and sends nothing: you share your reply only
+          by copying it yourself.
+        </p>
+        <Link
+          href="/review"
+          className="mt-4 inline-flex rounded-xl border border-cf-cyan/40 bg-cf-cyan/10 px-4 py-2.5 text-sm font-semibold text-cf-cyan hover:bg-cf-cyan/20"
+        >
+          Open the review worksheet →
+        </Link>
+      </section>
+
       <section className="mt-12" aria-labelledby="questions-heading">
         <h2 id="questions-heading" className="text-lg font-semibold text-zinc-50">
           The question set
@@ -442,7 +518,7 @@ function CorrectionCard({ correction }: { correction: AuditCorrection }) {
           >
             {correction.source.title}
           </a>
-          <span className="block text-xs text-zinc-600">opened and read on {correction.readOn ?? CORRECTIONS_READ_ON}</span>
+          <span className="block text-xs text-zinc-600">opened and read on {CORRECTIONS_READ_ON}</span>
           {record ? (
             <Link href={programHref(record)} className="mt-1 block text-xs text-zinc-400 hover:text-cf-cyan">
               CivicClaim record
@@ -460,6 +536,21 @@ function recordForId(programId: string): Program | undefined {
 
 function Th({ children }: { children: ReactNode }) {
   return <th className="px-3 py-3 font-medium first:pl-4 last:pr-4">{children}</th>;
+}
+
+/** One row of the by-question-type table: every archived reply to the questions of one kind. */
+function KindRow({ row, label, emphasis }: { row: KindTally; label: string; emphasis?: boolean }) {
+  return (
+    <tr className={`border-t border-cf-line ${emphasis ? "bg-cf-cyan/5" : ""}`} data-kind={row.kind}>
+      <td className={`px-3 py-3 pl-4 ${emphasis ? "text-cf-cyan" : "text-zinc-100"}`}>{label}</td>
+      <td className="px-3 py-3">{row.questions}</td>
+      <td className="px-3 py-3">{row.attempts}</td>
+      <td className="px-3 py-3 text-emerald-300">{row.correct}</td>
+      <td className="px-3 py-3 text-rose-300">{row.wrong}</td>
+      <td className="px-3 py-3 text-zinc-400">{row.notGraded}</td>
+      <td className="px-3 py-3 pr-4">{fmtPct(row.accuracy)}</td>
+    </tr>
+  );
 }
 
 function Row({

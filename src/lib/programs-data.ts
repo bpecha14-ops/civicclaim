@@ -17,6 +17,7 @@ import {
   ccbAmount,
   eitcAmount,
   gisAmount,
+  KINDERGELD,
   kindergeldAmount,
   pensionCreditAmount,
   pmKisanDeadlines,
@@ -877,7 +878,9 @@ export const PROGRAMS: Program[] = [
     summary:
       "Monthly payment from the German state for every child, paid until 18 (or 25 if in education).",
     agency: "Familienkasse (Federal Employment Agency)",
-    sourceUrl: "https://www.familien-wegweiser.de/",
+    // The official page the amount was read on; the application link below
+    // stays the Familienkasse page.
+    sourceUrl: KINDERGELD.source.url,
     applyUrl: "https://www.arbeitsagentur.de/familie-und-kinder/kindergeld",
     amount: kindergeldAmount(),
     deadlines: "Apply in writing; retroactive payment limited to 6 months",

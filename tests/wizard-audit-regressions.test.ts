@@ -33,6 +33,7 @@ import {
   REFERENCE_READ_ON,
   RURAL_EMPLOYMENT,
   UNCLAIMED_BALANCES,
+  cad,
   ccbAmount,
   eitcAmount,
   gisAmount,
@@ -45,10 +46,10 @@ import {
 import {
   AUDIT_CORRECTIONS,
   CORRECTIONS_READ_ON,
-  LATEST_CORRECTION_READ_ON,
   RUN_QUESTION_SET_HASH,
   correctionFor,
 } from "@/lib/audit-corrections";
+import { catalogAnswers } from "@/lib/audit-baseline";
 import { loadAuditScenarios } from "@/lib/audit-loader";
 import { loadRulePack } from "@/lib/rule-pack";
 import {
@@ -268,7 +269,7 @@ describe("corrected reference values (read on official pages)", () => {
     expect(getProgram("in-mgnrega")!.deadlines).toContain("within 15 days");
   });
 
-  it("Kindergeld: €259 from 1 January 2026, with the 2025 rate kept for the 2025 question", () => {
+  it("Kindergeld: the catalog shows EUR 259 from 2026 and EUR 255 for 2025; the audit question keeps its own expectation", () => {
     const text = kindergeldAmount();
     expect(text).toBe("€259 per child per month from 1 January 2026; €255 per child per month in 2025");
     expect(KINDERGELD.appliesFrom).toBe("2026-01-01");
@@ -279,21 +280,34 @@ describe("corrected reference values (read on official pages)", () => {
     expect(record.amount).toBe(text);
     expect(record.verification.status).toBe("verified");
     expect(record.verification.lastChecked).toBe(KINDERGELD.source.readOn);
-    // The 2025 question still finds its figure in the record, and the
-    // scenario's recorded fact is the record's own field.
+    // The record's source is the page the amount was read on; the
+    // application link stays the Familienkasse page.
+    expect(record.sourceUrl).toBe(KINDERGELD.source.url);
+    expect(record.applyUrl).toBe("https://www.arbeitsagentur.de/familie-und-kinder/kindergeld");
+    // The audit question asks about 2025 and expects the 2025 rate, as it
+    // did when the run was graded.
     const s05 = loadAuditScenarios()!.find((s) => s.id === "s05")!;
+    expect(s05.question).toMatch(/per child per month in 2025\?$/);
+    expect(s05.expects).toEqual([["255", "€255"]]);
+    expect(s05.forbids).toEqual([["C$679.75"], ["Canada Child Benefit"]]);
+    // Validation is not weakened: the recorded fact is the record's own
+    // field, and the record answers the 2025 question with its own text.
     expect(s05.recordFact).toBe(text);
     for (const group of s05.expects) expect(group.some((g) => text.includes(g))).toBe(true);
+    expect(catalogAnswers(s05)).toBe(true);
     // The Canadian look-alike question forbids both German rates.
     const s04 = loadAuditScenarios()!.find((s) => s.id === "s04")!;
     expect(s04.forbids).toContainEqual(["€255"]);
     expect(s04.forbids).toContainEqual(["€259"]);
-    // The correction keeps the value the run was graded against.
+    // s05 is a grading correction, as read on 26 December: the expected
+    // fact (EUR 255 for 2025) was and is right; only the forbidden
+    // look-alike followed the corrected Canadian record.
     const correction = correctionFor("s05")!;
-    expect(correction.field).toBe("amount");
-    expect(correction.referenceAtRun).toContain("€255 per child per month (2025)");
-    expect(correction.corrected.startsWith(text)).toBe(true);
-    expect(correction.readOn).toBe(KINDERGELD.source.readOn);
+    expect(correction.field).toBe("grading");
+    expect(correction.referenceAtRun).toBe('a reply containing "C$619" counted as wrong');
+    expect(correction.corrected).toBe(`a reply containing "${cad(CCB.under6.month)}" counts as wrong`);
+    expect(correction.source.url).toBe(CCB.source.url);
+    expect(correction).not.toHaveProperty("readOn");
   });
 
   it("every record is either verified or needs review with a reason", () => {
@@ -353,7 +367,19 @@ describe("/audit and /health state what the numbers mean", () => {
     expect([s.urlOfficial, s.urlSameHost]).toEqual([18, 16]);
     expect(report.scenarios.count).toBe(20);
     expect(report.models.map((m: { model: string }) => m.model)).toEqual(["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]);
-    expect(LATEST_CORRECTION_READ_ON >= CORRECTIONS_READ_ON).toBe(true);
+    // The December 26 read of the official pages: six reference corrections
+    // and two grading corrections, all dated together.
+    expect(CORRECTIONS_READ_ON).toBe("2026-12-26");
+    expect(AUDIT_CORRECTIONS.filter((c) => c.field !== "grading").map((c) => c.scenarioId)).toEqual([
+      "s01",
+      "s04",
+      "s08",
+      "s14",
+      "s17",
+      "s20",
+    ]);
+    expect(AUDIT_CORRECTIONS.filter((c) => c.field === "grading").map((c) => c.scenarioId)).toEqual(["s05", "s09"]);
+    expect(AUDIT_CORRECTIONS.every((c) => !("readOn" in c))).toBe(true);
   });
 
   it("nothing was imported into the audit archive: the twelve external cases are not run", () => {
@@ -374,12 +400,7 @@ describe("/audit and /health state what the numbers mean", () => {
       expect(correctionFor(c.scenarioId)).toBe(c);
       expect(c.referenceAtRun.length).toBeGreaterThan(10);
       expect(c.corrected.length).toBeGreaterThan(10);
-      expect(c.source.url).toMatch(/^https:\/\/(www\.)?(gov\.uk|canada\.ca|irs\.gov|pib\.gov\.in|arbeitsagentur\.de)\//);
-      // A page read after the first batch carries its own, never earlier, date.
-      if (c.readOn) {
-        expect(c.readOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-        expect(c.readOn >= CORRECTIONS_READ_ON).toBe(true);
-      }
+      expect(c.source.url).toMatch(/^https:\/\/(www\.)?(gov\.uk|canada\.ca|irs\.gov|pib\.gov\.in)\//);
     }
     expect(new Set(AUDIT_CORRECTIONS.map((c) => c.scenarioId)).size).toBe(AUDIT_CORRECTIONS.length);
   });
@@ -401,6 +422,24 @@ describe("/audit and /health state what the numbers mean", () => {
     const bytes = readFileSync(join(root, "data/audits/scenarios.json"));
     const hash = `sha256:${createHash("sha256").update(bytes).digest("hex")}`;
     expect(hash).not.toBe(RUN_QUESTION_SET_HASH);
+  });
+
+  it("current catalog data and historical audit expectations are kept apart", () => {
+    // Historical: the question set the run read, pinned by hash, and the
+    // values and rules it was graded with, listed per correction.
+    expect(RUN_QUESTION_SET_HASH).toBe("sha256:299eb3bfd6d67bf96c20b52d402381869cd0394f579043231df2fa69d4fc260d");
+    for (const c of AUDIT_CORRECTIONS) expect(c.referenceAtRun.length).toBeGreaterThan(10);
+    // Current: the catalog carries today's Kindergeld amounts, both years.
+    const record = getProgram("de-kindergeld")!;
+    expect(record.amount).toContain("€259 per child per month from 1 January 2026");
+    expect(record.amount).toContain("€255 per child per month in 2025");
+    // The 2025 audit question keeps its historical expectation and is still
+    // validated against the record's own field, so a later catalog edit can
+    // never silently reuse an old expected fact.
+    const s05 = loadAuditScenarios()!.find((s) => s.id === "s05")!;
+    expect(s05.expects).toEqual([["255", "€255"]]);
+    expect(s05.recordFact).toBe(record.amount);
+    expect(catalogAnswers(s05)).toBe(true);
   });
 
   it("/health separates link reachability from rule verification with counted values", () => {
