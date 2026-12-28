@@ -1,14 +1,17 @@
 /**
  * Toolkit deep links, pinned.
  *
- * The homepage offers three one-click demos that all live on /tools:
+ * The tools page keeps three one-click demos, each started by its own
+ * fragment (the query alone must never decide what runs):
  *   /tools?demo=importer#ieepa      calculator demo
  *   /tools?demo=importer#scanner    importer scanner demo
  *   /tools?demo=personal#eligibility eligibility wizard demo
- * The query alone must never decide what runs — the fragment does.
  * Before the fix, ?demo=importer ran the scanner on #ieepa as well and
  * rewrote the hash to #scanner, so the calculator link landed on the
- * scanner; the calculator demo loaded on #scanner too.
+ * scanner; the calculator demo loaded on #scanner too. The Studio home
+ * page no longer links the demos at all: it opens the eligibility check
+ * directly and reaches the scanner and the calculator through their
+ * anchors.
  *
  * /contribute#report used to resolve to two elements (a wrapper div and
  * the ReportError section inside it), so the anchor target depended on
@@ -73,17 +76,18 @@ describe("demo deep links check the fragment, not only the query", () => {
     expect(wizard).toContain('document.getElementById("eligibility")?.scrollIntoView');
   });
 
-  it("the homepage links pair each demo with its fragment", () => {
+  // The Studio home page replaced the three demo links with one primary
+  // action and a secondary disclosure (Commit 4); the tools still have to
+  // be reached at their real anchors, and the home page starts no demo.
+  it("the Studio homepage sends each tool to its real anchor, without a demo query", () => {
+    const hero = read("src/components/studio/hero-stage.tsx");
     const home = read("src/components/civic/home-sections.tsx");
-    for (const href of [
-      "/tools?demo=personal#eligibility",
-      "/tools?demo=importer#scanner",
-      "/tools?demo=importer#ieepa",
-    ]) {
-      expect(home).toContain(`href="${href}"`);
+    expect(hero).toContain('href="/tools#eligibility"');
+    expect(home).toContain('href="/tools#scanner"');
+    expect(home).toContain('href="/tools"');
+    for (const file of [hero, home]) {
+      expect(file).not.toMatch(/\/tools\?demo=/);
     }
-    // No demo query without a fragment.
-    expect(home).not.toMatch(/\/tools\?demo=(importer|personal)"/);
   });
 });
 

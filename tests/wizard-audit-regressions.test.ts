@@ -161,11 +161,12 @@ describe("every wizard step and option resolves to a label in every locale", () 
 
   it("the homepage no longer promises a fixed number of questions", () => {
     const english = JSON.stringify(en);
-    expect(english).toContain("Answer a few quick questions — no name, no email, no ID.");
     expect(english).not.toMatch(/Answer \d+ questions/);
     expect(JSON.stringify(dictionaries.ru)).not.toMatch(/Ответьте на \d+ вопросов/);
+    // The Studio copy says only what the rules need, in both languages.
+    expect(english).toContain("Answer a few questions about yourself — only what the rules need.");
     expect(JSON.stringify(dictionaries.ru)).toContain(
-      "Ответьте на несколько коротких вопросов — без имени, почты и документов.",
+      "Ответьте на несколько вопросов о себе — только то, что нужно правилам.",
     );
   });
 });

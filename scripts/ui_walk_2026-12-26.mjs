@@ -289,9 +289,32 @@ try {
       record(page, vp.name, `${route}: nothing wider than the viewport`, overflow.count === 0, `${overflow.count} elements: ${overflow.sample.join(" ; ")}`);
       record(page, vp.name, `${route}: no raw dictionary key in the text`, !RAW_KEY.test(text), text.match(RAW_KEY)?.[0] ?? "");
       if (route === "/") {
-        record(page, vp.name, "/: no fixed question count", !/Answer \d+ questions/.test(text) && text.includes("Answer a few quick questions"), "");
-        const hero = page.getByRole("link", { name: "Check what I'm owed" }).first();
-        record(page, vp.name, "/: landing hero untouched (hero call to action opens /tools)", (await hero.getAttribute("href")) === "/tools" && text.includes("Try 1-Click"), "");
+        // Studio home page (design of 2026-12-28): one promise, one primary
+        // action, an example, the film. The earlier hero copy ("Check what
+        // I'm owed", "Try 1-Click") was replaced on purpose.
+        record(page, vp.name, "/: no fixed question count", !/Answer \d+ questions/.test(text) && !text.includes("Answer a few quick questions"), "");
+        const title = (await page.getByTestId("hero-title").innerText()).replace(/\s+/g, " ").trim();
+        record(page, vp.name, "/: the promise reads CHECK YOUR BENEFITS.", title === "CHECK YOUR BENEFITS.", title);
+        const cta = page.getByTestId("hero-cta").first();
+        const ctaText = (await cta.innerText()).trim();
+        record(
+          page,
+          vp.name,
+          "/: the primary action is 'Check my rights' and opens the eligibility check",
+          (await cta.getAttribute("href")) === "/tools#eligibility" && /^Check my rights/.test(ctaText),
+          `${await cta.getAttribute("href")} | ${ctaText}`,
+        );
+        const example = page.locator('a.pill.outline[href="#example"]');
+        record(page, vp.name, "/: 'See an example' links the example on the page", (await example.count()) === 1 && /^See an example/.test((await example.innerText()).trim()), "");
+        record(page, vp.name, "/: no importer lane or demo on the home page", !text.includes("Try 1-Click") && !text.includes("For importers") && !/\/tools\?demo=/.test(await page.content()), "");
+        const times = await page.locator(".chapters button").evaluateAll((buttons) => buttons.map((b) => b.getAttribute("data-time")));
+        record(
+          page,
+          vp.name,
+          "/: the film has the four approved chapters",
+          JSON.stringify(times) === JSON.stringify(["2.55", "5.56", "8.75", "11.81"]),
+          times.join(","),
+        );
         await page.screenshot({ path: `${SHOTS}/home-${vp.name}.jpg`, type: "jpeg", quality: 60 });
       }
       if (route === "/health") {

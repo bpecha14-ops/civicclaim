@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * AmbientBackground — the living backdrop, v8 "Night Footage".
@@ -124,11 +125,16 @@ const makeGlowSprite = (r: number, g: number, b: number) => {
 };
 
 export function AmbientBackground() {
+  // The home page is the Studio design: opaque, with its own scenes. The
+  // night photograph (and this animation) would be invisible there while
+  // still being downloaded and painted, so the backdrop stays off it.
+  const studio = usePathname() === "/";
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const photoRef = useRef<HTMLDivElement>(null);
   const grainRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (studio) return;
     const canvas = canvasRef.current;
     const photo = photoRef.current;
     const grain = grainRef.current;
@@ -557,8 +563,9 @@ export function AmbientBackground() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onMove);
     };
-  }, []);
+  }, [studio]);
 
+  if (studio) return null;
   return (
     <div className="city-root" aria-hidden="true">
       {/* L1 — the night panorama, edge to edge; JS breathes the camera. */}

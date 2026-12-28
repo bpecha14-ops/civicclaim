@@ -8,7 +8,8 @@ export const metadata: Metadata = {
 };
 
 // FAQPage structured data — mirrors the visible FAQ on the page (the
-// English dictionary is the source of truth). Rich results in search
+// English dictionary is the source of truth). The error-report link in
+// the last answer is written out as its text. Rich results in search
 // and a cleaner entity picture for AI answer engines.
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -18,15 +19,16 @@ const faqJsonLd = {
     name: item.q,
     acceptedAnswer: {
       "@type": "Answer",
-      text: item.a,
+      text: item.a.replace("{report}", en.site.home.faq.reportLink),
     },
   })),
 };
 
 /**
- * Home — the promise, a real result, how it works, coverage, open data
- * and the honest FAQ. The global layout provides the ambient background,
- * header, footer and ARIA.
+ * Home — the approved Studio page: the promise over two cinematic
+ * scenes, a fictional example computed from the reference values, the
+ * film, the community tools, the open material and the honest
+ * questions. The global layout provides the header, footer and ARIA.
  */
 export default function Home() {
   return (

@@ -1,0 +1,1421 @@
+/* ---------------------------------------------------------------------------
+ * CivicClaim Studio design system.
+ *
+ * Ported from the approved Studio concept (site/style.css, 27 December
+ * 2026). The prototype styled bare elements (header, footer, body); here
+ * every rule is scoped to the home page (.studio), the shared header
+ * (.site-header) and the shared footer (.site-footer) so the other pages
+ * keep their own look. Values are unchanged apart from the scoping and
+ * the breakpoints noted inline.
+ *
+ * Fonts: Oswald (display) and DM Sans (text) are self-hosted under
+ * /public/fonts with their two separate SIL OFL 1.1 notices. DM Sans
+ * ships no Cyrillic, so Cyrillic text falls back per glyph to the next
+ * font in the stack (IBM Plex Sans, then the system sans).
+ * ------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Oswald";
+  font-weight: 700;
+  src: url("/fonts/oswald/Oswald_700Bold.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 400;
+  src: url("/fonts/dm/DMSans_400Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-weight: 700;
+  src: url("/fonts/dm/DMSans_700Bold.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* The Studio text face for the whole public site; figures and official
+ * quotes keep their own faces (mono, serif). */
+:root {
+  --font-sans: "DM Sans", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+body {
+  font-family: "DM Sans", "IBM Plex Sans", Arial, sans-serif;
+}
+
+.studio,
+.site-header,
+.site-footer {
+  --st-ink: #08182a;
+  --st-white: #fff;
+  --st-accent: #ff7445;
+  --st-secondary: #435162;
+  --st-line: #ced4dd;
+  --st-g: clamp(24px, 4.5vw, 122px);
+  --st-space: clamp(60px, 7.6vw, 155px);
+  --st-display: "Oswald", Impact, "Arial Narrow", sans-serif;
+}
+
+/* Shared primitives ------------------------------------------------------- */
+
+.studio a,
+.studio button,
+.studio summary,
+.site-header a,
+.site-header button,
+.site-footer a {
+  touch-action: manipulation;
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  outline-offset: 5px;
+}
+.studio button {
+  font: inherit;
+}
+.studio :focus-visible,
+.site-header :focus-visible,
+.site-footer :focus-visible {
+  outline: 3px solid #0867c7;
+  outline-offset: 4px;
+}
+.studio .stage :focus-visible,
+.studio .film :focus-visible,
+.studio .data :focus-visible,
+.site-footer :focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 6px #08182a;
+}
+.studio [hidden] {
+  display: none !important;
+}
+.studio img {
+  display: block;
+  max-width: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  z-index: 100;
+}
+.skip-link:focus {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  padding: 14px;
+  background: #fff;
+  color: #08182a;
+  outline: 3px solid #0867c7;
+}
+
+/* Pills and round controls, as in the prototype --------------------------- */
+
+.studio .pill,
+.studio .round,
+.site-header .browse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: 100px;
+  min-height: 50px;
+  width: fit-content;
+  padding: 0 23px;
+  font-size: clamp(1rem, 1.08vw, 1.21rem);
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  text-align: center;
+  transition: background-color 0.18s, color 0.18s;
+}
+.studio .light {
+  background: #fff;
+  color: var(--st-ink);
+}
+.studio .outline {
+  border: 1.2px solid #ffffffe3;
+  background: #07192c80;
+  color: #fff;
+}
+.studio .ink {
+  background: var(--st-ink);
+  color: #fff;
+}
+.studio .round {
+  width: 46px;
+  height: 46px;
+  min-height: 46px;
+  flex: none;
+  padding: 0;
+  border: 1px solid #ffffffa0;
+  background: #06142378;
+}
+.studio .round svg {
+  width: 21px;
+  height: 21px;
+}
+.studio .line {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1.4px;
+  text-underline-offset: 0.27em;
+  letter-spacing: -0.018em;
+  line-height: 1.6;
+}
+.studio .caption {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.93rem;
+  line-height: 1.3;
+  margin-bottom: 25px;
+}
+.studio .caption::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 3px;
+  background: #f1632b;
+}
+.studio .display {
+  font-family: var(--st-display);
+  font-weight: 700;
+  font-size: clamp(4.5rem, 7.45vw, 11.5rem);
+  line-height: 0.99;
+  letter-spacing: -0.043em;
+  text-transform: uppercase;
+  margin-left: -0.039em;
+  -webkit-text-stroke: 0.012em currentColor;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.studio .display span {
+  color: var(--st-accent);
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: #fff;
+  color: var(--st-ink);
+  border-bottom: 1px solid #e6e9ee;
+}
+/* Every page except the home page keeps the dark surface its content is
+ * designed against; only the palette changes, not the structure. */
+.site-header--dark {
+  background: rgba(6, 11, 24, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f8fafc;
+  border-bottom-color: var(--color-cf-line);
+}
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: clamp(68px, 5vw, 94px);
+  padding-inline: var(--st-g);
+}
+.site-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  font-weight: 700;
+  font-size: clamp(1.48rem, 1.82vw, 2rem);
+  letter-spacing: -0.067em;
+}
+.site-header .brand svg {
+  width: 1.34em;
+  height: 1.34em;
+}
+.site-nav {
+  display: none;
+  align-items: center;
+  gap: clamp(22px, 2.25vw, 50px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-size: clamp(0.94rem, 1vw, 1.1rem);
+}
+/* Eight site links need more room than the prototype's four, so the
+ * inline navigation starts at 1280px instead of 1121px. */
+@media (min-width: 1280px) {
+  .site-nav {
+    display: flex;
+  }
+  .site-header .menu-trigger {
+    display: none;
+  }
+}
+.site-nav a {
+  padding-block: 14px;
+}
+.site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+.site-header__tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.site-header .browse {
+  gap: 9px;
+  min-height: 0;
+  padding: 11px 17px;
+  font-size: clamp(0.91rem, 1vw, 1.13rem);
+  border: 1px solid #ccd1d7;
+}
+.site-header .browse svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.site-header .menu-trigger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.site-header .menu-trigger svg {
+  width: 26px;
+  height: 26px;
+}
+.site-header [data-language-switcher] {
+  height: 44px;
+  border: 1px solid #ccd1d7;
+  background: transparent;
+  color: inherit;
+  border-radius: 40px;
+  padding: 0 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.site-header--dark .browse,
+.site-header--dark [data-language-switcher] {
+  border-color: #94a3b866;
+}
+.site-menu nav a {
+  display: block;
+  border-top: 1px solid #e3e5ea;
+  padding: 12px 0;
+  font-weight: 700;
+}
+.site-menu--dark nav a {
+  border-top-color: var(--color-cf-line);
+}
+@media (hover: hover) {
+  .site-nav a:hover,
+  .site-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  .site-header .browse:hover,
+  .studio .outline:hover,
+  .studio .round:hover {
+    background: #fff;
+    color: var(--st-ink);
+  }
+  .studio .light:hover {
+    background: #e9f0f5;
+  }
+  .studio .ink:hover {
+    background: #244765;
+  }
+  .studio .line:hover {
+    color: #99401a;
+  }
+  .studio .directory a:hover h3,
+  .studio .data .line:hover {
+    color: #ffa180;
+  }
+  .studio .chapters button:hover::after,
+  .studio .track button:hover::after {
+    background: #fff;
+  }
+}
+
+/* Home page --------------------------------------------------------------- */
+
+.studio {
+  position: relative;
+  background: #fff;
+  color: var(--st-ink);
+  scroll-padding-top: 90px;
+  /* The prototype sets no base line-height; Tailwind's preflight would
+     otherwise stretch every line of the design to 1.5. */
+  line-height: normal;
+  /* One primary journey. Photo movement never moves the copy. */
+  isolation: isolate;
+}
+/* Headings keep the browser's bold weight, as in the prototype (the
+   stylesheet reset there clears margins only). */
+.studio h2,
+.studio h3 {
+  font-weight: 700;
+}
+.studio section {
+  scroll-margin-top: 90px;
+}
+
+/* Hero stage: two cinematic scenes */
+.studio .stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  background: var(--st-ink);
+  color: #fff;
+  padding: var(--st-g);
+  gap: 24px;
+  min-height: clamp(552px, 45.3vw, 1150px);
+}
+.studio .images,
+.studio .frames {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -2;
+  pointer-events: none;
+}
+.studio .hero-image,
+.studio .frames > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.studio .hero-image {
+  opacity: 0;
+  object-position: 76% 10%;
+  transition: opacity 0.86s ease-in-out;
+}
+.studio .hero-image.partners {
+  object-position: 78% 14%;
+}
+.studio .hero-image.shown {
+  opacity: 1;
+}
+.studio .stage::after,
+.studio .film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.studio .stage::after {
+  background:
+    linear-gradient(90deg, #021326ee, #04182fb8 30%, #03142723 68%, #03142705),
+    linear-gradient(0deg, #02102180, transparent 45%);
+}
+.studio .intro {
+  max-width: 65%;
+}
+.studio .stage .display {
+  font-size: clamp(4.4rem, 7.35vw, 11rem);
+}
+.studio .intro .caption {
+  margin: 0 0 18px;
+  color: #fff;
+}
+.studio .intro p {
+  margin: clamp(20px, 1.65vw, 34px) 0 clamp(24px, 1.95vw, 38px);
+  max-width: 25em;
+  font-size: clamp(1.13rem, 1.38vw, 1.61rem);
+  line-height: 1.37;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+/* As in the prototype, the hero's paragraph keeps this measure at every
+   width: the rule outweighs the narrower measures of the breakpoints. */
+.studio .stage .intro p {
+  max-width: 25em;
+}
+.studio .cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.studio .cta .light span {
+  margin-left: 12px;
+}
+.studio .slide-controls,
+.studio .track,
+.studio .cuebar,
+.studio .chapters,
+.studio .years {
+  display: flex;
+  align-items: center;
+}
+.studio .slide-controls {
+  gap: 22px;
+}
+.studio .track {
+  gap: 8px;
+}
+.studio .track button,
+.studio .chapters button {
+  height: 48px;
+  min-width: 46px;
+  position: relative;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+.studio .track button {
+  width: clamp(46px, 3.4vw, 88px);
+}
+.studio .track button::after,
+.studio .chapters button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 46%;
+  height: 3px;
+  background: #ffffff80;
+  transition: background-color 0.4s;
+}
+.studio .track button[aria-pressed="true"]::after,
+.studio .chapters button[aria-pressed="true"]::after {
+  background: var(--st-accent);
+}
+
+/* Trust bar */
+.studio .trust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(23px, 2.2vw, 50px) var(--st-g);
+  border-bottom: 1px solid var(--st-line);
+}
+.studio .trust li {
+  list-style: none;
+  display: flex;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+}
+.studio .trust span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  gap: 12px;
+  font-size: clamp(1rem, 1.22vw, 1.38rem);
+  letter-spacing: -0.03em;
+}
+.studio .trust svg {
+  height: 1.6em;
+  width: 1.6em;
+  flex: none;
+  stroke: #345068;
+  fill: none;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The fictional example */
+.studio .proof,
+.studio .data,
+.studio .faq {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8%;
+  padding: var(--st-space) var(--st-g);
+  align-items: center;
+}
+.studio .proof {
+  padding-bottom: clamp(32px, 4vw, 80px);
+}
+.studio .reuse p,
+.studio .explain p,
+.studio .data-title p,
+.studio .faq p {
+  color: var(--st-secondary);
+  font-size: clamp(1.06rem, 1.24vw, 1.48rem);
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  max-width: 51ch;
+  text-wrap: pretty;
+}
+/* Section titles are the large bold body type of the approved design;
+   only the hero headline and the film title use the display face. */
+.studio .explain h2,
+.studio .data h2,
+.studio .faq h2 {
+  font-weight: 700;
+  font-size: clamp(2.65rem, 4.4vw, 7.75rem);
+  line-height: 1.01;
+  letter-spacing: -0.064em;
+  text-wrap: balance;
+  margin: 0;
+}
+.studio .explain p,
+.studio .data p {
+  margin: 20px 0;
+}
+.studio .explain .line,
+.studio .data-title .line {
+  display: inline-block;
+  margin-top: 12px;
+}
+.studio .record {
+  border: 1px solid #ccd5de;
+  padding: clamp(26px, 3.1vw, 75px);
+  box-shadow: 0 22px 64px -29px #17385835;
+  background: #fff;
+}
+.studio .rtitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.studio .rtitle h3,
+.studio .directory h3 {
+  font-size: clamp(1.25rem, 1.6vw, 1.9rem);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.studio .rtitle span,
+.studio .note,
+.studio .detailsrc {
+  font-size: 0.94rem;
+}
+.studio .rtitle span,
+.studio .note,
+.studio .delta span {
+  color: #46596a;
+}
+.studio .years {
+  display: none;
+  background: #edf1f5;
+  min-width: 0;
+  gap: 3px;
+  border-radius: 8px;
+  padding: 4px;
+  margin: 22px 0 13px;
+  border: 0;
+}
+.studio .record.interactive .years {
+  display: flex;
+}
+.studio .years label {
+  width: 50%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  position: relative;
+}
+.studio .years input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.studio .years label:has(input:checked) {
+  background: var(--st-ink);
+  color: #fff;
+}
+.studio .record dl {
+  margin: 0;
+}
+.studio .record dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--st-line);
+  padding: 13px 0;
+  gap: 8px;
+  font-size: clamp(1rem, 1.23vw, 1.375rem);
+}
+.studio .record dt,
+.studio .record dd {
+  margin: 0;
+}
+.studio .record dd {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.studio .delta {
+  margin: 24px 0 18px;
+}
+.studio .delta strong,
+.studio .delta span {
+  display: block;
+}
+.studio .delta strong {
+  font-size: clamp(2.2rem, 3.7vw, 5.6rem);
+  letter-spacing: -0.068em;
+  line-height: 1.04;
+  font-weight: 700;
+}
+.studio .delta span {
+  margin-top: 5px;
+  font-size: 1rem;
+}
+.studio .note {
+  line-height: 1.48;
+  margin-bottom: 13px;
+}
+.studio .readon {
+  margin-top: 16px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #45586b;
+}
+.studio .readon a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Canadian balance aside */
+.studio .bank {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 var(--st-g) var(--st-space);
+  padding: clamp(23px, 3vw, 54px);
+  border-left: 4px solid #ef642e;
+  background: #eef4f8;
+}
+.studio .bank h3 {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.studio .bank p {
+  max-width: 68ch;
+  line-height: 1.55;
+  margin-top: 9px;
+  color: var(--st-secondary);
+}
+.studio .bank a {
+  flex-shrink: 0;
+}
+
+/* The film */
+.studio .film {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  background: var(--st-ink);
+  color: #fff;
+  padding: var(--st-g);
+  gap: 24px;
+  min-height: clamp(540px, 43.75vw, 1120px);
+}
+.studio .frames > * {
+  object-position: 60% 50%;
+}
+.studio .frames video {
+  /* Tailwind's preflight caps media at 100%; the film fills its frame. */
+  max-width: none;
+  opacity: 0;
+  transition: opacity 0.22s;
+}
+.studio .film.loaded .frames video {
+  opacity: 1;
+}
+.studio .film::after {
+  background:
+    linear-gradient(90deg, rgba(1, 12, 26, 0.92) 0%, rgba(1, 14, 29, 0.72) 31%, transparent 65%),
+    linear-gradient(0deg, rgba(2, 12, 24, 0.91) 0%, rgba(2, 12, 24, 0.72) 14%, transparent 45%);
+}
+.studio .film .display {
+  font-size: clamp(4.25rem, 6.8vw, 10rem);
+}
+.studio .film-copy p {
+  margin: clamp(20px, 1.65vw, 34px) 0 clamp(24px, 1.95vw, 38px);
+  max-width: 21em;
+  font-size: clamp(1.13rem, 1.38vw, 1.61rem);
+  line-height: 1.37;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.studio .cuebar {
+  gap: 26px;
+}
+.studio .chapters {
+  gap: 20px;
+}
+.studio .chapters button {
+  min-width: clamp(65px, 5.4vw, 95px);
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+  padding-inline: 0;
+}
+.studio .chapters button::after {
+  bottom: 0;
+}
+
+/* Free community resources */
+.studio .reuse {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6vw;
+  padding: var(--st-space) var(--st-g);
+}
+.studio .audphoto {
+  aspect-ratio: 1.38;
+  position: relative;
+  overflow: hidden;
+  background: #e6ebf0;
+}
+.studio .audphoto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% 15%;
+}
+.studio .reuse h2 {
+  font-size: clamp(2.1rem, 3.7vw, 5rem);
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.studio .reuse p {
+  margin: 16px 0 20px;
+  line-height: 1.55;
+}
+.studio .choices {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  column-gap: clamp(14px, 1.45vw, 28px);
+}
+  .studio .choices .line {
+    padding: 10px 0;
+  }
+.studio .reuse details {
+  border-top: 1px solid #c9d5df;
+  padding-top: 16px;
+  margin-top: 24px;
+  color: #314861;
+}
+.studio .reuse summary {
+  list-style: none;
+  display: list-item;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.studio .reuse summary::-webkit-details-marker {
+  display: none;
+}
+.studio .reuse summary::before {
+  content: "+ ";
+  color: #9e3a15;
+}
+.studio .reuse details[open] summary::before {
+  content: "− ";
+}
+.studio .reuse details p {
+  font-size: 1rem;
+}
+
+/* Open to review */
+.studio .data {
+  background: #0a2136;
+  color: #fff;
+}
+.studio .data-title p,
+.studio .directory p {
+  color: #c9d7e4;
+}
+.studio .directory a {
+  display: block;
+  border-top: 1px solid #ffffff42;
+  padding: 23px 32px 23px 0;
+  position: relative;
+}
+.studio .directory a:last-child {
+  border-bottom: 1px solid #ffffff42;
+}
+.studio .directory p {
+  margin: 7px 0 0;
+  font-size: clamp(1rem, 1.12vw, 1.26rem);
+  line-height: 1.42;
+}
+.studio .directory h3 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #acc0d596;
+}
+
+/* FAQ */
+.studio .faq {
+  align-items: start;
+  grid-template-columns: 38fr 54fr;
+}
+.studio .faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: clamp(1.15rem, 1.45vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  padding: 22px 0;
+  list-style: none;
+}
+.studio .faq summary::-webkit-details-marker {
+  display: none;
+}
+.studio .faq summary::after {
+  content: "+";
+  font: 400 1.75rem/1 "DM Sans", Arial, sans-serif;
+}
+.studio .faq details[open] summary::after {
+  content: "−";
+}
+.studio .faq details {
+  border-top: 1px solid var(--st-line);
+}
+.studio .faq details:last-child {
+  border-bottom: 1px solid var(--st-line);
+}
+.studio .faq p {
+  padding-bottom: 24px;
+  max-width: 60ch;
+  margin: 0;
+}
+.studio .faq p a {
+  text-decoration: underline;
+  text-underline-offset: 0.27em;
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+.site-footer {
+  background: #061626;
+  color: #fff;
+  padding: clamp(48px, 5vw, 110px) var(--st-g) 28px;
+}
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 4vw;
+}
+.site-footer .brand {
+  font-size: clamp(1.48rem, 1.82vw, 2rem);
+}
+.site-footer__about p {
+  max-width: 35ch;
+  font-size: 1rem;
+  line-height: 1.53;
+  color: #c8d2dc;
+  margin-top: 17px;
+}
+.site-footer nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.site-footer nav b {
+  margin-block: 6px 12px;
+}
+.site-footer nav a {
+  color: #d2dde8;
+  padding-block: 7px;
+}
+.site-footer__credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  border-top: 1px solid #ffffff30;
+  margin-top: 45px;
+  padding-top: 23px;
+  font-size: 0.88rem;
+  color: #bbcad7;
+}
+.site-footer__credits a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1120px) {
+  .studio .intro p {
+    max-width: 22em;
+  }
+  .studio .cta {
+    gap: 12px;
+  }
+  .studio .pill {
+    padding: 0 19px;
+  }
+  .studio .choices {
+    row-gap: 10px;
+  }
+  .studio .film {
+    min-height: 510px;
+  }
+  .studio .cuebar {
+    gap: 18px;
+  }
+  .studio .chapters {
+    gap: 12px;
+  }
+  .studio .proof,
+  .studio .data,
+  .studio .faq {
+    gap: 5%;
+  }
+}
+@media (max-width: 925px) {
+  .studio .stage,
+  .studio .film {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-end;
+    gap: 26px;
+    padding-bottom: 26px;
+  }
+  .studio .stage {
+    min-height: 570px;
+  }
+  .studio .slide-controls,
+  .studio .cuebar {
+    align-self: flex-start;
+  }
+  .studio .slide-controls {
+    gap: 15px;
+  }
+  .studio .display {
+    font-size: 4.45rem;
+  }
+  .studio .stage::after {
+    background:
+      linear-gradient(90deg, #031122db, transparent 74%),
+      linear-gradient(0deg, #031021bf, rgba(3, 16, 33, 0.54) 32%, transparent 68%);
+  }
+  .studio .intro p {
+    max-width: 19em;
+  }
+  .studio .trust {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 28px;
+  }
+  .studio .trust span {
+    justify-content: flex-start;
+  }
+  .studio .film .display {
+    font-size: 4rem;
+  }
+  .studio .film-copy p {
+    max-width: 16em;
+  }
+  .studio .proof,
+  .studio .data {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+  .studio .explain p,
+  .studio .data-title p {
+    max-width: 62ch;
+  }
+  .studio .faq {
+    display: block;
+  }
+  .studio .faq h2 {
+    margin-bottom: 34px;
+  }
+  .site-footer__grid {
+    grid-template-columns: 1.55fr 1fr 1fr;
+    gap: 30px;
+  }
+  .site-footer__about {
+    grid-column: 1 / -1;
+  }
+  .site-footer__about p {
+    max-width: 62ch;
+  }
+}
+/* The prototype's own 900px step (the community section and the hero
+   column), kept separate from the 925px one so 901–925 px matches too. */
+@media (max-width: 900px) {
+  .studio .reuse {
+    grid-template-columns: 1fr;
+  }
+  .studio .bank {
+    display: block;
+  }
+  .studio .bank a {
+    display: inline-block;
+    margin-top: 18px;
+  }
+  .studio .reuse .audphoto {
+    aspect-ratio: 2 / 1;
+  }
+  .studio .stage .intro p {
+    font-size: 1.03rem;
+  }
+  .studio .stage .display {
+    font-size: clamp(3.1rem, 8vw, 4.3rem);
+  }
+  .studio .stage .intro {
+    max-width: 74%;
+  }
+}
+@media (max-width: 700px) {
+  .studio,
+  .site-header,
+  .site-footer {
+    --st-g: clamp(18px, 5.15vw, 32px);
+    --st-space: 54px;
+  }
+  .site-header__bar {
+    height: 60px;
+    gap: 12px;
+  }
+  .site-header .brand {
+    font-size: 1.38rem;
+    gap: 6px;
+  }
+  .site-header .browse {
+    border: none;
+    padding: 12px 0;
+    letter-spacing: -0.03em;
+    font-size: 0.89rem;
+  }
+  .site-header .browse svg {
+    display: none;
+  }
+  .site-header [data-language-switcher] {
+    border: none;
+    padding: 0 8px;
+  }
+  .studio .stage,
+  .studio .film {
+    min-height: 0;
+    display: block;
+    padding: 0 var(--st-g) 18px;
+    background: #061629;
+  }
+  .studio .images,
+  .studio .frames {
+    height: auto;
+    aspect-ratio: 1.17;
+  }
+  .studio .hero-image {
+    object-position: 80% 5%;
+  }
+  .studio .hero-image.partners {
+    object-position: 83% 14%;
+  }
+  .studio .stage::after,
+  .studio .film::after {
+    height: auto;
+    bottom: auto;
+    aspect-ratio: 1.17;
+    background: linear-gradient(0deg, #061629 0%, rgba(6, 22, 41, 0.84) 13%, rgba(6, 22, 41, 0.15) 45%, transparent 65%);
+  }
+  /* Same specificity as the 900px rule above, so it really applies. */
+  .studio .stage .intro {
+    padding-top: 58vw;
+    max-width: none;
+  }
+  .studio .display {
+    font-size: clamp(3.12rem, 13.42vw, 5.4rem);
+    line-height: 1;
+  }
+  .studio .stage .display {
+    font-size: clamp(2.94rem, 13.3vw, 5rem);
+  }
+  .studio .stage .caption {
+    font-size: 0.81rem;
+    margin-bottom: 14px;
+    gap: 7px;
+  }
+  .studio .stage .caption::before {
+    width: 16px;
+  }
+  .studio .stage::after {
+    background: linear-gradient(0deg, #061629, rgba(6, 22, 41, 0.84) 23%, transparent 66%);
+  }
+  .studio .intro p,
+  .studio .film-copy p {
+    font-size: 1.03rem;
+    margin: 16px 0 20px;
+    max-width: 26em;
+  }
+  .studio .cta {
+    gap: 10px;
+    align-items: stretch;
+  }
+  .studio .cta .pill {
+    font-size: 0.95rem;
+    padding: 7px 10px;
+    white-space: normal;
+    min-height: 50px;
+    flex: 1;
+  }
+  .studio .cta .pill:first-child {
+    flex: 1.07;
+  }
+  .studio .cta .light span {
+    margin-left: 6px;
+  }
+  .studio .slide-controls {
+    margin-top: 12px;
+    gap: 0;
+    justify-content: space-between;
+  }
+  .studio .track {
+    gap: 7px;
+  }
+  .studio .track button {
+    width: 48px;
+  }
+  .studio .round {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .studio .round svg {
+    width: 18px;
+    height: 18px;
+  }
+  .studio .trust {
+    gap: 16px 8px;
+    padding-block: 22px;
+    grid-template-columns: 1fr 1.05fr;
+  }
+  .studio .trust span {
+    font-size: 0.88rem;
+    line-height: 1.23;
+    gap: 6px;
+    letter-spacing: -0.025em;
+  }
+  .studio .trust svg {
+    width: 20px;
+    height: 20px;
+  }
+  .studio .choices {
+    gap: 6px 16px;
+  }
+  .studio .choices .pill,
+  .studio .choices .line {
+    font-size: 0.96rem;
+  }
+  .studio .choices .pill {
+    min-height: 46px;
+    padding: 0 16px;
+  }
+  .studio .bank a {
+    font-size: 0.94rem;
+  }
+  .studio .film {
+    padding-bottom: 24px;
+  }
+  .studio .frames,
+  .studio .film::after {
+    aspect-ratio: 1.45;
+  }
+  .studio .frames > * {
+    object-position: 77% 50%;
+  }
+  .studio .film-copy {
+    padding-top: 53vw;
+  }
+  .studio .film .display {
+    font-size: clamp(2.98rem, 11.8vw, 5.3rem);
+  }
+  .studio .film .display br {
+    display: none;
+  }
+  .studio .film-copy p {
+    margin-bottom: 18px;
+  }
+  .studio .film .cuebar {
+    margin-top: 21px;
+    justify-content: space-between;
+    gap: 9px;
+  }
+  .studio .film .chapters {
+    flex: auto;
+    gap: 6px;
+  }
+  .studio .film .chapters button {
+    font-size: clamp(0.76rem, 3.5vw, 0.9rem);
+    min-width: 0;
+    flex: auto;
+    white-space: nowrap;
+    height: 44px;
+  }
+  .studio .film .chapters button::after {
+    height: 2px;
+  }
+  .studio .caption {
+    font-size: 0.88rem;
+    margin-bottom: 17px;
+  }
+  .studio .explain h2,
+  .studio .data h2,
+  .studio .faq h2 {
+    font-size: clamp(2.16rem, 8.5vw, 3rem);
+  }
+  .studio .explain p,
+  .studio .data-title p,
+  .studio .faq p {
+    font-size: 1rem;
+  }
+  .studio .record {
+    padding: 22px 18px;
+  }
+  .studio .explain .line,
+  .studio .data-title .line {
+    margin-top: 0;
+  }
+  .studio .rtitle {
+    align-items: flex-start;
+  }
+  .studio .rtitle span,
+  .studio .detailsrc,
+  .studio .note {
+    font-size: 0.89rem;
+  }
+  .studio .proof,
+  .studio .data {
+    gap: 30px;
+  }
+  .studio .directory a {
+    padding: 20px 0;
+  }
+  .studio .faq summary {
+    font-size: 1.11rem;
+    gap: 14px;
+  }
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 23px 18px;
+  }
+  .site-footer nav a {
+    font-size: 0.97rem;
+  }
+  .site-footer__credits {
+    gap: 8px;
+  }
+}
+@media (max-width: 365px) {
+  .site-header .browse {
+    display: none;
+  }
+  .studio .trust span {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .studio .cta {
+    flex-direction: column;
+  }
+  .studio .cta .pill:last-child,
+  .studio .cta .pill:first-child {
+    width: 100%;
+    min-height: 44px;
+    flex: auto;
+  }
+  .studio .chapters {
+    gap: 8px;
+  }
+  .studio .chapters button {
+    font-size: 0.81rem;
+  }
+  .studio .cuebar {
+    gap: 10px;
+  }
+  .studio .film .display {
+    font-size: 2.45rem;
+  }
+  .studio .record {
+    padding: 20px 14px;
+  }
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+  }
+  .studio .intro .caption::before {
+    display: none;
+  }
+  .studio .intro .caption {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Motion preferences and forced colours ----------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .studio *,
+  .studio *::after,
+  .studio *::before {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media (forced-colors: active) {
+  .studio .pill,
+  .studio .round,
+  .studio .years label {
+    border: 1px solid;
+  }
+  .studio .track button[aria-pressed="true"],
+  .studio .chapters button[aria-pressed="true"],
+  .studio .years label:has(:checked) {
+    outline: 2px solid Highlight;
+  }
+}
+/* The cursor halo is a dark-theme effect; the Studio page has none. */
+body:has(.studio) .cursor-fx {
+  display: none;
+}

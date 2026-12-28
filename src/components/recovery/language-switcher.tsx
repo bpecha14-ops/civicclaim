@@ -25,6 +25,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       <DropdownMenuTrigger
         aria-label={t("common.language")}
         title={t("common.language")}
+        data-language-switcher
         className={`inline-flex h-9 items-center gap-1.5 rounded-lg border border-amber-400/30 bg-transparent px-2.5 text-sm font-medium text-amber-200 transition-colors hover:border-amber-400/60 hover:bg-amber-400/10 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 ${className}`}
       >
         <Globe className="h-4 w-4" aria-hidden="true" />

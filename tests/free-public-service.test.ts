@@ -10,9 +10,9 @@
  * - tests/analytics.test.ts (referrer, country, device, IP and meta helpers
  *   of the cookieless analytics) → the helpers and their writer were deleted
  *   with the routes that called them; "no telemetry source remains" below.
- * - "/: landing hero untouched" (walk) → the hero call to action still opens
- *   /tools, the FAQ no longer carries prices, and there is no fixed question
- *   count in the copy.
+ * - "/: landing hero untouched" (walk) → the Studio hero ("Check my
+ *   rights" → the eligibility anchor, no importer lane), the FAQ carries
+ *   no price, and there is no fixed question count in the copy.
  * - /business pricing tiers → /business redirects to /for-organizations.
  */
 import { describe, expect, it } from "vitest";
@@ -142,40 +142,79 @@ describe("structured data describes the free service only", () => {
   });
 });
 
-describe("homepage copy", () => {
+describe("homepage copy (Studio design)", () => {
   const hero = site.home.hero;
   const faq = site.home.faq.items;
+  const home = read("src/components/civic/home-sections.tsx");
+  const heroStage = read("src/components/studio/hero-stage.tsx");
 
-  it("the free call to action is unchanged and opens the toolkit", () => {
-    expect(hero.ctaPrimary).toBe("Check what I'm owed");
-    expect(read("src/components/civic/home-sections.tsx")).toMatch(/href="\/tools"/);
+  it("the free call to action is 'Check my rights' and opens the eligibility check", () => {
+    expect(hero.ctaPrimary).toBe("Check my rights");
+    expect(heroStage).toContain('href="/tools#eligibility"');
+    expect(heroStage).toContain('data-testid="hero-cta"');
+    // it starts no demo: the real anchor, as the approved concept links it
+    expect(heroStage).not.toMatch(/\/tools\?demo=/);
   });
 
-  it("has no fixed question count and no lane price", () => {
-    expect(JSON.stringify(site.home.how)).toMatch(/a few quick questions/);
-    expect(JSON.stringify(site.home.how)).not.toMatch(/\b\d+ questions\b/);
-    expect(hero.laneConsumerTitle).not.toMatch(/\$/);
-    expect(hero.laneBusinessTitle).toMatch(/free/);
-    expect(hero.laneBusinessTitle).not.toMatch(/Commercial/);
+  it("is people-first: one primary action, importer tools only as a secondary disclosure", () => {
+    expect(hero.title).toEqual(["Check your", "benefits"]);
+    expect(hero.ctaSecondary).toBe("See an example");
+    expect(heroStage).toContain('href="#example"');
+    expect(JSON.stringify(site.home)).not.toMatch(/1-Click|lane|For importers|IEEPA|\$/);
+    // the scanner and the calculator are reached through the "Other free tools" disclosure
+    expect(home).toContain("<details>");
+    expect(home).toContain('href="/tools#scanner"');
+    expect(home).not.toMatch(/demo=importer/);
+    expect(home).not.toContain('href="/for-organizations"');
   });
 
-  it("answers 'Is this free?' with the public-good answer", () => {
-    const item = faq.find((f) => f.q === "Is this free?");
+  it("has no fixed question count in either language", () => {
+    expect(JSON.stringify(en)).not.toMatch(/\bAnswer \d+ questions\b/);
+    expect(JSON.stringify(ru)).not.toMatch(/Ответьте на \d+ вопросов/);
+  });
+
+  it("answers 'Is the check free?' with the public-good answer", () => {
+    const item = faq.find((f) => f.q === "Is the check free?");
     expect(item?.a).toMatch(/independent, free public good/);
-    expect(item?.a).toMatch(/Organizations can ask for optional support/);
+    expect(item?.a).toMatch(/without an account/);
+    expect(item?.a).toMatch(/charges no fee or commission/);
   });
 
-  it("has no pricing FAQ", () => {
+  it("says where answers go and that AI does not decide the programs", () => {
+    const where = faq.find((f) => f.q === "Where do my answers go?");
+    expect(where?.a).toMatch(/compares your answers with rules in your browser/);
+    expect(where?.a).toMatch(/does not upload your answers/);
+    const ai = faq.find((f) => f.q === "Does AI decide which programs to show?");
+    expect(ai?.a).toMatch(/without a language model/);
+    expect(ai?.a).toMatch(/separate optional chat/);
+    expect(ai?.a).toMatch(/Do not share personal details/);
+  });
+
+  it("has no pricing FAQ and no price on the page", () => {
     expect(faq.map((f) => f.q)).not.toContain("How do you make money?");
-    expect(faq.some((f) => f.q === "Who pays for this?")).toBe(true);
-    expect(JSON.stringify(faq)).not.toMatch(/\$/);
+    expect(faq.map((f) => f.q)).not.toContain("Who pays for this?");
+    expect(JSON.stringify(site.home)).not.toMatch(/\$\s?\d/);
+    expect(faq).toHaveLength(4);
   });
 });
 
 describe("Russian mirror", () => {
-  it("carries the same free framing without prices", () => {
-    expect(ru.site?.home.hero.laneBusinessTitle).toMatch(/бесплатные/);
+  it("carries the Studio strings in Russian and no prices", () => {
+    expect(ru.site?.home.hero.ctaPrimary).toBe("Проверить мои права");
+    expect(ru.site?.home.hero.title).toEqual(["Проверьте свои", "выплаты"]);
+    expect(ru.site?.home.faq.items).toHaveLength(4);
     expect(JSON.stringify(ru)).not.toMatch(/\$\s?199|\$\s?1,?500|Recovery Pro|Credit Karma|RegTech/);
+  });
+
+  it("has every home key the page reads, so no English leaks into the Russian page", () => {
+    const keys = (obj: unknown, prefix = ""): string[] =>
+      typeof obj === "object" && obj !== null
+        ? Object.entries(obj).flatMap(([k, v]) => keys(v, `${prefix}${k}.`))
+        : [prefix.replace(/\.$/, "")];
+    for (const key of keys(site.home)) {
+      const value = key.split(".").reduce<unknown>((acc, part) => (acc as Record<string, unknown> | undefined)?.[part], ru.site?.home);
+      expect(value, `ru.site.home.${key}`).not.toBeUndefined();
+    }
   });
 });
 

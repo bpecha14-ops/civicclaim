@@ -35,7 +35,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <InteractionFX />
       <div className="relative z-10 flex min-h-screen flex-col">
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main id="content" className="flex-1" tabIndex={-1}>
+          {children}
+        </main>
         <SiteFooter />
       </div>
       {/* ARIA — the constrained AI guide, available from any page. */}

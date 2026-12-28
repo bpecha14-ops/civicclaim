@@ -75,7 +75,7 @@ Money is only the first layer. The same Rights Pack structure — deterministic 
 
 ## Key pages
 
-- [Home](https://civicclaim.tech/) — the promise, two lanes (individuals + importers), live stats from the open data
+- [Home](https://civicclaim.tech/) — the promise, a worked example computed from the official Pension Credit rates, the method film and the open community tools
 - [Programs library](https://civicclaim.tech/programs) — 74 verified programs, browsable by country
 - [Coverage](https://civicclaim.tech/coverage) — the 28 countries and their registry sources
 - [Toolkit](https://civicclaim.tech/tools) — the anonymous eligibility wizard, the importer CSV scanner ($123K IEEPA demo), the tariff-refund calculator
