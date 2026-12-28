@@ -30,13 +30,14 @@ export function TariffCalculator() {
   }
 
   // Deep link from the homepage: /tools?demo=importer#ieepa preloads
-  // the demo numbers the moment the section mounts. The setState batch
-  // is deferred one frame (requestAnimationFrame) so it never runs
-  // synchronously inside the effect body — hydration-safe and free of
-  // cascading renders.
+  // the demo numbers the moment the section mounts. The fragment is part
+  // of the contract: ?demo=importer also travels with #scanner, where
+  // only the scanner demo may run. The setState batch is deferred one
+  // frame (requestAnimationFrame) so it never runs synchronously inside
+  // the effect body — hydration-safe and free of cascading renders.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("demo") === "importer") {
+    if (params.get("demo") === "importer" && window.location.hash === "#ieepa") {
       const id = requestAnimationFrame(() => loadDemo());
       return () => cancelAnimationFrame(id);
     }

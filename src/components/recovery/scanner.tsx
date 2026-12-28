@@ -103,12 +103,16 @@ export function Scanner() {
 
   // Deep link support: /tools?demo=importer#scanner runs the importer
   // demo the moment the section mounts (one click from the homepage).
+  // The fragment is part of the contract: the same ?demo=importer query
+  // travels with #ieepa (calculator demo) and must not also run the
+  // scanner there, or the browser's own scroll to #ieepa is overridden.
   // The setState batch is deferred one frame (requestAnimationFrame) so
   // it never runs synchronously inside the effect body — no cascading
   // renders; the URL clean-up happens after the demo is on screen.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("demo") !== "importer") return;
+    if (window.location.hash !== "#scanner") return;
     const id = requestAnimationFrame(() => {
       runSampleNow();
       params.delete("demo");

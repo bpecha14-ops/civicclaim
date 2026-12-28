@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useEffect } from "react";
 import { CivicModules } from "./civic-modules";
 import { InView } from "./in-view";
 
@@ -41,6 +42,46 @@ const TariffCalculator = dynamic(
 );
 
 export function ToolsPage() {
+  // A #hash on /tools names a section that can still be a short
+  // placeholder at first paint. When the real section mounts, the page
+  // grows and the browser's own scroll ends above the target, so a link
+  // such as /tools#ieepa showed the settlements instead. Until the
+  // sections have settled, the target is scrolled back into view; the
+  // first touch, wheel or key press ends the correction so it never
+  // fights the visitor.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const started = Date.now();
+    let stopped = false;
+    const stop = () => {
+      stopped = true;
+    };
+    const events = ["wheel", "touchstart", "keydown", "mousedown"] as const;
+    for (const name of events) window.addEventListener(name, stop, { passive: true });
+    const keep = () => {
+      if (stopped || Date.now() - started > 4000) {
+        observer.disconnect();
+        return;
+      }
+      const el = document.getElementById(id);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      if (rect.top < margin - 4 || rect.top > window.innerHeight * 0.5) {
+        el.scrollIntoView({ block: "start" });
+      }
+    };
+    const observer = new ResizeObserver(keep);
+    observer.observe(document.body);
+    const timer = window.setTimeout(keep, 50);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      for (const name of events) window.removeEventListener(name, stop);
+    };
+  }, []);
+
   return (
     <>
       {/* Citizen layer — mounts immediately */}

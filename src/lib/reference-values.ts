@@ -7,7 +7,8 @@
  * an effective period (the tax or benefit year a rate applies to) is
  * always stored separately from that verification date.
  *
- * Pages that could not be opened on REFERENCE_READ_ON are not described
+ * Most pages were opened on REFERENCE_READ_ON; a page read later carries
+ * its own readOn date. Pages that could not be opened are not described
  * here. A record built on such a page is marked "needs-review" in the
  * data layer instead of being typed as a fact.
  */
@@ -98,6 +99,26 @@ const PC_WHAT_YOULL_GET: ReferenceSource = {
   title: "GOV.UK — Pension Credit: What you'll get",
   url: "https://www.gov.uk/pension-credit/what-youll-get",
   readOn: REFERENCE_READ_ON,
+};
+
+const BA_KINDERGELD_2026: ReferenceSource = {
+  title: "Bundesagentur für Arbeit — Kindergeld steigt 2026: Kein neuer Antrag notwendig (5 January 2026)",
+  url: "https://www.arbeitsagentur.de/news/kindergeld-steigt-2026",
+  readOn: "2026-12-28",
+};
+
+/**
+ * Kindergeld per child per month. The Federal Employment Agency page
+ * states the increase of €4 to €259 a month from January 2026; the €255
+ * it replaces is the 2025 rate.
+ */
+export const KINDERGELD = {
+  programId: "de-kindergeld",
+  monthFrom2026: 259,
+  month2025: 255,
+  /** ISO date the higher amount applies from */
+  appliesFrom: "2026-01-01",
+  source: BA_KINDERGELD_2026,
 };
 
 /** Pension Credit standard minimum guarantee, pounds per week. */
@@ -267,6 +288,14 @@ export function gisAmount(): string {
     `Up to ${cad(GIS.singleMonth)}/month for a single low-income senior; ` +
     `${cad(GIS.coupleEachMonth)}/month for each recipient whose partner receives the full Old Age Security pension ` +
     `(amounts published ${GIS.publishedOn})`
+  );
+}
+
+/** The canonical one-line Kindergeld amount: the rate in force and the 2025 rate it replaced. */
+export function kindergeldAmount(): string {
+  return (
+    `€${KINDERGELD.monthFrom2026} per child per month from 1 January 2026; ` +
+    `€${KINDERGELD.month2025} per child per month in 2025`
   );
 }
 

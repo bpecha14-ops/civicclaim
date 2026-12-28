@@ -74,6 +74,9 @@ export interface UnclaimedConclusion {
 
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
+/** Whole pence: a comparison or a gap never depends on binary floating point. */
+const toPence = (pounds: number) => Math.round(pounds * 100);
+
 const PERIOD_STATUS: Record<PeriodRate["kind"], string> = {
   historical: "earlier tax year",
   current: "in force now",
@@ -81,21 +84,23 @@ const PERIOD_STATUS: Record<PeriodRate["kind"], string> = {
 };
 
 export function rateRow(period: PeriodRate, income: number): RateRow {
-  const gap = round2(income - period.single);
-  const relation = gap > 0 ? "above" : gap < 0 ? "below" : "equal";
-  const magnitude = gbp(Math.abs(gap));
+  const incomePence = toPence(income);
+  const ratePence = toPence(period.single);
+  const gapPence = incomePence - ratePence;
+  const relation = gapPence > 0 ? "above" : gapPence < 0 ? "below" : "equal";
+  const magnitude = gbp(Math.abs(gapPence) / 100);
   const comparison =
     relation === "above"
-      ? `${gbp(income)} is ${magnitude} above ${gbp(period.single)}`
+      ? `${gbp(incomePence / 100)} is ${magnitude} above ${gbp(ratePence / 100)}`
       : relation === "below"
-        ? `${gbp(income)} is ${magnitude} below ${gbp(period.single)}`
-        : `${gbp(income)} equals ${gbp(period.single)}`;
+        ? `${gbp(incomePence / 100)} is ${magnitude} below ${gbp(ratePence / 100)}`
+        : `${gbp(incomePence / 100)} equals ${gbp(ratePence / 100)}`;
   return {
     id: period.id as PeriodId,
     label: period.label,
     kind: period.kind,
-    rate: period.single,
-    gap,
+    rate: ratePence / 100,
+    gap: gapPence / 100,
     relation,
     status: PERIOD_STATUS[period.kind],
     conclusion: comparison,

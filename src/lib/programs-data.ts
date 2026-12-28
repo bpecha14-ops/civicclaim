@@ -17,6 +17,7 @@ import {
   ccbAmount,
   eitcAmount,
   gisAmount,
+  kindergeldAmount,
   pensionCreditAmount,
   pmKisanDeadlines,
   ruralEmploymentAmount,
@@ -878,7 +879,7 @@ export const PROGRAMS: Program[] = [
     agency: "Familienkasse (Federal Employment Agency)",
     sourceUrl: "https://www.familien-wegweiser.de/",
     applyUrl: "https://www.arbeitsagentur.de/familie-und-kinder/kindergeld",
-    amount: "€255 per child per month (2025)",
+    amount: kindergeldAmount(),
     deadlines: "Apply in writing; retroactive payment limited to 6 months",
     documents: ["Tax ID (Steuer-ID)", "Birth certificates", "Residence registration (Meldebescheinigung)"],
     steps: [
@@ -891,8 +892,9 @@ export const PROGRAMS: Program[] = [
       household: "children",
       income: "any",
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Record re-verified 2026-12; 2025 rate noted, verify at application.",
+    verification: { status: "verified", lastChecked: D("2026-12-28") },
+    updatedNote:
+      "2026-12-28: €259 per child per month from 1 January 2026, read on the Federal Employment Agency page (an increase of €4); the 2025 rate of €255 is kept as the historical figure. Link status: see /health.",
   },
   {
     id: "fr-apl",

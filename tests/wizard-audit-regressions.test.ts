@@ -9,7 +9,7 @@
  */
 
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { en } from "@/lib/i18n/dictionaries/en";
@@ -28,6 +28,7 @@ import {
   CCB,
   EITC_2024,
   GIS,
+  KINDERGELD,
   PENSION_CREDIT,
   REFERENCE_READ_ON,
   RURAL_EMPLOYMENT,
@@ -36,12 +37,15 @@ import {
   eitcAmount,
   gisAmount,
   holdingYears,
+  kindergeldAmount,
   pensionCreditAmount,
   ruralEmploymentAmount,
   unclaimedBalanceDeadlines,
 } from "@/lib/reference-values";
 import {
   AUDIT_CORRECTIONS,
+  CORRECTIONS_READ_ON,
+  LATEST_CORRECTION_READ_ON,
   RUN_QUESTION_SET_HASH,
   correctionFor,
 } from "@/lib/audit-corrections";
@@ -250,16 +254,50 @@ describe("corrected reference values (read on official pages)", () => {
   it("Canada CCB, Canada GIS, PM-KISAN and VB-G RAM G carry the re-read values", () => {
     expect(ccbAmount()).toMatch(/^Up to C\$679\.75\/month per child under 6 \(C\$8,157 a year\)/);
     expect(ccbAmount()).toContain(CCB.periodLabel);
+    expect(CCB.source.url).toBe("https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-much.html");
+    expect(getProgram("ca-ccb")!.amount).toBe(ccbAmount());
+    expect(getProgram("ca-ccb")!.verification.lastChecked).toBe(REFERENCE_READ_ON);
     expect(gisAmount()).toContain("C$1,138.90/month");
     expect(GIS.publishedOn).toBe("2026-12-21");
     expect(getProgram("in-pm-kisan")!.deadlines).toMatch(/23rd on 20 June 2026 and the 24th on 30 October 2026/);
+    expect(getProgram("in-pm-kisan")!.amount).toBe("₹6,000 per year (₹2,000 × 3 installments)");
     expect(getProgram("in-mgnrega")!.name).toBe("VB-G RAM G (formerly MGNREGA)");
     expect(ruralEmploymentAmount()).toContain(`${RURAL_EMPLOYMENT.days} days`);
     expect(ruralEmploymentAmount()).not.toContain(`${RURAL_EMPLOYMENT.previousDays} days`);
+    expect(ruralEmploymentAmount()).toContain("in force since 1 July 2026");
     expect(getProgram("in-mgnrega")!.deadlines).toContain("within 15 days");
   });
 
+  it("Kindergeld: €259 from 1 January 2026, with the 2025 rate kept for the 2025 question", () => {
+    const text = kindergeldAmount();
+    expect(text).toBe("€259 per child per month from 1 January 2026; €255 per child per month in 2025");
+    expect(KINDERGELD.appliesFrom).toBe("2026-01-01");
+    expect(KINDERGELD.monthFrom2026 - KINDERGELD.month2025).toBe(4);
+    expect(KINDERGELD.source.url).toBe("https://www.arbeitsagentur.de/news/kindergeld-steigt-2026");
+    expect(KINDERGELD.source.readOn).toBe("2026-12-28");
+    const record = getProgram("de-kindergeld")!;
+    expect(record.amount).toBe(text);
+    expect(record.verification.status).toBe("verified");
+    expect(record.verification.lastChecked).toBe(KINDERGELD.source.readOn);
+    // The 2025 question still finds its figure in the record, and the
+    // scenario's recorded fact is the record's own field.
+    const s05 = loadAuditScenarios()!.find((s) => s.id === "s05")!;
+    expect(s05.recordFact).toBe(text);
+    for (const group of s05.expects) expect(group.some((g) => text.includes(g))).toBe(true);
+    // The Canadian look-alike question forbids both German rates.
+    const s04 = loadAuditScenarios()!.find((s) => s.id === "s04")!;
+    expect(s04.forbids).toContainEqual(["€255"]);
+    expect(s04.forbids).toContainEqual(["€259"]);
+    // The correction keeps the value the run was graded against.
+    const correction = correctionFor("s05")!;
+    expect(correction.field).toBe("amount");
+    expect(correction.referenceAtRun).toContain("€255 per child per month (2025)");
+    expect(correction.corrected.startsWith(text)).toBe(true);
+    expect(correction.readOn).toBe(KINDERGELD.source.readOn);
+  });
+
   it("every record is either verified or needs review with a reason", () => {
+    const today = new Date().toISOString().slice(0, 10);
     for (const p of PROGRAMS) {
       expect(["verified", "needs-review"]).toContain(p.verification.status);
       if (p.verification.status === "needs-review") {
@@ -267,6 +305,8 @@ describe("corrected reference values (read on official pages)", () => {
       }
       expect(p.verification.lastChecked).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(Date.parse(p.verification.lastChecked)).not.toBeNaN();
+      // A check is never dated in the future.
+      expect(p.verification.lastChecked <= today).toBe(true);
     }
   });
 
@@ -297,6 +337,32 @@ describe("/audit and /health state what the numbers mean", () => {
     expect(report.scenarios.hash).toBe(RUN_QUESTION_SET_HASH);
   });
 
+  it("the archived run keeps its denominators", () => {
+    const report = JSON.parse(readFileSync(join(root, "data/audits/benefits-hallucination-2026-12.json"), "utf8"));
+    const s = report.summary;
+    expect([s.trials, s.runs]).toEqual([80, 80]);
+    expect(s.unparsed).toBe(14);
+    expect(s.error).toBe(0);
+    expect(s.notRun).toBe(0);
+    // correct / graded, links not in the record / replies with a link,
+    // wrong replies stated with high confidence / wrong replies
+    expect([s.correct, s.graded]).toEqual([36, 66]);
+    expect([s.urlOther, s.urlTrials]).toEqual([30, 64]);
+    expect([s.wrongHighConfidence, s.wrong]).toEqual([30, 30]);
+    // replies whose link was in the record: the record's own page or its host
+    expect([s.urlOfficial, s.urlSameHost]).toEqual([18, 16]);
+    expect(report.scenarios.count).toBe(20);
+    expect(report.models.map((m: { model: string }) => m.model)).toEqual(["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]);
+    expect(LATEST_CORRECTION_READ_ON >= CORRECTIONS_READ_ON).toBe(true);
+  });
+
+  it("nothing was imported into the audit archive: the twelve external cases are not run", () => {
+    expect(readdirSync(join(root, "data/audits")).sort()).toEqual([
+      "benefits-hallucination-2026-12.json",
+      "scenarios.json",
+    ]);
+  });
+
   it("every correction points at a scenario of that run and an official page", () => {
     const report = JSON.parse(readFileSync(join(root, "data/audits/benefits-hallucination-2026-12.json"), "utf8"));
     // the run used the same twenty scenario ids; only their facts were corrected
@@ -308,7 +374,12 @@ describe("/audit and /health state what the numbers mean", () => {
       expect(correctionFor(c.scenarioId)).toBe(c);
       expect(c.referenceAtRun.length).toBeGreaterThan(10);
       expect(c.corrected.length).toBeGreaterThan(10);
-      expect(c.source.url).toMatch(/^https:\/\/(www\.)?(gov\.uk|canada\.ca|irs\.gov|pib\.gov\.in)\//);
+      expect(c.source.url).toMatch(/^https:\/\/(www\.)?(gov\.uk|canada\.ca|irs\.gov|pib\.gov\.in|arbeitsagentur\.de)\//);
+      // A page read after the first batch carries its own, never earlier, date.
+      if (c.readOn) {
+        expect(c.readOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(c.readOn >= CORRECTIONS_READ_ON).toBe(true);
+      }
     }
     expect(new Set(AUDIT_CORRECTIONS.map((c) => c.scenarioId)).size).toBe(AUDIT_CORRECTIONS.length);
   });
@@ -366,6 +437,37 @@ describe("/check-advice: two independent cards, arithmetic only", () => {
     expect(pc.whyOneRateIsNotEnough).toHaveLength(4);
     expect(pc.whyOneRateIsNotEnough[1]).toContain("£238.00 + £86.05 = £324.05 a week");
     expect(pc.whyOneRateIsNotEnough[3]).toMatch(/Only the Pension Service decides/);
+  });
+
+  it("Pension Credit compares in whole pence: £237.99, £238.00 and £238.01 against the rate in force", () => {
+    const current = (income: number) => comparePensionCredit(income, "2026-27").rows.find((r) => r.id === "2026-27")!;
+    const justBelow = current(237.99);
+    expect(justBelow.relation).toBe("below");
+    expect(justBelow.gap).toBe(-0.01);
+    expect(justBelow.conclusion).toBe("£237.99 is £0.01 below £238.00");
+    const exact = current(238);
+    expect(exact.relation).toBe("equal");
+    expect(exact.gap).toBe(0);
+    expect(exact.conclusion).toBe("£238.00 equals £238.00");
+    const justAbove = current(238.01);
+    expect(justAbove.relation).toBe("above");
+    expect(justAbove.gap).toBe(0.01);
+    expect(justAbove.conclusion).toBe("£238.01 is £0.01 above £238.00");
+    // One penny under the rate in force is not ruled out by that rate, and
+    // the top-up shown is exactly that penny.
+    const pennyShort = comparePensionCredit(237.99, "2026-27");
+    expect(pennyShort.advice.verdict).toBe("does-not-rule-out");
+    expect(pennyShort.currentText).toContain("up to £0.01 a week");
+    // The same income judged by the earlier rate alone is ruled out by it.
+    expect(comparePensionCredit(237.99, "2025-26").advice.verdict).toBe("rules-out");
+    // The earlier rate is compared the same way.
+    const earlier = comparePensionCredit(227.1, "2025-26").rows[0];
+    expect(earlier.relation).toBe("equal");
+    expect(earlier.conclusion).toBe("£227.10 equals £227.10");
+    // Floating-point noise around a penny never turns into a phantom gap.
+    for (const noise of [237.995, 238.0049]) {
+      expect(current(noise).relation).toBe("equal");
+    }
   });
 
   it("changing the income shows exactly which comparison crossed a rate", () => {

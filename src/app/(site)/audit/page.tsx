@@ -8,6 +8,7 @@ import {
   type AuditCorrection,
   CORRECTIONS_READ_ON,
   correctionFor,
+  LATEST_CORRECTION_READ_ON,
 } from "@/lib/audit-corrections";
 import { catalogBaseline } from "@/lib/audit-baseline";
 import { loadAuditScenarios, loadLatestAudit, readAuditFile } from "@/lib/audit-loader";
@@ -145,7 +146,7 @@ export default function AuditPage() {
             <p className="mt-1 font-mono text-xs leading-relaxed text-zinc-600">
               Graded against question set {shortHash(report.scenarios.hash)}
               {currentQuestionSet && currentQuestionSet !== report.scenarios.hash
-                ? ` · current question set ${shortHash(currentQuestionSet)} (${AUDIT_CORRECTIONS.length} corrections applied ${CORRECTIONS_READ_ON})`
+                ? ` · current question set ${shortHash(currentQuestionSet)} (${AUDIT_CORRECTIONS.length} corrections applied; latest read ${LATEST_CORRECTION_READ_ON})`
                 : ""}
             </p>
           ) : null}
@@ -195,8 +196,8 @@ export default function AuditPage() {
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
               The report file is kept as it was written. Each entry below
               pairs the value the run was graded against with what the
-              official page says. The page was opened and read on{" "}
-              {CORRECTIONS_READ_ON}; a record whose fact could not be
+              official page says. Each page was opened and read on the
+              date shown on its entry; a record whose fact could not be
               confirmed there is marked <span className="text-amber-300">needs review</span>{" "}
               in the catalog instead of being corrected to a guess.
             </p>
@@ -441,7 +442,7 @@ function CorrectionCard({ correction }: { correction: AuditCorrection }) {
           >
             {correction.source.title}
           </a>
-          <span className="block text-xs text-zinc-600">opened and read on {CORRECTIONS_READ_ON}</span>
+          <span className="block text-xs text-zinc-600">opened and read on {correction.readOn ?? CORRECTIONS_READ_ON}</span>
           {record ? (
             <Link href={programHref(record)} className="mt-1 block text-xs text-zinc-400 hover:text-cf-cyan">
               CivicClaim record

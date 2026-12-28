@@ -10,7 +10,7 @@
     "jurisdictions": 28,
     "regions": 7
   },
-  "dataHash": "sha256:06c672b68b9a6319d4485ef4bbade4671fa2b1fae4f93d165c88e81b58919450",
+  "dataHash": "sha256:9f759448c119f42612d355b73f8234077461e57496100779146f62dbd1df7d98",
   "rules": [
     {
       "id": "ae-social-welfare",
@@ -928,14 +928,14 @@
       "sourceUrl": "https://www.familien-wegweiser.de/",
       "applyUrl": "https://www.arbeitsagentur.de/familie-und-kinder/kindergeld",
       "officialQuote": {
-        "text": "€255 per child per month (2025). Apply in writing; retroactive payment limited to 6 months",
+        "text": "€259 per child per month from 1 January 2026; €255 per child per month in 2025. Apply in writing; retroactive payment limited to 6 months",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "€255 per child per month (2025)",
+      "amount": "€259 per child per month from 1 January 2026; €255 per child per month in 2025",
       "deadlines": "Apply in writing; retroactive payment limited to 6 months",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-28",
       "status": "verified",
       "nextStep": {
         "action": "Gather the tax IDs of parent(s) and child(ren).",

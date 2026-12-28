@@ -7,6 +7,7 @@ import {
   STATUS_LABELS,
   STATUS_TONES,
   daysSince,
+  unreachableByReason,
 } from "@/lib/source-health";
 import { loadSourceHealth } from "@/lib/source-health-loader";
 import { PROGRAMS } from "@/lib/programs-data";
@@ -75,6 +76,8 @@ export default function SourceHealthPage() {
   const registryCount = kindCounts["registry-source"] ?? 0;
   const programCount = (kindCounts["program-source"] ?? 0) + (kindCounts["program-apply"] ?? 0);
   const catalogCount = kindCounts["catalog-source"] ?? 0;
+  // Why the unreachable entries failed, counted from this snapshot.
+  const unreachableReasons = unreachableByReason(entries);
 
   // Rule verification, counted from the data layer on every render.
   const recordsNeedingReview = PROGRAMS.filter((p) => p.verification.status === "needs-review");
@@ -134,6 +137,19 @@ export default function SourceHealthPage() {
               tone="muted"
             />
           </div>
+
+          {unreachableReasons.length > 0 ? (
+            <p data-testid="unreachable-reasons" className="mt-3 max-w-3xl text-xs leading-relaxed text-zinc-500">
+              Unreachable by reason, counted from this snapshot:{" "}
+              {unreachableReasons.map((r, i) => (
+                <span key={r.reason}>
+                  {i > 0 ? " · " : ""}
+                  <span className="font-mono text-zinc-300">{r.count}</span> {r.label}
+                </span>
+              ))}
+              . These come from one request on one network; they are not a verdict on the site.
+            </p>
+          ) : null}
 
           <section className="mt-12" aria-labelledby="review-heading">
             <h2 id="review-heading" className="text-lg font-semibold text-zinc-50">

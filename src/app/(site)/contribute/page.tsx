@@ -130,7 +130,10 @@ export default function ContributePage() {
         </ul>
       </section>
 
-      <div id="report" className="mt-12 scroll-mt-24">
+      {/* The one #report target on this page is the ReportError section
+          itself (/contribute#report); this wrapper carries no id so the
+          anchor is never duplicated. */}
+      <div className="mt-12">
         <ReportError programId="general" programName="CivicClaim" />
       </div>
     </div>

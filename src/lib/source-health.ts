@@ -114,3 +114,31 @@ export const STATUS_TONES: Record<SourceStatus, string> = {
   "server-error": "border-rose-500/30 bg-rose-500/10 text-rose-300",
   unreachable: "border-zinc-500/30 bg-zinc-500/10 text-zinc-300",
 };
+
+/** Why an unreachable entry failed, as the checker recorded it. */
+export const UNREACHABLE_REASON_LABELS: Record<string, string> = {
+  timeout: "timeout",
+  tls: "TLS failure",
+  dns: "DNS failure",
+  refused: "connection refused",
+  "empty-page": "no page content",
+};
+
+/**
+ * Unreachable entries of a snapshot counted by reason, largest first.
+ * Counted from the entries every time so the page can never show a
+ * number the snapshot does not contain.
+ */
+export function unreachableByReason(
+  entries: Pick<HealthEntry, "status" | "reason">[],
+): { reason: string; label: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const e of entries) {
+    if (e.status !== "unreachable") continue;
+    const reason = e.reason ?? "unknown";
+    counts.set(reason, (counts.get(reason) ?? 0) + 1);
+  }
+  return [...counts.entries()]
+    .map(([reason, count]) => ({ reason, label: UNREACHABLE_REASON_LABELS[reason] ?? reason, count }))
+    .sort((a, b) => b.count - a.count || a.reason.localeCompare(b.reason));
+}
