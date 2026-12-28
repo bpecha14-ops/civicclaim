@@ -16,7 +16,6 @@ const BUSINESS_JUMPS = [
   { key: "scanner", anchor: "scanner" },
   { key: "settlements", anchor: "settlements" },
   { key: "ieepa", anchor: "ieepa" },
-  { key: "waitlist", anchor: "waitlist" },
 ] as const;
 
 const spring = { type: "spring" as const, stiffness: 92, damping: 18 };

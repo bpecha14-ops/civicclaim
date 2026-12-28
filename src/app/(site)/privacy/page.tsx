@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy",
   description:
-    "No accounts, no tracking cookies, answers computed in the browser. Exactly what is collected and what is not.",
+    "No accounts, no analytics, no tracking cookies; answers are computed in the browser. Exactly what leaves it and what does not.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -33,7 +33,7 @@ export default function PrivacyPage() {
             {[
               "No accounts, no login, no newsletter signup on the citizen layer.",
               "No wizard answers, ever: the eligibility engine runs in your browser; state lives in memory and is wiped on reload.",
-              "No cookies for tracking — see the analytics section below.",
+              "No cookies, and no analytics of any kind — see the section below.",
               "No personal data in the open-data downloads.",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
@@ -65,22 +65,35 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-zinc-50">Analytics</h2>
+          <h2 className="text-lg font-semibold text-zinc-50">
+            No analytics, no counters
+          </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            If analytics are enabled on a deployment they are cookieless
-            and aggregate-only: page views by route, referrer class and
-            approximate country, with IP addresses truncated before
-            storage. There is no cross-site tracking, no fingerprinting
-            and no session recording. The events counted are usage
-            counters only: a page was viewed, the catalog search was
-            used (query length — never the query text), the scanner
-            ran, the claim dialog was opened, a waitlist form was
-            submitted, a chat message was sent, the CSV was downloaded,
-            the interface language was changed. You can inspect every
-            outbound request your browser makes with its developer
-            tools — the site makes none after page load except the AI
-            chat you initiate and these anonymous counters.
+            The site has no analytics. Pages do not report a view, and the
+            checker, the scanner, the calculator, the search and the
+            downloads do not report that they were used — not even as an
+            anonymous count. There are no tracking scripts, no cookies, no
+            fingerprinting and no session recording. You can inspect every
+            request your browser makes with its developer tools: after a
+            page has loaded, the site makes none until you act, and the
+            only ones it then makes are listed on this page.
           </p>
+          <ul className="panel-black mt-4 space-y-2 rounded-2xl p-5 text-sm text-zinc-300">
+            {[
+              "World Library search: the countries you select are sent to build the checklist. The name you type stays in your browser.",
+              "Eligibility check, purchase scanner and refund calculator: everything runs in your browser; no answers, files or counts are sent.",
+              "Open-data downloads (JSON, CSV, schema, rule pack): plain file requests with nothing attached.",
+              "AI guide: only when you choose to send a message — see the section above.",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cf-teal"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section>
@@ -98,13 +111,15 @@ export default function PrivacyPage() {
 
         <section>
           <h2 className="text-lg font-semibold text-zinc-50">
-            Institutional requests
+            Organizations
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            If an organization contacts us through the business form, that
-            correspondence is kept for the duration of the conversation.
-            Individual requests are never sold, shared or used for
-            outreach — see the terms.
+            There is no signup or lead form. An organization that asks for
+            optional support does so through the public repository issues
+            or the report address above, and that correspondence is kept
+            for the duration of the conversation. Nothing about how you
+            use the checker is sold, shared or used for outreach — see the
+            terms.
           </p>
         </section>
       </div>

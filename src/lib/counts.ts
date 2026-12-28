@@ -1,6 +1,6 @@
 /**
  * Live counts computed straight from the data layer — for SERVER-side
- * copy only (metadata, JSON-LD, /business). Importing this module pulls
+ * copy only (metadata, JSON-LD, /for-organizations). Importing this module pulls
  * programs-data.ts (141 KB) and world-registry.ts into the bundle, so
  * never import it from a "use client" component: client-side surfaces
  * use the slim PROGRAM_COUNTS snapshot in data-sources.ts, whose

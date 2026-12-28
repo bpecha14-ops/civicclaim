@@ -9,7 +9,7 @@ const guideDict = {
   tips: {
     how: [
       "New here? The whole flow is: answer a few questions, see matching programs with reasons, file with a checklist. No signup needed.",
-      "Three steps, zero cost for individuals. Businesses get a purchase scanner too — it even has a realistic sample.",
+      "Three steps, and everything is free. Importers get a purchase scanner too — it even has a realistic sample.",
     ],
     tools: [
       "Every form now lives on the toolkit page — search, eligibility check, claim checklists, the business scanner and the refund calculator.",
@@ -29,7 +29,7 @@ const guideDict = {
     ],
     engine: [
       "This is the freshness machinery: open APIs, monitored official pages, and request-access registries — all documented.",
-      "Our whole database is CC BY 4.0. Institutional partners get SLA freshness and change alerts via the API.",
+      "Our whole database is CC BY 4.0, and every record carries the date it was last checked against its official source.",
     ],
     library: [
       "Psst — the name you type here never leaves your browser. Pick your countries and get a free checklist of official registries.",
@@ -51,21 +51,9 @@ const guideDict = {
       "Paid tariffs in 2025+? The Supreme Court struck IEEPA duties down — every dollar is refundable with interest. Try $120,000 in the calculator.",
       "Interest on pending IEEPA refunds accrues at roughly $650M a month. Waiting is expensive.",
     ],
-    sponsor: [
-      "The citizen layer is free forever — institutions pay for API and SLA, sponsors fund new countries. Nobody sells user requests.",
-      "Foundations: this page is the sustainability model donors ask about — open data, public metrics, CC BY licensing.",
-    ],
-    business: [
-      "The business layer in one place: six recovery channels, the institutional API and the sponsorship model.",
-      "Citizens keep the free toolkit — this page is for companies, NGOs and donors. The interactive forms live in the toolkit.",
-    ],
     faq: [
       "Good questions live here — including 'is this legal advice?' (spoiler: no, we are not a law firm).",
       "The FAQ covers privacy, eligibility and what happens after you file. Two minutes well spent.",
-    ],
-    waitlist: [
-      "Last stop! Join the partner list — or just ask our AI assistant anything: click me here or the spark button in the corner.",
-      "NGOs and libraries: the community tools are free. The waitlist unlocks the API track and country sponsorships.",
     ],
   },
   ask: {
@@ -80,9 +68,7 @@ const guideDict = {
     scanner: "How does the scanner match my purchases to settlement funds?",
     settlements: "Which settlement funds are still open and closing soon?",
     ieepa: "How do I claim IEEPA tariff refunds through CBP CAPE?",
-    sponsor: "How is CivicClaim funded, and what do sponsors get?",
     faq: "Is CivicClaim legitimate, and is it legal advice?",
-    waitlist: "What do I get by joining the partner list?",
   },
 };
 

@@ -8,21 +8,21 @@ Live at **https://civicclaim.tech** (that domain is the primary production
 URL; older deployment URLs 308-redirect to it). Status: **Live Public
 Beta (v1.0)**.
 
-A B2B2C Financial Recovery & RegTech platform — the Credit Karma model:
-free forever for individuals, commercial for importers, SMBs and
-enterprises. The consumer lane is a global directory of official
-unclaimed-money databases: bank deposits, pensions, tax refunds,
-insurance payouts, court funds and investor balances. The commercial
-lane is in-browser recovery tooling for the $166B+ U.S. IEEPA
-tariff-refund program (post-SCOTUS, CBP CAPE), duty drawback and B2B
-class-action settlements.
+An independent, free public good: people check rights, benefits,
+pensions, refunds and unclaimed money in their browser — no account, no
+ads, no tracking, and no language model in the matching. The public
+layer is a global directory of official unclaimed-money databases: bank
+deposits, pensions, tax refunds, insurance payouts, court funds and
+investor balances. Importers get the same free in-browser tools for the
+U.S. IEEPA tariff-refund program (post-SCOTUS, CBP CAPE), duty drawback
+and B2B class-action settlements.
 
 ## What's inside
 
-- **Two lanes, above the fold** — consumers ($0 forever: unclaimed
-  property, pensions, tax credits, settlements — 100% private,
-  in-browser) and importers/SMBs (Commercial RegTech: ACE/purchase-CSV
-  audit for IEEPA refunds, drawback, B2B settlements).
+- **Two lanes, above the fold** — individuals (unclaimed property,
+  pensions, tax credits, settlements — 100% private, in-browser) and
+  importers (a free ACE/purchase-CSV check for IEEPA refunds, drawback
+  and B2B settlements).
 - **World Library** — 49 markets, 65+ official sources, every entry
   verified against the regulator's own publications (central banks,
   treasury programs, deposit insurers, securities regulators).
@@ -39,12 +39,13 @@ class-action settlements.
   direct links to the court-appointed administrators.
 - **IEEPA calculator** — estimate tariff-refund exposure with statutory
   interest for importers ($120K → $123,044 verified demo).
-- **Commercial tiers** — Individual & Legal Aid $0 forever; Importer &
-  SMB Recovery Pro $199/mo (or 10% success-fee pilot); Enterprise &
-  Fintech API $1,500+/mo custom SLA (white-label eligibility engine,
-  verified rule webhooks, bulk IEEPA matching, claim packets). The
-  lightweight Public Directory Index (names, countries, summaries,
-  official links) stays open under CC BY 4.0.
+- **Open by default** — the engine, the checker, the scanner and
+  calculator, the widget and the Public Directory Index (names,
+  countries, summaries, official links) are free for everyone, with MIT
+  code and CC BY 4.0 data. Organizations can request optional support,
+  maintenance and a history of rule updates on
+  [`/for-organizations`](https://civicclaim.tech/for-organizations);
+  access to the checker never depends on it.
 - **AI duo** — Goldie, a golden coin who roams the site as the live
   guide: she watches which section you are reading and drops contextual
   tips. Clicking Goldie opens the chat with a pre-filled question. The
@@ -96,7 +97,7 @@ over the same data files.
   the committed file is older than the data layer; the test suite runs it.
 - **Embeddable widget** — [`/embed`](https://civicclaim.tech/embed) documents
   the widget at `/widget` and `/widget/[code]`. It renders from the bare root
-  layout: no header, footer, fonts, stylesheet, pageview beacon or AI guide.
+  layout: no header, footer, fonts, stylesheet or AI guide.
   It sets no cookies, stores nothing, sends nothing about the visitor and
   makes no request after load. The only value read from the URL is an
   allowlisted two-letter jurisdiction code. `/widget` is the only route that
@@ -115,7 +116,7 @@ over the same data files.
 ## Tests
 
 ```bash
-npm test                    # Vitest — 182 tests
+npm test                    # Vitest
 ```
 
 The suite enforces the project's core promises: every program record
@@ -123,8 +124,10 @@ passes a strict schema ("no source — no result": official https source,
 verified status, real check date, concrete next steps), the World Library
 is sanctions-clean with ISO-correct flags, the eligibility engine's
 boundaries are deterministic, the scan engine's math (including the
-$120,000 → $123,044 IEEPA demo) is pinned, and every count shown in
-shipped copy equals the live data layer.
+$120,000 → $123,044 IEEPA demo) is pinned, every count shown in
+shipped copy equals the live data layer, and the public site ships no
+telemetry source and no commercial copy (no analytics route, no counter
+calls, no prices in the shipped text or structured data).
 
 The infrastructure above is pinned the same way. The committed rule pack
 must equal what the data layer produces today and validate against its own
@@ -144,20 +147,21 @@ exists.
   to personalize the on-screen checklist. It is never transmitted to our
   servers and never stored. Only the list of country codes you select is
   sent (over HTTPS) to build the checklist, and it is not stored either.
-- **Scanner** — your purchases export is parsed and matched entirely in
-  your browser. The file is never uploaded anywhere. The only thing ever
-  recorded is two anonymous counters: rows parsed and matches found —
-  no file contents, no names, no amounts.
-- **Waitlist / claim-pack requests** — when you explicitly submit an email
-  to join the launch list or request a claim pack, that email (and the
-  optional company name) is stored for the sole purpose of contacting you
-  about the thing you asked for. You can request deletion at any time —
-  records are removed promptly and without questions.
+- **Eligibility check, scanner and calculator** — your answers and your
+  purchases export are processed and matched entirely in your browser.
+  Nothing is uploaded, and nothing about the check — not even a count —
+  is recorded.
+- **AI guide** — only the text you choose to type into the chat is sent
+  to the configured model provider to generate a reply; nothing is
+  stored. The checker, the scanner and the calculator never call a model.
+- **No analytics** — the site records no page views and no usage
+  counters of any kind. You can confirm this in your browser's developer
+  tools: a page makes no request after it has loaded until you act.
 
-Personal information submitted through the explicit signup forms is never
-sold, rented, shared, transferred or disclosed to any third party, and is
-never used for advertising, marketing or profiling. There are no trackers,
-no analytics pixels and no advertising SDKs.
+Personal information is never sold, rented, shared, transferred or
+disclosed to any third party, and is never used for advertising,
+marketing or profiling. There are no trackers, no analytics pixels and
+no advertising SDKs.
 
 ## Data sources
 

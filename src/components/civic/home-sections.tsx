@@ -95,8 +95,8 @@ function Hero() {
             {t("site.home.hero.subtitle")}
           </motion.p>
 
-          {/* Two lanes, above the fold: consumers ($0 forever) and
-              importers/SMBs (commercial recovery) — equal billing. */}
+          {/* Two lanes, above the fold: individuals and
+              importers — the same free service for both. */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -274,7 +274,7 @@ function ExampleResult() {
             </div>
           </div>
 
-          {/* Commercial lane — the business twin of the card above:
+          {/* Importer lane — the business twin of the card above:
               the verified IEEPA tariff-refund recovery, computed the
               same way the live calculator does it. */}
           <motion.div {...fadeUp} className="panel-black mt-4 rounded-2xl border border-amber-400/25 p-6 sm:p-8">

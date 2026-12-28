@@ -4,8 +4,8 @@ import { buildWidgetData } from "@/lib/widget-data";
 
 /**
  * /widget — the standalone, embeddable eligibility finder. Renders from the
- * bare root layout: no site header, footer, stylesheet, fonts, pageview
- * beacon or AI guide. Accepts `?jurisdiction=<code>` (strictly allowlisted,
+ * bare root layout: no site header, footer, stylesheet, fonts or AI guide.
+ * Like the rest of the site it sends no analytics. Accepts `?jurisdiction=<code>` (strictly allowlisted,
  * see src/lib/jurisdictions.ts) and `?theme=dark`. Nothing else is read from
  * the URL and nothing is written to it.
  */

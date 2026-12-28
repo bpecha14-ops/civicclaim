@@ -5,12 +5,12 @@ import { CivicModules } from "./civic-modules";
 import { InView } from "./in-view";
 
 /**
- * The toolkit page body: every interactive form of CivicClaim.
+ * The toolkit page body: every interactive form of CivicClaim, all free.
  *
  * The three citizen modules (search → wizard → claim assistant) mount
- * immediately — they are the reason visitors come here. The business
- * tools below are code-split and mount when scrolled near, so the page
- * stays responsive no matter how far it stretches.
+ * immediately — they are the reason visitors come here. The free
+ * importer tools below are code-split and mount when scrolled near, so
+ * the page stays responsive no matter how far it stretches.
  */
 
 function ChunkPlaceholder({ minHeight }: { minHeight: number }) {
@@ -40,19 +40,14 @@ const TariffCalculator = dynamic(
   { ssr: false, loading: () => <ChunkPlaceholder minHeight={620} /> },
 );
 
-const Waitlist = dynamic(() => import("./waitlist").then((m) => ({ default: m.Waitlist })), {
-  ssr: false,
-  loading: () => <ChunkPlaceholder minHeight={560} />,
-});
-
 export function ToolsPage() {
   return (
     <>
       {/* Citizen layer — mounts immediately */}
       <CivicModules />
 
-      {/* Business & money-recovery layer — mounts on approach;
-          the placeholder keeps the anchor target so #hash links work */}
+      {/* Free importer tools — mount on approach; the placeholder keeps
+          the anchor target so #hash links work */}
       <InView minHeight={760} id="scanner">
         <Scanner />
       </InView>
@@ -61,9 +56,6 @@ export function ToolsPage() {
       </InView>
       <InView minHeight={620} id="ieepa">
         <TariffCalculator />
-      </InView>
-      <InView minHeight={560} id="waitlist">
-        <Waitlist />
       </InView>
     </>
   );

@@ -4,8 +4,8 @@ import "../site-css";
 /**
  * Layout of the public site (home, catalog, data, tools, docs pages). The
  * root layout stays bare on purpose so standalone routes — the embeddable
- * `/widget` — ship without the site CSS, fonts, header, footer, the
- * pageview beacon or the AI guide.
+ * `/widget` — ship without the site CSS, fonts, header, footer or the AI
+ * guide. The site sends no pageview or action telemetry anywhere.
  */
 export default function SiteLayout({
   children,

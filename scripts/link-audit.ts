@@ -28,7 +28,7 @@ for (const f of files) {
 }
 
 const APP_ROUTES = new Set<string>([
-  "/", "/about", "/admin", "/business", "/contribute", "/coverage",
+  "/", "/about", "/for-organizations", "/contribute", "/coverage",
   "/data", "/impact", "/method", "/privacy", "/terms", "/tools",
   "/sitemap.xml",
 ]);

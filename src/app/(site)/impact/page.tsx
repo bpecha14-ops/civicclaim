@@ -46,13 +46,12 @@ export default function ImpactPage() {
           </p>
           <p className="mt-4 text-sm leading-relaxed text-zinc-300">
             CivicClaim is live and fully usable: the catalog, the
-            anonymous eligibility wizard, the business scanner and the
-            tariff-refund calculator all run today. Aggregate usage
-            numbers appear on this page as they accumulate — anonymous
-            counts only: runs by country and domain, result counts,
-            pilot outcomes with dates and participant counts, and the
-            error-report record below. Each figure carries its own
-            as-of date, and none is ever invented.
+            anonymous eligibility wizard, the importer scanner and the
+            tariff-refund calculator all run today. The site counts no
+            usage — it sends no analytics — so this page will never show
+            runs, visitors or result counts. Every figure below is
+            computed from the data files or comes from the dated
+            error-report record, and none is ever invented.
           </p>
           <dl className="mt-5 grid gap-4 sm:grid-cols-3">
             <div>

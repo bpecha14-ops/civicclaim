@@ -4,8 +4,7 @@ import { COUNTRY_TOTAL } from "@/lib/counts";
 
 /**
  * Root layout — deliberately bare: <html> and <body> only. The public site
- * chrome (fonts, stylesheet, header, footer, pageview beacon, AI guide)
- * lives in the `(site)` route group, so standalone routes such as the
+ * chrome (fonts, stylesheet, header, footer, AI guide) lives in the `(site)`
  * embeddable `/widget` render without any of it.
  */
 
@@ -22,7 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "CivicClaim — find out what you're owed under official programs",
-    description: `Official benefits, compensations, tax credits, refunds and unclaimed money across ${COUNTRY_TOTAL} countries — with a source and a last-checked date on every answer. Free forever for individuals.`,
+    description: `Official benefits, compensations, tax credits, refunds and unclaimed money across ${COUNTRY_TOTAL} countries — with a source and a last-checked date on every answer. Free, no account, no tracking.`,
     url: "/",
     siteName: "CivicClaim",
     type: "website",
@@ -39,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "CivicClaim — find out what you're owed under official programs",
-    description: `Official benefits, compensations, tax credits, refunds and unclaimed money across ${COUNTRY_TOTAL} countries. Free forever for individuals.`,
+    description: `Official benefits, compensations, tax credits, refunds and unclaimed money across ${COUNTRY_TOTAL} countries. Free, no account, no tracking.`,
   },
 };
 

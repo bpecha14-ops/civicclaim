@@ -20,7 +20,7 @@ const scannerDict = {
   },
   loadSample: "No data handy? Load a realistic sample",
   runSampleNow: "Try 1-Click Sample Importer CSV ($123K IEEPA + Settlements)",
-  privacyNote: "We store aggregate scan stats only — never your rows.",
+  privacyNote: "Nothing about your scan leaves this page — not even a count. Your rows stay in your browser.",
   preview: {
     usableRowsLabel: "usable rows",
     skipped: "{count} skipped",
@@ -60,8 +60,8 @@ const scannerDict = {
     ieepaIncluded:
       "Includes IEEPA tariff refunds of {low}–{high} (duties back + statutory interest, before filing costs).",
     missedClosed:
-      "You also missed {low}–{high} in claims that already closed. Monitoring makes sure that never happens again.",
-    claimCta: "Claim with CivicClaim",
+      "You also missed {low}–{high} in claims that already closed.",
+    claimCta: "How to claim",
     scanAnother: "Scan another file",
   },
   match: {
@@ -74,8 +74,8 @@ const scannerDict = {
     estimatedRecovery: "Estimated recovery",
     whoCanClaimLabel: "Who can claim: ",
     evidenceLabel: "Evidence: ",
-    claimCta: "Claim with CivicClaim",
-    closedCta: "Closed — join watchlist",
+    claimCta: "How to claim",
+    closedCta: "Closed",
     officialSite: "Official site",
   },
   disclaimer:

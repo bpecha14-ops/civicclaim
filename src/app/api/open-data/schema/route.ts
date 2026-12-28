@@ -4,8 +4,7 @@ import { FRESHNESS_DAYS } from "@/lib/rights-packages";
 /**
  * Public Directory Index API — the JSON schema of the directory-package
  * format (facts.json), documented from the actual TypeScript types.
- * The full commercial fields (eligibility rules, steps, documents,
- * amounts, claim packets) ship behind API keys — see /business.
+ * Free, no key required; nothing about the request is recorded.
  */
 
 export function GET() {

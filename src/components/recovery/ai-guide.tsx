@@ -23,7 +23,7 @@ interface SectionSpot {
   leftVw: number;
 }
 
-/** Main page — overview sections (business narrative lives on /business). */
+/** Main page — overview sections. */
 const HOME_SECTION_SPOTS: SectionSpot[] = [
   { id: "how", leftVw: 4 },
   { id: "coverage", leftVw: 16 },
@@ -41,13 +41,6 @@ const TOOLS_SECTION_SPOTS: SectionSpot[] = [
   { id: "scanner", leftVw: 43 },
   { id: "settlements", leftVw: 56 },
   { id: "ieepa", leftVw: 69 },
-  { id: "waitlist", leftVw: 82 },
-];
-
-/** Business & partners page — channels + sponsorship. */
-const BUSINESS_SECTION_SPOTS: SectionSpot[] = [
-  { id: "channels", leftVw: 28 },
-  { id: "sponsor", leftVw: 66 },
 ];
 
 export function AiGuide() {
@@ -57,9 +50,7 @@ export function AiGuide() {
   // ARIA walks a different set of sections on each page.
   const sectionSpots = pathname.startsWith("/tools")
     ? TOOLS_SECTION_SPOTS
-    : pathname.startsWith("/business")
-      ? BUSINESS_SECTION_SPOTS
-      : HOME_SECTION_SPOTS;
+    : HOME_SECTION_SPOTS;
   const [activeId, setActiveId] = useState<string | null>(null);
   const [tip, setTip] = useState<string | null>(null);
   const [muted, setMuted] = useState(false);

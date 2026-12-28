@@ -8,13 +8,13 @@ import { FRESHNESS_DAYS, globalStats, PACKAGES } from "@/lib/rights-packages";
  * /data — the Public Directory Index: downloads, the schema, licenses
  * and the read-only directory API. The changelog is rendered from the
  * history embedded in the data files (updatedNote + lastChecked per
- * program). The commercial engine behind it is described on /business.
+ * program). Everything here is free and needs no key.
  */
 
 export const metadata: Metadata = {
   title: "Open data — Public Directory Index",
   description:
-    "Download the Public Directory Index as JSON or CSV — program names, countries, summaries and official links under CC BY 4.0. The commercial engine (full rules, claim packets, bulk matching, webhooks) is available via API keys on /business.",
+    "Download the Public Directory Index as JSON or CSV — program names, countries, summaries and official links under CC BY 4.0. Free, no key required.",
   alternates: { canonical: "/data" },
 };
 
@@ -237,15 +237,11 @@ export default function DataPage() {
           </p>
         </div>
         <p className="mt-3 text-sm text-zinc-400">
-          No key required — this is the lightweight Public Directory Index
-          (names, countries, summaries, official links). Responses are
-          cached for an hour. The commercial engine — full eligibility
-          rules, filing steps, claim packets, bulk IEEPA matching and
-          rule-change webhooks — runs behind API keys:{" "}
-          <Link href="/business" className="text-cf-cyan hover:underline">
-            /business
-          </Link>
-          .
+          No key required — this is the Public Directory Index (names,
+          countries, summaries, official links), free for everyone.
+          Responses are cached for an hour. The full rule pack with
+          eligibility rules, amounts, deadlines and next steps is the
+          versioned export linked above, under the same CC BY 4.0 license.
         </p>
       </section>
 

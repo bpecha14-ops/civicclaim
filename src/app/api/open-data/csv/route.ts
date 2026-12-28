@@ -1,16 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PROGRAMS } from "@/lib/programs-data";
 import { DOMAIN_BY_CATEGORY, packageForProgram } from "@/lib/rights-packages";
-import { logEvent } from "@/lib/analytics";
 
 /**
- * Public Directory Index — the lightweight open-data CSV: program names,
- * country, domain, category, agency, a short summary and the official
- * links (source + apply). Free for transparency under CC BY 4.0.
- * The commercial engine (full eligibility rules, steps, documents,
- * amounts, bulk IEEPA matching, webhooks) is available via API keys —
- * see /business. No key required for this directory; fair-use limits
- * apply.
+ * Public Directory Index — the open-data CSV: program names, country,
+ * domain, category, agency, a short summary and the official links
+ * (source + apply). Free for everyone under CC BY 4.0, no key required.
+ * Nothing about the request is recorded.
  */
 
 function csvEscape(value: string | number | null): string {
@@ -56,16 +52,6 @@ export async function GET(req: NextRequest) {
   );
 
   const csv = [HEADERS.join(","), ...rows].join("\n");
-
-  // Aggregate download counter (no IP storage — see logEvent).
-  void logEvent(req, {
-    kind: "event",
-    name: "csv_download",
-    meta: {
-      country: country || "all",
-      rows: rows.length,
-    },
-  });
 
   return new NextResponse(csv, {
     headers: {

@@ -158,7 +158,7 @@ export default function EmbedPage() {
           </h2>
           <ul className="panel-black mt-4 space-y-2 rounded-2xl p-5 text-sm text-zinc-300">
             {[
-              "No cookies, no localStorage or sessionStorage, no analytics, no pageview beacon. The widget route renders without any of the site's tracking components.",
+              "No cookies, no localStorage or sessionStorage, no analytics and no pageview beacon — the whole site sends none. The widget route renders from the bare root layout without the site chrome.",
               "No request after the page has loaded: the program list is built into the page at build time.",
               "The only URL parameters are the jurisdiction code and the theme, both checked against a fixed list. Nothing about the visitor is ever placed in the URL.",
               "Filtering by situation runs in the frame's memory only and is cleared on reload.",

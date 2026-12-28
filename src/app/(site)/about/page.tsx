@@ -49,15 +49,16 @@ export default function AboutPage() {
 
       <section className="mt-10">
         <h2 className="text-xl font-bold text-zinc-50">
-          Why it&apos;s free for individuals
+          Why it is free
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-          Rights information is public by law — the only fair product is
-          one where individuals never pay. The free citizen layer is
-          funded by institutions (agencies, insurers, researchers) who pay
-          for API access, bulk data and service guarantees, and by
-          sponsors who finance new countries and languages. Individual
-          requests are never sold. The data and the code are public, so
+          Rights information is public by law, so the only fair product is
+          one that nobody has to pay for. CivicClaim is an independent
+          free public good: the engine, the checker, the widget and the
+          open data cost nothing and carry no account, no advertising and
+          no tracking. Organizations that want help with maintenance or a
+          history of rule updates can ask for it on a separate page —
+          access never depends on it. The data and the code are public, so
           the layer can outlive any single team.
         </p>
       </section>

@@ -2,12 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { PACKAGES, FRESHNESS_DAYS, type RightsPackage } from "@/lib/rights-packages";
 
 /**
- * Public Directory Index API — the lightweight open-data layer in
- * facts.json format: package metadata, program identity, summaries and
- * the official source links. Free under CC BY 4.0 for transparency.
- * The commercial engine (full deterministic eligibility rules, filing
- * steps, document checklists, amounts, claim-packet generation, bulk
- * matching, webhooks) ships behind API keys — see /business.
+ * Public Directory Index API — the open-data layer in facts.json
+ * format: package metadata, program identity, summaries and the
+ * official source links. Free under CC BY 4.0, no key required, and
+ * nothing about the request is recorded.
  * Filter per package: ?country=United+States&domain=benefits
  */
 

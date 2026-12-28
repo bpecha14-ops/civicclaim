@@ -6,6 +6,19 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   reactStrictMode: false,
+  // /business used to be the commercial page. It now leads to the quiet
+  // "For organizations" page, so existing inbound links keep working.
+  // Temporary (307) rather than permanent so the destination can still be
+  // changed while the page is under review.
+  async redirects() {
+    return [
+      {
+        source: "/business",
+        destination: "/for-organizations",
+        permanent: false,
+      },
+    ];
+  },
   // Next.js 16 compares the request's bare hostname (no protocol) against
   // these entries, so they must be hostnames/wildcards — never full URLs.
   // `*.space-z.ai` covers every preview subdomain across sessions.

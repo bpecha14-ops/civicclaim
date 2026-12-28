@@ -7,7 +7,8 @@ import "@/app/site-css";
  * Layout of /check-advice.
  *
  * The page keeps the public header and footer, and nothing else that the
- * site chrome adds: no pageview beacon, no AI guide, no assistant. The
+ * site chrome adds: no AI guide, no assistant. The site sends no
+ * pageview or action telemetry on any route. The
  * page makes no request of its own beyond the document and its static
  * assets, which is what "client-side only" on the page promises.
  */

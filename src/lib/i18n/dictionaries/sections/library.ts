@@ -35,7 +35,7 @@ const libraryDict = {
     "No market matches “{query}” — try the full name, e.g. “Japan”.",
   buildChecklist: "Build my free checklist",
   searchPrivacy:
-    "Free forever, no tiers. We keep your search on file so we can alert you when new registries go live for your countries — that's the entire model. Delete anytime.",
+    "Free, no account. Nothing about your search is kept: the name stays in your browser, and only the countries you pick are sent to build the checklist.",
   errorNameRequired: "Tell us the name to search for.",
   errorNoCountries:
     "Pick at least one country you've lived, worked or banked in.",
@@ -60,15 +60,15 @@ const libraryDict = {
   viewSources: "View the sources",
   launchesHere: "Launches here as we verify the claim paths.",
   referralEyebrow: "Found $40 for yourself?",
-  referralTitle: "Your business is owed",
-  referralTitleGold: "100× more.",
+  referralTitle: "Your business may be owed",
+  referralTitleGold: "more.",
   referralText:
-    "The same bureaucracy, at company scale: tariff refunds on every import, class actions on every purchase order, drawback on every re-export. Point the scanner at your company's books and see the real number.",
-  runBusinessScan: "Run the business scan",
+    "The same bureaucracy at company scale: tariff refunds on imports, class actions on purchase orders, drawback on re-exports. The free scanner checks your company's purchase file in your browser — nothing is uploaded.",
+  runBusinessScan: "Open the free scanner",
   principles: [
     {
-      title: "Free forever — DIY-first",
-      text: "We tell you exactly how to file yourself, in minutes. No middleman required, ever. No paid tiers for people, period.",
+      title: "Free and DIY-first",
+      text: "We tell you exactly how to file yourself, in minutes. No middleman required, ever, and no paid tier for anyone.",
     },
     {
       title: "Official links only",

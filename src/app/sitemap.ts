@@ -13,7 +13,7 @@ const STATIC_ROUTES = [
   "/health",
   "/embed",
   "/audit",
-  "/business",
+  "/for-organizations",
   "/contribute",
   "/coverage",
   "/data",

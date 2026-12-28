@@ -36,21 +36,21 @@ const siteDict = {
     hero: {
       title: "Find out what you're owed under official programs.",
       subtitle:
-        "Free and private for individuals — every answer carries an official source, a verification date, and the next step. Businesses recover more: IEEPA tariff refunds, duty drawback and open settlements. No source — no result.",
+        "Free, private and account-free — every answer carries an official source, a verification date, and the next step. Importers get the same free tools for tariff refunds and open settlements. No source — no result.",
       ctaPrimary: "Check what I'm owed",
       ctaSecondary: "Browse programs",
       trust: [
-        "Free forever for individuals",
+        "Free for everyone",
         "Official source on every result",
         "Eligibility runs in your browser",
       ],
-      laneConsumerTitle: "For individuals — $0 forever",
+      laneConsumerTitle: "For individuals — always free",
       laneConsumerBody:
         "Unclaimed property, pensions, tax credits and class-action settlements. 100% private: the eligibility wizard runs in your browser, no account, nothing stored.",
       laneConsumerCta: "Try 1-Click Personal Audit",
-      laneBusinessTitle: "For importers & businesses — Commercial RegTech",
+      laneBusinessTitle: "For importers & businesses — the same free tools",
       laneBusinessBody:
-        "In-browser ACE / purchase-CSV audit for the $166B+ U.S. IEEPA tariff refunds (post-SCOTUS, CBP CAPE reliquidation), duty drawback and B2B class-action settlements. Audit-ready claim checklists.",
+        "A free in-browser check of ACE or purchase CSV files against the U.S. IEEPA tariff refunds (post-SCOTUS, CBP CAPE reliquidation), duty drawback and B2B class-action settlements, with a claim checklist for every match. Nothing is uploaded.",
       laneBusinessCta: "Try 1-Click Sample Importer CSV",
       laneBusinessNote: "No file leaves your browser — matching is local.",
     },
@@ -62,7 +62,7 @@ const siteDict = {
       deadline: "Deadline",
       seeBreakdown: "See full breakdown",
       commercial: {
-        eyebrow: "A commercial result",
+        eyebrow: "An importer result",
         title: "What a business recovery looks like",
         verdict: "Refund due with statutory interest",
         matchedRule: "IEEPA duties paid Feb–Jun 2025 — refundable under CAPE",
@@ -113,7 +113,7 @@ const siteDict = {
       items: [
         {
           q: "Is this free?",
-          a: "Yes — free forever for individuals. Institutions (agencies, insurers, researchers) pay for API access and guarantees; that funds the free citizen layer. Individuals never pay.",
+          a: "Yes. CivicClaim is an independent, free public good: the checker, the purchase scanner, the refund calculator, the widget and the open data cost nothing and need no account. Organizations can ask for optional support on a separate page — nothing you can use here depends on it.",
         },
         {
           q: "Is this legal advice?",
@@ -132,8 +132,8 @@ const siteDict = {
           a: "Named local verifiers — legal aid attorneys, paralegals and clinics — sign every package; their name, role and date are visible on the package and its program pages.",
         },
         {
-          q: "How do you make money?",
-          a: "Credit Karma model: individuals never pay. Businesses pay for recovery tooling ($199/mo Recovery Pro) and enterprises for the verified API with SLAs and webhooks ($1,500+/mo) — that funds the free citizen layer. Individual requests are never sold.",
+          q: "Who pays for this?",
+          a: "Nobody pays to use it. CivicClaim has no advertising and no paid tier; the code is MIT and the data is CC BY 4.0. Organizations that want help with maintenance or a history of rule updates can request it — that support is optional and separate from access.",
         },
       ],
     },

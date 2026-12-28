@@ -96,7 +96,7 @@ export function SiteFooter() {
               <Link href="/contribute" className="text-zinc-400 transition-colors hover:text-cf-cyan">
                 {t("site.footer.contribute")}
               </Link>
-              <Link href="/business" className="text-zinc-400 transition-colors hover:text-cf-cyan">
+              <Link href="/for-organizations" className="text-zinc-400 transition-colors hover:text-cf-cyan" data-testid="footer-for-organizations">
                 {t("site.footer.organizations")}
               </Link>
               <a

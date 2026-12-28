@@ -90,16 +90,6 @@ export function Scanner() {
         return;
       }
       setResults(data);
-      void fetch("/api/scan", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          rowsParsed: data.rowsParsed,
-          matchesFound: data.matches.length,
-        }),
-      }).catch(() => {
-        /* counters are best-effort; ignore network failures */
-      });
       toast({
         title: t("scanner.toasts.demoTitle"),
         description: t("scanner.toasts.demoBody"),
@@ -132,8 +122,8 @@ export function Scanner() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  // Runs entirely in the browser: the export never leaves this page.
-  // Only two anonymous counters (rows parsed, matches found) are posted.
+  // Runs entirely in the browser: the export never leaves this page and
+  // nothing about the scan — not even a count — is sent anywhere.
   function handleScan() {
     if (!csvText.trim()) return;
     setLoading(true);
@@ -145,16 +135,6 @@ export function Scanner() {
         return;
       }
       setResults(data);
-      void fetch("/api/scan", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          rowsParsed: data.rowsParsed,
-          matchesFound: data.matches.length,
-        }),
-      }).catch(() => {
-        /* counters are best-effort; ignore network failures */
-      });
     } finally {
       setLoading(false);
     }

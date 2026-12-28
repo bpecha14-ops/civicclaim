@@ -1,33 +1,18 @@
 const claimDict = {
-  title: "Claim with CivicClaim",
-  titleDone: "Claim pack requested",
-  descriptionDone:
-    "Check your inbox — we only ask for the documents the administrator actually requires.",
+  title: "Claim it yourself — for free",
   descriptionContext:
-    "We'll prepare the paperwork for {context} and confirm every deadline with the official administrator. You pay only when funds arrive.",
+    "{context} is claimed directly with the official administrator or agency. CivicClaim does not file for you and never takes a fee.",
   descriptionDefault:
-    "We'll prepare the paperwork, confirm deadlines with the official administrator, and file until funds arrive. You pay only when money lands in your account.",
+    "Every match is claimed directly with the official administrator or agency. CivicClaim does not file for you and never takes a fee.",
   nextStepsTitle: "Next steps",
   nextSteps: [
-    "Send us your purchase evidence (invoices / exports).",
-    "We validate the claim and quote the success fee in writing.",
-    "Funds always flow directly to your business account.",
+    "Open the official claim page linked on the match — the court-appointed administrator or the agency itself.",
+    "Gather the evidence the notice asks for (proof of purchase, account statements or import entry numbers).",
+    "File before the deadline shown on the match. Funds always come from the administrator or agency, never through CivicClaim.",
   ],
-  emailLabel: "Work email",
-  emailPlaceholder: "cfo@company.com",
-  companyLabel: "Company",
-  companyPlaceholder: "Company name",
-  submit: "Get my claim pack",
-  submitting: "Saving…",
+  close: "Back to my matches",
   footerNote:
-    "No recovery, no fee. You can always file yourself via the official administrator — we link to every fund.",
-  invalidEmailTitle: "Enter a valid email",
-  invalidEmailBody: "We need one address to send your claim pack to.",
-  queuedTitle: "You're in the queue",
-  queuedBody:
-    "We'll reach out with your claim pack and the exact documents needed.",
-  errorTitle: "Something went wrong",
-  errorBody: "Please try again in a moment.",
+    "Free, with no account and no email: CivicClaim only shows the rules, the official link and the deadline.",
 };
 
 export default claimDict;
