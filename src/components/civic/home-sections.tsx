@@ -158,13 +158,13 @@ function CivicFaq() {
   );
 }
 
-export function HomeSections() {
+export function HomeSections({pensionReady, bankReady}: {pensionReady:boolean, bankReady:boolean}) {
   return (
     <div className="studio" data-testid="studio-home">
       <HeroStage />
       <TrustBar />
-      <YearExample />
-      <BankExample />
+      {pensionReady ? <YearExample /> : <p id="example" className="p-8">Needs review. <a className="underline" href="/health">Check sources</a></p>}
+      {bankReady ? <BankExample /> : <p className="p-8">Needs review. <a className="underline" href="/health">Check sources</a></p>}
       <FilmPlayer />
       <Community />
       <Evidence />

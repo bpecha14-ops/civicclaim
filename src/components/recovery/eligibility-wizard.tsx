@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -307,7 +307,7 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
       <Button
         variant="outline"
         className="border-zinc-700 bg-transparent text-zinc-300 hover:bg-cf-raised/60 hover:text-white"
-        onClick={() => (step === 0 ? setStarted(false) : setStep((s) => s - 1))}
+        onClick={() => (step === 0 ? setStarted(false) : setStep(step - 1))}
       >
         <ArrowLeft className="mr-1.5 h-4 w-4" aria-hidden="true" />
         {t("civic.wizard.back")}
@@ -315,7 +315,7 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
       {step < totalSteps - 1 && (
         <Button
           className="bg-gradient-to-b from-amber-200 via-amber-400 to-amber-500 font-semibold text-zinc-950 hover:brightness-110"
-          onClick={() => setStep((s) => s + 1)}
+          onClick={() => setStep(step + 1)}
         >
           {t("civic.wizard.next")}
           <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
@@ -364,14 +364,8 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
         </div>
         <Progress value={step >= totalSteps ? 100 : progressPct} className="mt-3 h-1.5 bg-cf-raised/80 [&>div]:bg-gradient-to-r [&>div]:from-amber-300 [&>div]:to-amber-500" />
 
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={step}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-          >
+        {/* Only one live set of controls. Exiting panels must never handle Continue. */}
+        <div key={step} data-wizard-step={step}>
             <Card className="panel-black mt-8 rounded-2xl border-zinc-800">
               <CardContent className="p-6 sm:p-8">
                 {step === 0 && (
@@ -633,6 +627,8 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
                       <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                       {t("civic.wizard.privacyNote")}
                     </p>
+                    {PROGRAMS.filter(p => p.country === profile.country && p.verification.status === "needs-review" && (!profile.categories.length || profile.categories.includes(p.category))).map(p =>
+                      <p key={p.id} role="status">{p.name} · Needs review. {p.verification.reason} <a href={p.sourceUrl} className="underline">Check official source</a></p>)}
                     {matches.length === 0 ? (
                       <div className="panel-black mt-6 rounded-2xl p-8 text-center">
                         <p className="text-sm text-zinc-400">{t("civic.wizard.empty")}</p>
@@ -752,8 +748,7 @@ export function EligibilityWizard({ onOpenClaim }: { onOpenClaim: (p: Program) =
                 {nav}
               </CardContent>
             </Card>
-          </motion.div>
-        </AnimatePresence>
+        </div>
       </div>
     </section>
   );

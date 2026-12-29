@@ -133,7 +133,10 @@ export function CheckAdvice() {
     setCountryId(next.id);
   };
 
-  const summary = checkAdviceLines(pc, uc, `${record.country}, ${record.name}`);
+  const pension = PROGRAMS.find(p=>p.id===PENSION_CREDIT.programId);
+  const pcReady = pension?.verification.status==="verified";
+  const bankReady = record.verification.status==="verified";
+  const summary = pcReady && bankReady ? checkAdviceLines(pc, uc, `${record.country}, ${record.name}`) : ["Needs review. See the official sources on the cards."];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
@@ -165,12 +168,13 @@ export function CheckAdvice() {
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         {/* ------------------------------------------------------------ Card 1 */}
+        {!pcReady ? <p role="status">Needs review. <a className="underline" href={pension?.sourceUrl}>Verify with the official agency</a></p> : (
         <section
           aria-labelledby="card-pension-heading"
           data-testid="card-pension"
           className="rounded-2xl border border-cf-line bg-cf-raised p-5 sm:p-6"
         >
-          <p className="font-mono text-xs tracking-widest text-cf-gold">Card 1</p>
+          <p className="font-mono text-xs tracking-widest text-cf-gold">Card 1 · Fictional example</p>
           <h2 id="card-pension-heading" className="mt-2 text-xl font-semibold text-zinc-50">
             Check advice I received
           </h2>
@@ -288,15 +292,16 @@ export function CheckAdvice() {
             Rates read on {PENSION_CREDIT.extrasSource.readOn}. Information, not
             advice; only the Pension Service decides a claim.
           </p>
-        </section>
+        </section>)}
 
         {/* ------------------------------------------------------------ Card 2 */}
+        {!bankReady ? <p role="status">Needs review. <a className="underline" href={record?.sourceUrl}>Verify with the official agency</a></p> : (
         <section
           aria-labelledby="card-abroad-heading"
           data-testid="card-abroad"
           className="rounded-2xl border border-cf-line bg-cf-raised p-5 sm:p-6"
         >
-          <p className="font-mono text-xs tracking-widest text-cf-gold">Card 2</p>
+          <p className="font-mono text-xs tracking-widest text-cf-gold">Card 2 · Fictional example</p>
           <h2 id="card-abroad-heading" className="mt-2 text-xl font-semibold text-zinc-50">
             I also had an account in another country
           </h2>
@@ -435,7 +440,7 @@ export function CheckAdvice() {
             Rules read on {UNCLAIMED_BALANCES.source.readOn}. Information, not
             advice.
           </p>
-        </section>
+        </section>)}
       </div>
 
       <div className="no-print mt-8 flex flex-wrap items-center gap-3">

@@ -137,7 +137,7 @@ const civicDict = {
     openLicense:
       "Our compilation and metadata: CC BY 4.0. Underlying official texts remain under their sources' terms.",
     openCode: "Code: open source",
-    repoUrl: "https://github.com/bpecha14-ops/recovery-os",
+    repoUrl: "https://github.com/bpecha14-ops/civicclaim",
   },
 };
 

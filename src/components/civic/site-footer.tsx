@@ -78,7 +78,7 @@ export function SiteFooter() {
           <Link href="/privacy">{t("site.footer.privacy")}</Link>
           <Link href="/terms">{t("site.footer.terms")}</Link>
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="font-mono text-xs">
-            github.com/bpecha14-ops/recovery-os
+            github.com/bpecha14-ops/civicclaim
           </a>
         </nav>
       </div>

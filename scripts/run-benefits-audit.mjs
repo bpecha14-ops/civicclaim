@@ -3,7 +3,7 @@
  * Benefits hallucination audit — an EXTERNAL evaluation script.
  *
  * It asks third-party chat models (Groq, OpenAI-compatible API) the questions
- * in data/audits/scenarios.json and grades their answers against the verified
+ * in data/live-scenarios.json and grades their answers against the verified
  * catalog records. It is run from GitHub Actions with GROQ_API_KEY; it is never
  * imported by the app, the matching engine, /widget or /health.
  *
@@ -24,7 +24,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ENDPOINT_DEFAULT = "https://api.groq.com/openai/v1";
-export const SCENARIOS_PATH = path.join(ROOT, "data/audits/scenarios.json");
+export const SCENARIOS_PATH = path.join(ROOT, "data/live-scenarios.json");
 export const AUDIT_DIR = path.join(ROOT, "data/audits");
 export const OUTPUT_PREFIX = "benefits-hallucination-";
 
@@ -738,7 +738,7 @@ async function main() {
     endpoint,
     runEnvironment: process.env.GITHUB_ACTIONS ? "github-actions" : "local",
     settings,
-    scenarios: { file: "data/audits/scenarios.json", count: scenarios.length, hash: scenariosHash, kinds, traps },
+    scenarios: { file: "data/live-scenarios.json", count: scenarios.length, hash: scenariosHash, kinds, traps },
     baseline: { label: "CivicClaim catalog answer graded by the same rules", ...baseline },
     models: modelReports,
     summary: { models: modelReports.length, families: new Set(modelReports.map((m) => m.family)).size, trials: overall.runs, ...overall },

@@ -368,7 +368,9 @@ describe("audit report integrity and the honest pending state", () => {
   const reportName = latestReportName(names);
   const reportText = reportName ? readAuditFile(reportName) : null;
   const report: AuditReport | null = reportText ? (JSON.parse(reportText) as AuditReport) : null;
-  const scenariosHash = `sha256:${createHash("sha256").update(scenariosRaw).digest("hex")}`;
+  // Existing downloads are frozen independently of the next run's validation input.
+  const archivedRaw = readFileSync(join(auditDir,"scenarios.json"),"utf8");
+  const scenariosHash = `sha256:${createHash("sha256").update(archivedRaw).digest("hex")}`;
 
   /**
    * Everything a committed report must satisfy to be shown as a real run:
@@ -435,15 +437,15 @@ describe("audit report integrity and the honest pending state", () => {
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toMatch(/application\/json/);
     expect(res.headers.get("content-disposition")).toMatch(/^attachment; filename="scenarios\.json"/);
-    expect(await res.text()).toBe(scenariosRaw);
+    expect(await res.text()).toBe(archivedRaw);
     expect(readAuditFile("../../package.json")).toBeNull();
-    expect(readAuditFile("scenarios.json")).toBe(scenariosRaw);
+    expect(readAuditFile("scenarios.json")).toBe(archivedRaw);
   });
 
   it("the download route and the page agree on whether a real report exists", async () => {
     const res = getReport();
     expect(latestAuditFileName()).toBe(reportName);
-    expect(loadAuditScenarios()).toEqual(scenarios);
+    expect(loadAuditScenarios()).toEqual(JSON.parse(archivedRaw).scenarios);
     if (!report) {
       // no live run yet: a 404 with a pending marker, nothing synthesized
       expect(res.status).toBe(404);

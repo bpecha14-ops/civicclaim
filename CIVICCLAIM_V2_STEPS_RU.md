@@ -69,8 +69,8 @@ Developer settings → Personal access tokens).
 git remote set-url origin https://github.com/bpecha14-ops/civicclaim.git
 git remote -v
 # старый slug и старый хост деплоя -> новые, во всех активных ссылках:
-git grep -lIE 'bpecha14-ops/recovery-os|recovery-os-one\.vercel\.app' \
-  | xargs sed -i -E 's#bpecha14-ops/recovery-os#bpecha14-ops/civicclaim#g; \
+git grep -lIE 'bpecha14-ops/civicclaim|recovery-os-one\.vercel\.app' \
+  | xargs sed -i -E 's#bpecha14-ops/civicclaim#bpecha14-ops/civicclaim#g; \
                      s#recovery-os-one\.vercel\.app#civicclaim.tech#g'
 npm test && npm run lint && npx tsc --noEmit   # тесты сканируют README и llms.txt
 git commit -am "docs: repository renamed to bpecha14-ops/civicclaim"
@@ -84,7 +84,7 @@ git push origin main
 `src/lib/i18n/dictionaries/sections/civic.ts`,
 `scripts/{generate_project_docx,lightcone_application,project_description_doc}.js`.
 
-4. Проверить после переименования: `curl -sI https://github.com/bpecha14-ops/recovery-os`
+4. Проверить после переименования: `curl -sI https://github.com/bpecha14-ops/civicclaim`
    (должен отдать перенаправление на новый адрес), `git ls-remote origin` по
    новому URL, затем любой push должен снова вызвать деплой Vercel и
    `https://civicclaim.tech` должен отвечать 200. Если интеграция Vercel

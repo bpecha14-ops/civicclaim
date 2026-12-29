@@ -16,7 +16,7 @@ import sys
 import urllib.error
 import urllib.request
 
-REPO = "bpecha14-ops/recovery-os"
+REPO = "bpecha14-ops/civicclaim"
 TOKEN = os.environ.get("GH_TOKEN", "")
 
 

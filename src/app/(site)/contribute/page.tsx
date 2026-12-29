@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contribute" },
 };
 
-const REPO_URL = "https://github.com/bpecha14-ops/recovery-os";
+const REPO_URL = "https://github.com/bpecha14-ops/civicclaim";
 
 const FLOW = [
   "Take the package template (facts.json)",
@@ -115,7 +115,7 @@ export default function ContributePage() {
               rel="noopener noreferrer"
               className="font-mono text-xs text-cf-cyan hover:underline"
             >
-              github.com/bpecha14-ops/recovery-os
+              github.com/bpecha14-ops/civicclaim
             </a>
           </li>
           <li>Data compilation: CC BY 4.0 · code: open source</li>

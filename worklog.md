@@ -128,7 +128,7 @@ Stage Summary:
 
 **Proof:** git clone → bun install → capped build → standalone server: GET / 200, waitlist INSERT ok, library-search ok. Fonts served from /_next/static/media locally.
 
-**Note:** local main is 12 commits ahead of origin (github.com/bpecha14-ops/recovery-os, no push credentials in sandbox); bundle with full history saved to download/ for the owner to push.
+**Note:** local main is 12 commits ahead of origin (github.com/bpecha14-ops/civicclaim, no push credentials in sandbox); bundle with full history saved to download/ for the owner to push.
 
 ## 2026-11-11 — THE deploy blocker found: missing package-lock.json
 
@@ -196,7 +196,7 @@ Stage Summary:
 
 **Site (user review list):**
 - New `/business` page (same design system): Channels + Sponsorship moved off the overview; main page keeps citizen story + World Library + a compact signpost CTA. Goldie walks business sections there; sponsorship CTAs repointed to /tools.
-- CC BY badge (data engine): "Database: CC BY 4.0 · Code: open source" → "Our compilation and metadata: CC BY 4.0. Underlying official texts remain under their sources' terms." + "Code: open source" now links the public repo (github.com/bpecha14-ops/recovery-os).
+- CC BY badge (data engine): "Database: CC BY 4.0 · Code: open source" → "Our compilation and metadata: CC BY 4.0. Underlying official texts remain under their sources' terms." + "Code: open source" now links the public repo (github.com/bpecha14-ops/civicclaim).
 - Privacy honesty: hero trust badge → "Eligibility answers are processed in your browser. If you use the AI guide, the text you type is sent to our AI provider." Same caveat added to footer legal, Goldie tools tip and the ai-chat system prompt.
 - "funded by missions, not margins" removed (sponsor eyebrow → factual "paid for by institutions and sponsors"); "recurring recovery stream" kept on /business only.
 - Counters: CountUp gains ssrValue — server HTML renders real figures ($70B, $186B+, A$21.2B, 25%, 21/50, library/channel stats), count-up plays only when a counter enters the viewport after hydration.

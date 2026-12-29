@@ -35,7 +35,7 @@ function body(text, opts = {}) {
 // Inline markup: **bold**, links auto-detected for known domains.
 const LINK_DOMAINS = [
   "grantproai.com", "civicclaim.tech",
-  "lightconecommons.com", "github.com/bpecha14-ops/recovery-os",
+  "lightconecommons.com", "github.com/bpecha14-ops/civicclaim",
 ];
 function runsFrom(text) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
@@ -273,7 +273,7 @@ content.push(h2("CivicClaim (https://civicclaim.tech/) — the public-good sibli
 
 content.push(body("CivicClaim is a free, open layer of verified rights. It answers the question \u201cwhat am I entitled to, and how do I claim it?\u201d across money, benefits and pensions. The core rule is absolute: no source, no right in the output. Every right has an official quote, verification date and a specific next step. The AI only translates and explains already-verified text; it does not write facts. Eligibility is determined by deterministic rules, not AI."));
 
-content.push(body("It has grown substantially since its first deployment. The project now runs on its own domain (civicclaim.tech) with a live public data layer: **74 verified programs across 28 countries, packaged as 37 structured Rights Packs** (country \u00d7 domain, quarterly-reviewed). Pensions — which started as the roadmap's next layer — **are already live**: 11 pension programs across 10 countries, alongside 61 benefits and 2 housing programs. The full catalog ships as a public, key-free CSV API and an open-source repository (github.com/bpecha14-ops/recovery-os), so every number above is independently checkable, and program counts on the site are computed from the open data files — never hardcoded."));
+content.push(body("It has grown substantially since its first deployment. The project now runs on its own domain (civicclaim.tech) with a live public data layer: **74 verified programs across 28 countries, packaged as 37 structured Rights Packs** (country \u00d7 domain, quarterly-reviewed). Pensions — which started as the roadmap's next layer — **are already live**: 11 pension programs across 10 countries, alongside 61 benefits and 2 housing programs. The full catalog ships as a public, key-free CSV API and an open-source repository (github.com/bpecha14-ops/civicclaim), so every number above is independently checkable, and program counts on the site are computed from the open data files — never hardcoded."));
 
 content.push(body("The reason I treat this as infrastructure rather than a website: the verified registry behind it currently tracks **$186 billion in unclaimed money across 15 markets** — every figure tied to an official registry, including \u00a331.1 billion sitting in lost UK pension pots alone. That is money that already belongs to people who don't know it exists, and the gap is pure information asymmetry — the same failure mode GrantPro attacks on the funding side. The Rights Pack format is what makes the surface expandable beyond money: the same structure of deterministic rules + anchor quotes + named verifier covers **subsidies and tax reliefs, housing benefits, land-plot and property entitlements, family and childcare payments, healthcare cost reimbursement, and disaster compensation** — domains where the people entitled to them are precisely the people least equipped to discover the programs exist. Non-profit tooling of this kind compounds: every pack a local NGO adds becomes a public good every other organization in that country inherits."));
 

@@ -118,7 +118,7 @@ export default function AboutPage() {
           Questions, corrections and partnership proposals: open an issue
           in the{" "}
           <a
-            href="https://github.com/bpecha14-ops/recovery-os"
+            href="https://github.com/bpecha14-ops/civicclaim"
             target="_blank"
             rel="noopener noreferrer"
             className="text-cf-cyan hover:underline"

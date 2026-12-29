@@ -46,11 +46,10 @@ describe("/health counts unreachable entries by reason from the snapshot", () =>
     ]);
   });
 
-  // Skipped, not failed, once a later automated run replaces the snapshot.
-  it.skipIf(!snap || snap.generatedAt !== "2026-12-26T06:43:30.848Z")(
+  it(
     "the 2026-12-26 snapshot reads 31 timeout, 12 TLS, 11 DNS, 1 no page content, 1 refused",
     () => {
-      if (!snap) return;
+      const snap = JSON.parse(readFileSync("tests/fixtures/source-health-2026-12-26.json","utf8"));
       expect(unreachableByReason(snap.entries).map((r) => [r.reason, r.count])).toEqual([
         ["timeout", 31],
         ["tls", 12],

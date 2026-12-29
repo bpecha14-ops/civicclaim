@@ -14,7 +14,7 @@
 
 import { type RegionCode } from "./data-sources";
 import {
-  ccbAmount,
+  ccbAmount, OAS_TABLE, PERIOD_AMOUNTS, airAmount, NOTICE,
   eitcAmount,
   gisAmount,
   KINDERGELD,
@@ -95,7 +95,7 @@ export const CATEGORY_LABELS: Record<ProgramCategory, string> = {
 
 const D = (d: string) => d; // lastChecked shortcut
 
-export const PROGRAMS: Program[] = [
+const catalog: Program[] = [
   // ---------------------------------------------------------------- US
   {
     id: "us-snap",
@@ -282,9 +282,9 @@ export const PROGRAMS: Program[] = [
     summary:
       "Monthly cash payments for people 65+ or with disabilities who have little income and few resources.",
     agency: "Social Security Administration",
-    sourceUrl: "https://www.ssa.gov/benefits/ssi/",
+    sourceUrl: "https://www.ssa.gov/oact/cola/SSIamts.html",
     applyUrl: "https://www.ssa.gov/benefits/ssi/how-to-apply",
-    amount: "Federal base up to ~$967/month for an individual (2025) plus state supplements",
+    amount: PERIOD_AMOUNTS["us-ssi"],
     deadlines: "Apply as soon as eligible — payments start after approval",
     documents: ["Social Security card", "Medical records for disability claims", "Income and resource statements", "Proof of age"],
     steps: [
@@ -298,8 +298,8 @@ export const PROGRAMS: Program[] = [
       situations: ["senior", "disability"],
       income: "low",
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Record re-verified 2026-12; amount re-check pending.",
+    verification: { status: "verified", lastChecked: D("2026-12-29") },
+    updatedNote: "2026-12-29 · Federal individual limits shown by benefit year, regardless of bank deposit date.",
   },
   {
     id: "us-ssa-retirement",
@@ -586,10 +586,10 @@ export const PROGRAMS: Program[] = [
     summary:
       "Monthly pension for people 65+, based on years lived in Canada — no work history required.",
     agency: "Employment and Social Development Canada",
-    sourceUrl: "https://www.canada.ca/en/services/benefits/publicpensions/cpp.html",
-    applyUrl: "https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security.html",
-    amount: "Up to ~C$727/month at 65–74 (indexed quarterly)",
-    deadlines: "Apply 6 months before your 65th birthday to avoid delays",
+    sourceUrl: OAS_TABLE,
+    applyUrl: "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html",
+    amount: PERIOD_AMOUNTS["ca-oas"],
+    deadlines: "Check the enrollment letter around age 64. If no letter arrives within one month after your 64th birthday, contact Service Canada to find out whether to apply.",
     documents: ["SIN", "Proof of legal status", "Bank details"],
     steps: [
       "Check your eligibility age and residence years via My Service Canada Account.",
@@ -600,8 +600,8 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen", "permanent-resident"],
       ageMin: 65,
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Record re-verified 2026-12; quarterly rate pending re-check.",
+    verification: { status: "verified", lastChecked: D("2026-12-29") },
+    updatedNote: "2026-12-29 · OAS payment and enrollment pages replace the unrelated CPP link.",
   },
   {
     id: "ca-gis",
@@ -611,9 +611,9 @@ export const PROGRAMS: Program[] = [
     category: "pension",
     name: "Guaranteed Income Supplement (GIS)",
     summary:
-      "Extra monthly payment on top of OAS for low-income seniors — the most commonly missed Canadian senior benefit.",
+      "Extra monthly payment on top of OAS for low-income seniors. Check the exact quarterly income limits.",
     agency: "Employment and Social Development Canada",
-    sourceUrl: "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement.html",
+    sourceUrl: OAS_TABLE,
     applyUrl: "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html",
     amount: gisAmount(),
     deadlines: "Renew annually by filing taxes; apply when you start OAS",
@@ -629,9 +629,8 @@ export const PROGRAMS: Program[] = [
       income: "low",
       situations: ["senior"],
     },
-    verification: { status: "verified", lastChecked: D("2026-12-26") },
-    updatedNote:
-      "2026-12-26: monthly maxima read on the Employment and Social Development Canada page (single C$1,138.90; C$685.56 for each recipient whose partner receives the full OAS pension; page dated 2026-12-21). The earlier C$1,086 figure was out of date. GIS amounts are reviewed quarterly, so confirm the current quarter on the official page. Links re-checked 2026-12-22.",
+    verification: { status: "verified", lastChecked: D("2026-12-29") },
+    updatedNote: "2026-12-29 · Published quarterly maxima depend on income and the benefit received by a spouse or common-law partner.",
   },
   {
     id: "ca-cwb",
@@ -643,22 +642,22 @@ export const PROGRAMS: Program[] = [
     summary:
       "Refundable tax credit that tops up earnings of low-income workers — including an amount for people with disabilities.",
     agency: "Canada Revenue Agency",
-    sourceUrl: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html",
+    sourceUrl: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-much-you-can-get.html",
     applyUrl: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html",
-    amount: "Up to ~C$1,511/year (single) — advance payments available",
-    deadlines: "Claim with your tax return; advance applications by August",
+    amount: PERIOD_AMOUNTS["ca-cwb"],
+    deadlines: "Claim on the tax return for the applicable year.",
     documents: ["Filed tax return", "Employment income records"],
     steps: [
       "File your tax return with employment income reported.",
-      "Claim the CWB schedule; request advance payments (Form RC201) if desired.",
+      "Check Schedule 6 and the CRA instructions for your province or territory.",
     ],
     criteria: {
       residency: ["citizen", "permanent-resident"],
       employment: ["employed"],
       income: "low",
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Record re-verified 2026-12.",
+    verification: { status: "verified", lastChecked: D("2026-12-29") },
+    updatedNote: "2026-12-29 · Single-person basic amount for the 2025 tax year only.",
   },
   {
     id: "ca-ei",
@@ -725,10 +724,10 @@ export const PROGRAMS: Program[] = [
     summary:
       "Non-refundable credit reducing tax for people with prolonged impairments — unlocks other benefits like the RDSP.",
     agency: "Canada Revenue Agency",
-    sourceUrl: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html",
+    sourceUrl: "https://www.budget.canada.ca/update-miseajour/2026/report-rapport/tm-mf-en.html",
     applyUrl: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html",
-    amount: "Up to ~C$10k+ in credit value per year; retroactive up to 10 years",
-    deadlines: "No deadline; retroactive claims possible",
+    amount: PERIOD_AMOUNTS["ca-dtc"],
+    deadlines: "Check CRA filing and adjustment windows for the tax year concerned.",
     documents: ["Form T2201 certified by a medical practitioner", "Medical records"],
     steps: [
       "Discuss eligibility with your doctor/practitioner.",
@@ -740,8 +739,8 @@ export const PROGRAMS: Program[] = [
       residency: ["citizen", "permanent-resident"],
       situations: ["disability"],
     },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Record re-verified 2026-12.",
+    verification: { status: "verified", lastChecked: D("2026-12-29") },
+    updatedNote: "2026-12-29 · Distinguish the disability amount from the federal tax reduction.",
   },
   {
     id: "ca-unclaimed",
@@ -778,22 +777,24 @@ export const PROGRAMS: Program[] = [
     category: "compensation",
     name: "Air Passenger Compensation (EU261)",
     summary:
-      "Fixed cash compensation of €250–€600 for denied boarding, cancellations or 3h+ delays on flights departing from (or arriving into the EU on EU carriers).",
+      "Check EU coverage first. Generally this means departures from the EU or arrivals from outside on an EU carrier. Check prior non-EU benefits and the disruption type. Involuntary denied boarding, cancellation or a delay of at least three hours at arrival may qualify.",
     agency: "Your national enforcement body (per EU Regulation 261/2004)",
     sourceUrl: "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
     applyUrl: "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
-    amount: "€250 (≤1,500 km) · €400 (intra-EU >1,500 km) · €600 (>3,500 km)",
-    deadlines: "Ask the airline first; national limitation periods (usually 2–6 years) apply",
+    amount: airAmount,
+    deadlines: "Ask the airline first. National time limits apply.",
     documents: ["Boarding pass / booking confirmation", "Delay or cancellation confirmation", "Receipts for expenses"],
     steps: [
-      "Keep the boarding pass and any delay/cancellation confirmation.",
+      `Cancellation only: no cancellation compensation with at least ${NOTICE.long} days of notice. For ${NOTICE.short} to under ${NOTICE.long} days, an offered alternative must leave at most 2 hours earlier and arrive less than 4 hours later to qualify for the notice exemption. With less notice the limits are at most 1 hour earlier and less than 2 hours later.`,
+      "For cancellation or long delay, check whether the airline proves extraordinary circumstances unavoidable even with reasonable measures. Refund, rerouting and care rights have separate conditions.",
+      "Keep tickets, notices, replacement offers and receipts.",
       "Submit a written claim to the airline (EU261 form on their site).",
       "If refused or ignored after ~2 months, escalate to the national enforcement body or an approved ADR scheme.",
-      "Small-claims court is a further option — no lawyer needed in most states.",
+      "Check local limitation periods before taking legal action.",
     ],
     criteria: { residency: ["any"] },
-    verification: { status: "verified", lastChecked: D("2026-12-11") },
-    updatedNote: "Amounts are fixed by Regulation 261/2004 — stable.",
+    verification: { status: "verified", lastChecked: D("2026-12-29") },
+    updatedNote: "2026-12-29 · Regulation 261/2004, Articles 3, 5, 7–9. Check routing, notice, cause and any replacement flight.",
   },
   {
     id: "eu-rail",
@@ -2278,6 +2279,17 @@ export const PROGRAMS: Program[] = [
     updatedNote: "Scale and the doubling pledge from official statements (Oct 2026); confirm on rsu.ma.",
   },
 ];
+
+/** Apply the publication gate before search, detail views, CSV, printing or chat context. */
+export function publishProgram(p: Program): Program {
+  if (p.verification.status === "verified" && p.sourceUrl.startsWith("https://")) return p;
+  const reason = p.verification.reason || "Official evidence needs checking.";
+  const warning = "Needs review. " + reason + " Confirm with the official agency.";
+  return { ...p, verification:{...p.verification,status:"needs-review",reason},
+    amount:warning, deadlines:warning, summary:warning, updatedNote:warning,
+    steps:[warning], documents:[], criteria:{}, applyUrl:p.sourceUrl };
+}
+export const PROGRAMS = catalog.map(publishProgram);
 
 /** Counts for the coverage section. */
 export function programCounts() {

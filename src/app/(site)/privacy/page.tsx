@@ -70,9 +70,7 @@ export default function PrivacyPage() {
             chat to twelve requests a minute. What the provider retains is
             governed by the provider&apos;s own terms and configuration, not by
             CivicClaim. The eligibility check never sends anything: its
-            answers stay in your browser and are never read by the chat. The
-            only text placed into the chat for you is a fixed question about
-            the section you are reading. Any machine-translated content is
+            answers stay in your browser and are never read by the chat. The optional chat opens from the menu. Any machine-translated content is
             labeled as such in the interface.
           </p>
         </section>

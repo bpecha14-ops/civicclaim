@@ -1,3 +1,4 @@
+import { PROGRAMS } from "@/lib/programs-data";
 import type { Metadata } from "next";
 import { HomeSections } from "@/components/civic/home-sections";
 import { en } from "@/lib/i18n/dictionaries/en";
@@ -41,7 +42,10 @@ export default function Home() {
           __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <HomeSections />
+      <HomeSections
+        pensionReady={PROGRAMS.find(p=>p.id==="uk-pension-credit")?.verification.status==="verified"}
+        bankReady={PROGRAMS.find(p=>p.id==="ca-unclaimed")?.verification.status==="verified"}
+      />
     </>
   );
 }

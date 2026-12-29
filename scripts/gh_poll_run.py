@@ -13,7 +13,7 @@ import sys
 import time
 import urllib.request
 
-REPO = "bpecha14-ops/recovery-os"
+REPO = "bpecha14-ops/civicclaim"
 
 
 def latest_run(workflow, head, token):

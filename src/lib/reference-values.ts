@@ -250,7 +250,7 @@ export function pensionCreditAmount(): string {
 export function unclaimedBalanceDeadlines(): string {
   const u = UNCLAIMED_BALANCES;
   return (
-    "No claim deadline. The Bank of Canada holds a balance under " +
+    "The Bank of Canada holds a balance under " +
     `C$${u.threshold.toLocaleString("en-US")} for ${u.belowYears} years and a balance of ` +
     `C$${u.threshold.toLocaleString("en-US")} or more for ${u.atOrAboveYears} years, counted from the transfer. ` +
     "The holding period is not an entitlement: you must still prove the balance is yours."
@@ -285,9 +285,9 @@ export function ccbAmount(): string {
 
 export function gisAmount(): string {
   return (
-    `Up to ${cad(GIS.singleMonth)}/month for a single low-income senior; ` +
-    `${cad(GIS.coupleEachMonth)}/month for each recipient whose partner receives the full Old Age Security pension ` +
-    `(amounts published ${GIS.publishedOn})`
+    `Up to ${cad(GIS.singleMonth)}/month for a single, widowed or divorced recipient (income under C$23,112), or a partner receiving neither OAS nor Allowance (combined income under C$55,392); ` +
+    `${cad(GIS.coupleEachMonth)}/month for each recipient whose partner receives the full Old Age Security pension (combined income under C$30,528) or the Allowance (under C$42,768 combined). ` +
+    `Oct–Dec 2026 (Q4 2026) only. Check the official table for later quarters (amounts published ${GIS.publishedOn})`
   );
 }
 
@@ -328,3 +328,28 @@ export function ruralEmploymentDeadlines(): string {
     `work must be provided within ${r.workWithinDays} days of the application, or an unemployment allowance is payable`
   );
 }
+
+/** Period-labelled amounts deliberately survive a tab staying open across New Year. */
+export const OAS_TABLE = "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html";
+export const PERIOD_AMOUNTS = {
+  "ca-oas": "Oct–Dec 2026 (Q4 2026) only, age 65–74: up to C$762.50/month. Residence and income affect the payment. Check the official table for later quarters.",
+  "ca-dtc": "2026 base amount C$10,341. Non-refundable federal tax reduction up to C$1,448, limited by tax payable. No cash payout.",
+  "ca-cwb": "Tax year 2025: maximum basic benefit C$1,633 for a single individual. Income limits apply. Amounts vary in Alberta, Quebec and Nunavut.",
+  "us-ssi": "Federal monthly maximum for an individual by benefit month: $994 in 2026 and $1,029 in 2027. Income can reduce the payment. State supplements are separate.",
+} as const;
+export const AIR_BANDS = [
+  { maxKm: 1500, amount: 250 }, { maxKm: 3500, amount: 400 }, { amount: 600 }
+] as const;
+/** Indicative base tier only. Apply scope and disruption exceptions first. */
+export function flightTier(km: number, intraEU: boolean) {
+  if (!Number.isFinite(km) || km <= 0) return null;
+  return AIR_BANDS[km <= AIR_BANDS[0].maxKm ? 0 : intraEU || km <= AIR_BANDS[1].maxKm ? 1 : 2].amount;
+}
+export const NOTICE = { long: 14, short: 7 } as const;
+export function cancellationNoticeExemption(days: number, reroute?: { earlyHours:number, lateHours:number }) {
+  if (days >= NOTICE.long) return true;
+  if (!reroute) return false;
+  const mid = days >= NOTICE.short;
+  return reroute.earlyHours <= (mid ? 2 : 1) && reroute.lateHours < (mid ? 4 : 2);
+}
+export const airAmount = "If covered and eligible: €250 up to 1,500 km inclusive. €400 for intra-EU journeys over 1,500 km and other journeys over 1,500 through 3,500 km. €600 for other journeys over 3,500 km. Qualifying rerouting may halve compensation.";

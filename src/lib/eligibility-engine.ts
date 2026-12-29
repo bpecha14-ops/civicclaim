@@ -11,7 +11,7 @@ import {
   Program,
   ProgramCategory,
   RegionCode,
-  PROGRAMS,
+  PROGRAMS, publishProgram,
 } from "./programs-data";
 
 export interface Profile {
@@ -49,7 +49,7 @@ export interface MatchResult {
   unmet: CriterionResult[];
   unknowns: CriterionResult[];
   /** match = all hard criteria satisfied; near-miss = exactly one unmet */
-  verdict: "match" | "near-miss" | "no";
+  verdict: "match" | "near-miss" | "no" | "needs-review";
 }
 
 function residencyOk(required: string[] | undefined, answer: string | null): boolean | null {
@@ -103,6 +103,9 @@ function housingOk(required: "renter" | "any" | undefined, answer: string | null
 }
 
 export function evaluateProgram(p: Program, profile: Profile): MatchResult {
+  if (publishProgram(p).verification.status !== "verified") {
+    return {program: publishProgram(p), criteria:[], unmet:[], unknowns:[], verdict:"needs-review"};
+  }
   const criteria: CriterionResult[] = [];
 
   const countryOk = !profile.country || p.country === profile.country;
@@ -135,9 +138,9 @@ export function findMatches(profile: Profile): MatchResult[] {
   );
   return shortlist
     .map((p) => evaluateProgram(p, profile))
-    .filter((r) => r.verdict !== "no")
+    .filter((r) => r.verdict === "match" || r.verdict === "near-miss")
     .sort((a, b) => {
-      const rank = { match: 0, "near-miss": 1, no: 2 } as const;
+      const rank = { match: 0, "near-miss": 1, no: 2, "needs-review": 3 } as const;
       if (rank[a.verdict] !== rank[b.verdict]) return rank[a.verdict] - rank[b.verdict];
       return a.unmet.length + a.unknowns.length - (b.unmet.length + b.unknowns.length);
     });

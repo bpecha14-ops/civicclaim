@@ -30,7 +30,7 @@ import { AlertTriangle, CheckCircle2, ExternalLink } from "lucide-react";
  * /privacy).
  */
 
-const ISSUE_URL = "https://github.com/bpecha14-ops/recovery-os/issues/new";
+const ISSUE_URL = "https://github.com/bpecha14-ops/civicclaim/issues/new";
 
 const FIELDS = [
   "Amount",

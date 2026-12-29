@@ -95,7 +95,7 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </nav>
-              <button type="button" className="mt-4 w-full rounded-lg border p-3 text-left font-bold" onClick={()=>{setOpen(false);setChat(true)}}>ARIA · {t("assistant.openChat")}</button>
+              {pathname !== "/check-advice" && <button type="button" className="mt-4 w-full rounded-lg border p-3 text-left font-bold" onClick={()=>{setOpen(false);setChat(true)}}>ARIA · {t("assistant.openChat")}</button>}
             </SheetContent>
           </Sheet>
         </div>

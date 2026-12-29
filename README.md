@@ -4,59 +4,16 @@ A free navigator of official benefits, compensations, tax credits, refunds
 and unclaimed money. Every answer carries an official source and the date
 it was last checked. No source, no result.
 
-Live at **https://civicclaim.tech** (that domain is the primary production
-URL; older deployment URLs 308-redirect to it). Status: **Live Public
-Beta (v1.0)**.
+Live at **https://civicclaim.tech**. Independent, free public service.
 
-An independent, free public good: people check rights, benefits,
-pensions, refunds and unclaimed money in their browser — no account, no
-ads, no tracking, and no language model in the matching. The public
-layer is a global directory of official unclaimed-money databases: bank
-deposits, pensions, tax refunds, insurance payouts, court funds and
-investor balances. Importers get the same free in-browser tools for the
-U.S. IEEPA tariff-refund program (post-SCOTUS, CBP CAPE), duty drawback
-and B2B class-action settlements.
+## How it works
 
-## What's inside
+- Check possible rights in your browser without an account, ads, analytics or uploading answers. Core matching uses no language model. Only the official agency determines eligibility.
+- Compare two fictional examples at [/check-advice](https://civicclaim.tech/check-advice). Verify a source locally at [/review](https://civicclaim.tech/review).
+- Inspect [corrections](https://civicclaim.tech/audit#changes) and [link health](https://civicclaim.tech/health). A working URL alone cannot verify a benefit rate.
+- Reuse the widget or rule pack. Additional free tools include a local CSV scanner and a tariff calculator. Organizations may request optional maintenance, support and an update history at [/for-organizations](https://civicclaim.tech/for-organizations). Public access stays free.
+- Optional ARIA chat opens from the menu. Messages you send go to the configured external provider. Never submit personal data. The chat is separate from the eligibility check.
 
-- **Two lanes, above the fold** — individuals (unclaimed property,
-  pensions, tax credits, settlements — 100% private, in-browser) and
-  importers (a free ACE/purchase-CSV check for IEEPA refunds, drawback
-  and B2B settlements).
-- **World Library** — 49 markets, 65+ official sources, every entry
-  verified against the regulator's own publications (central banks,
-  treasury programs, deposit insurers, securities regulators).
-  OFAC-sanctioned jurisdictions are excluded by policy.
-- **1-click demos for busy judges** — "Try 1-Click Sample Importer CSV
-  ($123K IEEPA + Settlements)" and "Try 1-Click Personal Audit" render
-  the full matching/claim output in under a second, entirely in the
-  browser (also reachable directly from the homepage lanes).
-- **Free scanner** — upload a purchases export (CSV/TSV) and match it
-  against open class-action settlements, IEEPA tariff refunds and
-  duty-drawback candidates. Parsing and matching happen entirely in
-  your browser; the file is never uploaded anywhere.
-- **Settlements browser** — open claims with deadlines, fund sizes and
-  direct links to the court-appointed administrators.
-- **IEEPA calculator** — estimate tariff-refund exposure with statutory
-  interest for importers ($120K → $123,044 verified demo).
-- **Open by default** — the engine, the checker, the scanner and
-  calculator, the widget and the Public Directory Index (names,
-  countries, summaries, official links) are free for everyone, with MIT
-  code and CC BY 4.0 data. Organizations can request optional support,
-  maintenance and a history of rule updates on
-  [`/for-organizations`](https://civicclaim.tech/for-organizations);
-  access to the checker never depends on it.
-- **AI guide** — ARIA, a golden coin who roams the site as the live
-  guide: she watches which section you are reading and drops contextual
-  tips. Clicking ARIA opens the chat with a pre-filled question about that
-  section. The chat itself lives behind a quiet AI-spark button in the
-  bottom-right corner, tells you before you send that typed text goes to
-  the AI provider, and answers questions about unclaimed money in any
-  language. It is optional and separate from the deterministic matching,
-  widget and eligibility checker. The backend is provider-neutral: any
-  OpenAI-compatible endpoint (`OPENAI_API_KEY`/`OPENAI_BASE_URL`/
-  `OPENAI_MODEL`); the application stores no conversation, and what the
-  provider retains follows the provider's terms.
 - **Languages** — the interface ships in English (source of truth) with
   a machine-translated Russian beta (labeled as such in the footer;
   other locales fall back to English per-key). The AI guide answers in

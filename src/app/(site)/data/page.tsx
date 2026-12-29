@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/data" },
 };
 
-const REPO_URL = "https://github.com/bpecha14-ops/recovery-os";
+const REPO_URL = "https://github.com/bpecha14-ops/civicclaim";
 
 function domainOf(url: string): string {
   try {
@@ -160,7 +160,7 @@ export default function DataPage() {
               rel="noopener noreferrer"
               className="font-mono text-xs text-cf-cyan hover:underline"
             >
-              github.com/bpecha14-ops/recovery-os
+              github.com/bpecha14-ops/civicclaim
             </a>
           </li>
           <li>

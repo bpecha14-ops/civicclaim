@@ -4,4 +4,4 @@
 export const SITE_URL = "https://civicclaim.tech";
 export const SITE_NAME = "CivicClaim";
 // Public source repository (code and data).
-export const REPO_URL = "https://github.com/bpecha14-ops/recovery-os";
+export const REPO_URL = "https://github.com/bpecha14-ops/civicclaim";

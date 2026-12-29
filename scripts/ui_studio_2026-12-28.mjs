@@ -396,7 +396,7 @@ try {
   // Russian.
   for (const width of [375, 1440]) {
     const { context, page, state } = await openHome(browser, { viewport: { width, height: width === 375 ? 812 : 900 } }, () => localStorage.setItem("recoveryos.locale", "ru"));
-    await page.waitForTimeout(800);
+    await page.getByTestId("hero-cta").filter({hasText:"Проверить мои права"}).waitFor();
     const text = (await page.innerText("body")).replace(/\s+/g, " ");
     const lower = text.toLowerCase();
     const lay = await layout(page);

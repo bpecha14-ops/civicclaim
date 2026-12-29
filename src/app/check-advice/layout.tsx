@@ -17,7 +17,7 @@ export default function CheckAdviceLayout({ children }: { children: React.ReactN
     <I18nProvider>
       <div className="relative z-10 flex min-h-screen flex-col">
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main id="content" tabIndex={-1} className="flex-1">{children}</main>
         <SiteFooter />
       </div>
     </I18nProvider>

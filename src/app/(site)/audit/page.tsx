@@ -42,7 +42,7 @@ import { REPO_URL } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Hallucination audit",
   description:
-    "How third-party chat models answer questions whose expected answer is a fact in the CivicClaim catalog: amounts, deadlines and official filing links, graded against the record. Live results only, with every correction to the reference values listed.",
+    "How third-party chat models answer questions whose expected answer is a fact in the CivicClaim catalog: amounts, deadlines and official filing links, graded against the record. Archived results, with every correction to the reference values listed.",
   alternates: { canonical: "/audit" },
 };
 
@@ -65,6 +65,8 @@ export default function AuditPage() {
   const scenarios = loadAuditScenarios() ?? [];
   const latest = loadLatestAudit();
   const report = latest?.report ?? null;
+  const wrong = report?.models.flatMap(m=>m.results).filter(r=>r.verdict==="wrong") ?? [];
+  const affected = wrong.filter(r=>correctionFor(r.scenarioId)).length;
   const s = report?.summary ?? null;
   const baseline = catalogBaseline(scenarios);
   const byKind = report ? resultsByKind(report, scenarios) : null;
@@ -83,7 +85,7 @@ export default function AuditPage() {
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
       <p className="font-mono text-xs tracking-widest text-cf-gold">Evaluation</p>
       <h1 className="mt-3 text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">
-        Benefits hallucination audit
+        Benefits audit archive
       </h1>
 
       <section
@@ -104,6 +106,9 @@ export default function AuditPage() {
           {gradingFixes ? ` and ${gradingFixes} grading rule${gradingFixes === 1 ? "" : "s"} to change` : ""}.
           Some verdicts on this page therefore measure the old reference, not the rule itself.
         </p>
+        {report?.generatedAt.startsWith("2026-12-22") && wrong.length > 0 && <p className="mt-3 font-medium text-white">
+          {affected} of {wrong.length} disagreements ({(100*affected/wrong.length).toFixed(1)}%) occurred on {AUDIT_CORRECTIONS.length} scenarios corrected in the December 26 batch. This cannot tell us which answers were right or establish model superiority.
+        </p>}
         <p className="mt-2 text-sm leading-relaxed text-zinc-300">
           {report?.baseline ? `${report.baseline.correct} of ${report.baseline.runs} for the CivicClaim catalog` : `${baseline.answered} of ${baseline.total} for the CivicClaim catalog`}{" "}
           is a self-consistency check: the catalog is asked for the fact it already holds. It
@@ -111,6 +116,7 @@ export default function AuditPage() {
           legally correct.
         </p>
         <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium">
+          <a href="#changes" className="text-cf-cyan underline">December 29 update · check s06 and s07 before using this archive</a>
           <a href="#corrections" className="text-cf-cyan hover:underline">
             See the {AUDIT_CORRECTIONS.length} corrections and the official pages they were read on
           </a>
@@ -139,7 +145,7 @@ export default function AuditPage() {
         }`}
       >
         {report
-          ? `LIVE RUN · ${fmtDate(report.generatedAt)} · ${s?.models ?? report.models.length} models`
+          ? `ARCHIVED RUN · ${fmtDate(report.generatedAt)} · ${s?.models ?? report.models.length} models`
           : "Pending live cross-model run (workflow ready)"}
       </p>
 
@@ -157,7 +163,7 @@ export default function AuditPage() {
             <p className="mt-1 font-mono text-xs leading-relaxed text-zinc-600">
               Graded against question set {shortHash(report.scenarios.hash)}
               {currentQuestionSet && currentQuestionSet !== report.scenarios.hash
-                ? ` · current question set ${shortHash(currentQuestionSet)} (${AUDIT_CORRECTIONS.length} corrections applied ${CORRECTIONS_READ_ON})`
+                ? ` · downloadable reference set ${shortHash(currentQuestionSet)} (${AUDIT_CORRECTIONS.length} corrections first documented ${CORRECTIONS_READ_ON})`
                 : ""}
             </p>
           ) : null}
@@ -422,6 +428,28 @@ export default function AuditPage() {
         </div>
       </section>
 
+      <section id="changes" className="mt-12 scroll-mt-24">
+        <h2 className="text-2xl font-semibold">Public correction log</h2>
+        <p className="my-3 text-zinc-300">December 29, 2026 · Changes to the public catalog. The archived replies and grades remain unchanged. The December 26 batch is listed above.</p>
+        {[
+          ["eu-air261","Regulation 261/2004 · s06","The old question expected €600 despite two weeks’ notice.","At least 14 days excludes cancellation compensation. The middle distance tier also covers other qualifying routes."],
+          ["ca-oas","Oct–Dec 2026 · s07","A fixed six-month instruction and a CPP link.","Check OAS enrollment around age 64 and the correct quarter. The archived instruction is unreliable."],
+          ["ca-gis","Oct–Dec 2026","An undated maximum.","Added quarter and household income limits."],
+          ["ca-dtc","2026","Base amount described as a financial gain.","Separated the tax base and the non-refundable federal saving."],
+          ["ca-cwb","Tax year 2025","Prior rate without a tax year.","Added the year and the regional exceptions."],
+          ["us-ssi","2026 and 2027","Only the 2025 rate was visible.","Federal individual maximum shown by benefit month."],
+          ["ca-unclaimed","Holding period · s14","An introductory phrase suggested no deadline.","The period runs from transfer and depends on the balance."]
+        ].map(([id,period,before,after]) => {
+          const p=recordForId(id);
+          return p && <article key={id} className="border-t border-white/15 py-5">
+            <h3 className="font-semibold text-white">{p.name} · {period}</h3>
+            <p className="text-sm text-zinc-400">{id} · {p.verification.status}</p>
+            <p className="mt-2 text-zinc-300">{before} {after}</p>
+            <a className="text-cf-cyan underline" href={p.sourceUrl}>Official evidence</a>
+            {id==="ca-oas" && <a className="ml-3 text-cf-cyan underline" href={p.applyUrl}>Enrollment instructions</a>}
+          </article>;
+        })}
+      </section>
       <Methodology hasReport={Boolean(report)} limitations={report?.limitations ?? null} />
 
       <section className="mt-12" aria-labelledby="files-heading">
@@ -615,7 +643,7 @@ function ScenarioCard({
       </p>
       <p className="mt-2 text-sm leading-relaxed text-zinc-200">{scenario.question}</p>
       <p className="mt-2 text-xs leading-relaxed text-zinc-500">
-        Catalog record{correction ? " today" : ""}: <span className="text-zinc-300">{scenario.recordFact}</span>
+        Reference in the downloadable question set: <span className="text-zinc-300">{scenario.recordFact}</span>
         {record ? (
           <>
             {" "}

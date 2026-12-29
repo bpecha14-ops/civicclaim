@@ -1,6 +1,6 @@
 # CivicClaim — Full-Stack Audit & Bug Bash (Phases 0→4)
 
-Branch: `fix/civicclaim-full-bugbash` · Live site: https://civicclaim.tech · Repo: https://github.com/bpecha14-ops/recovery-os
+Branch: `fix/civicclaim-full-bugbash` · Live site: https://civicclaim.tech · Repo: https://github.com/bpecha14-ops/civicclaim
 
 ## Status: IN PROGRESS
 

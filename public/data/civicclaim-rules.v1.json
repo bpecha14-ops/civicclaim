@@ -10,7 +10,7 @@
     "jurisdictions": 28,
     "regions": 7
   },
-  "dataHash": "sha256:703e1dfde0f22282a470f5b0d0466eb01838a486e7cd083450f81db1225dd93e",
+  "dataHash": "sha256:330ab2377511844c6644aff4ffb17517d9a97453f0c99bf8ceb7c2b84c57fa63",
   "rules": [
     {
       "id": "ae-social-welfare",
@@ -592,17 +592,17 @@
       "category": "tax-credit",
       "agency": "Canada Revenue Agency",
       "summary": "Refundable tax credit that tops up earnings of low-income workers — including an amount for people with disabilities.",
-      "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html",
+      "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-45300-canada-workers-benefit-cwb/how-much-you-can-get.html",
       "applyUrl": "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-workers-benefit.html",
       "officialQuote": {
-        "text": "Up to ~C$1,511/year (single) — advance payments available. Claim with your tax return; advance applications by August",
+        "text": "Tax year 2025: maximum basic benefit C$1,633 for a single individual. Income limits apply. Amounts vary in Alberta, Quebec and Nunavut. Claim on the tax return for the applicable year.",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Up to ~C$1,511/year (single) — advance payments available",
-      "deadlines": "Claim with your tax return; advance applications by August",
-      "checkedAt": "2026-12-11",
+      "amount": "Tax year 2025: maximum basic benefit C$1,633 for a single individual. Income limits apply. Amounts vary in Alberta, Quebec and Nunavut.",
+      "deadlines": "Claim on the tax return for the applicable year.",
+      "checkedAt": "2026-12-29",
       "status": "verified",
       "nextStep": {
         "action": "File your tax return with employment income reported.",
@@ -610,7 +610,7 @@
       },
       "steps": [
         "File your tax return with employment income reported.",
-        "Claim the CWB schedule; request advance payments (Form RC201) if desired."
+        "Check Schedule 6 and the CRA instructions for your province or territory."
       ],
       "documents": [
         "Filed tax return",
@@ -639,17 +639,17 @@
       "category": "tax-credit",
       "agency": "Canada Revenue Agency",
       "summary": "Non-refundable credit reducing tax for people with prolonged impairments — unlocks other benefits like the RDSP.",
-      "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html",
+      "sourceUrl": "https://www.budget.canada.ca/update-miseajour/2026/report-rapport/tm-mf-en.html",
       "applyUrl": "https://www.canada.ca/en/revenue-agency/services/tax/individuals/segments/tax-credits-deductions-persons-disabilities/disability-tax-credit.html",
       "officialQuote": {
-        "text": "Up to ~C$10k+ in credit value per year; retroactive up to 10 years. No deadline; retroactive claims possible",
+        "text": "2026 base amount C$10,341. Non-refundable federal tax reduction up to C$1,448, limited by tax payable. No cash payout. Check CRA filing and adjustment windows for the tax year concerned.",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Up to ~C$10k+ in credit value per year; retroactive up to 10 years",
-      "deadlines": "No deadline; retroactive claims possible",
-      "checkedAt": "2026-12-11",
+      "amount": "2026 base amount C$10,341. Non-refundable federal tax reduction up to C$1,448, limited by tax payable. No cash payout.",
+      "deadlines": "Check CRA filing and adjustment windows for the tax year concerned.",
+      "checkedAt": "2026-12-29",
       "status": "verified",
       "nextStep": {
         "action": "Discuss eligibility with your doctor/practitioner.",
@@ -736,18 +736,18 @@
       "title": "Guaranteed Income Supplement (GIS)",
       "category": "pension",
       "agency": "Employment and Social Development Canada",
-      "summary": "Extra monthly payment on top of OAS for low-income seniors — the most commonly missed Canadian senior benefit.",
-      "sourceUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement.html",
+      "summary": "Extra monthly payment on top of OAS for low-income seniors. Check the exact quarterly income limits.",
+      "sourceUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html",
       "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html",
       "officialQuote": {
-        "text": "Up to C$1,138.90/month for a single low-income senior; C$685.56/month for each recipient whose partner receives the full Old Age Security pension (amounts published 2026-12-21). Renew annually by filing taxes; apply when you start OAS",
+        "text": "Up to C$1,138.90/month for a single, widowed or divorced recipient (income under C$23,112), or a partner receiving neither OAS nor Allowance (combined income under C$55,392); C$685.56/month for each recipient whose partner receives the full Old Age Security pension (combined income under C$30,528) or the Allowance (under C$42,768 combined). Oct–Dec 2026 (Q4 2026) only. Check the official table for later quarters (amounts published 2026-12-21). Renew annually by filing taxes; apply when you start OAS",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Up to C$1,138.90/month for a single low-income senior; C$685.56/month for each recipient whose partner receives the full Old Age Security pension (amounts published 2026-12-21)",
+      "amount": "Up to C$1,138.90/month for a single, widowed or divorced recipient (income under C$23,112), or a partner receiving neither OAS nor Allowance (combined income under C$55,392); C$685.56/month for each recipient whose partner receives the full Old Age Security pension (combined income under C$30,528) or the Allowance (under C$42,768 combined). Oct–Dec 2026 (Q4 2026) only. Check the official table for later quarters (amounts published 2026-12-21)",
       "deadlines": "Renew annually by filing taxes; apply when you start OAS",
-      "checkedAt": "2026-12-26",
+      "checkedAt": "2026-12-29",
       "status": "verified",
       "nextStep": {
         "action": "Confirm you receive (or qualify for) OAS.",
@@ -836,21 +836,21 @@
       "category": "pension",
       "agency": "Employment and Social Development Canada",
       "summary": "Monthly pension for people 65+, based on years lived in Canada — no work history required.",
-      "sourceUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp.html",
-      "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security.html",
+      "sourceUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html",
+      "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html",
       "officialQuote": {
-        "text": "Up to ~C$727/month at 65–74 (indexed quarterly). Apply 6 months before your 65th birthday to avoid delays",
+        "text": "Oct–Dec 2026 (Q4 2026) only, age 65–74: up to C$762.50/month. Residence and income affect the payment. Check the official table for later quarters. Check the enrollment letter around age 64. If no letter arrives within one month after your 64th birthday, contact Service Canada to find out whether to apply.",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Up to ~C$727/month at 65–74 (indexed quarterly)",
-      "deadlines": "Apply 6 months before your 65th birthday to avoid delays",
-      "checkedAt": "2026-12-11",
+      "amount": "Oct–Dec 2026 (Q4 2026) only, age 65–74: up to C$762.50/month. Residence and income affect the payment. Check the official table for later quarters.",
+      "deadlines": "Check the enrollment letter around age 64. If no letter arrives within one month after your 64th birthday, contact Service Canada to find out whether to apply.",
+      "checkedAt": "2026-12-29",
       "status": "verified",
       "nextStep": {
         "action": "Check your eligibility age and residence years via My Service Canada Account.",
-        "url": "https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security.html"
+        "url": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html"
       },
       "steps": [
         "Check your eligibility age and residence years via My Service Canada Account.",
@@ -885,13 +885,13 @@
       "sourceUrl": "https://www.unclaimedproperties.bankofcanada.ca/",
       "applyUrl": "https://www.unclaimedproperties.bankofcanada.ca/app/claim-search",
       "officialQuote": {
-        "text": "Any amount owed to you — how long the Bank of Canada holds it depends on the amount. No claim deadline. The Bank of Canada holds a balance under C$1,000 for 30 years and a balance of C$1,000 or more for 100 years, counted from the transfer. The holding period is not an entitlement: you must still prove the balance is yours.",
+        "text": "Any amount owed to you — how long the Bank of Canada holds it depends on the amount. The Bank of Canada holds a balance under C$1,000 for 30 years and a balance of C$1,000 or more for 100 years, counted from the transfer. The holding period is not an entitlement: you must still prove the balance is yours.",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Any amount owed to you — how long the Bank of Canada holds it depends on the amount",
-      "deadlines": "No claim deadline. The Bank of Canada holds a balance under C$1,000 for 30 years and a balance of C$1,000 or more for 100 years, counted from the transfer. The holding period is not an entitlement: you must still prove the balance is yours.",
+      "deadlines": "The Bank of Canada holds a balance under C$1,000 for 30 years and a balance of C$1,000 or more for 100 years, counted from the transfer. The holding period is not an entitlement: you must still prove the balance is yours.",
       "checkedAt": "2026-12-26",
       "status": "verified",
       "nextStep": {
@@ -1067,28 +1067,30 @@
       "title": "Air Passenger Compensation (EU261)",
       "category": "compensation",
       "agency": "Your national enforcement body (per EU Regulation 261/2004)",
-      "summary": "Fixed cash compensation of €250–€600 for denied boarding, cancellations or 3h+ delays on flights departing from (or arriving into the EU on EU carriers).",
+      "summary": "Check EU coverage first. Generally this means departures from the EU or arrivals from outside on an EU carrier. Check prior non-EU benefits and the disruption type. Involuntary denied boarding, cancellation or a delay of at least three hours at arrival may qualify.",
       "sourceUrl": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
       "applyUrl": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
       "officialQuote": {
-        "text": "€250 (≤1,500 km) · €400 (intra-EU >1,500 km) · €600 (>3,500 km). Ask the airline first; national limitation periods (usually 2–6 years) apply",
+        "text": "If covered and eligible: €250 up to 1,500 km inclusive. €400 for intra-EU journeys over 1,500 km and other journeys over 1,500 through 3,500 km. €600 for other journeys over 3,500 km. Qualifying rerouting may halve compensation. Ask the airline first. National time limits apply.",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "€250 (≤1,500 km) · €400 (intra-EU >1,500 km) · €600 (>3,500 km)",
-      "deadlines": "Ask the airline first; national limitation periods (usually 2–6 years) apply",
-      "checkedAt": "2026-12-11",
+      "amount": "If covered and eligible: €250 up to 1,500 km inclusive. €400 for intra-EU journeys over 1,500 km and other journeys over 1,500 through 3,500 km. €600 for other journeys over 3,500 km. Qualifying rerouting may halve compensation.",
+      "deadlines": "Ask the airline first. National time limits apply.",
+      "checkedAt": "2026-12-29",
       "status": "verified",
       "nextStep": {
-        "action": "Keep the boarding pass and any delay/cancellation confirmation.",
+        "action": "Cancellation only: no cancellation compensation with at least 14 days of notice. For 7 to under 14 days, an offered alternative must leave at most 2 hours earlier and arrive less than 4 hours later to qualify for the notice exemption. With less notice the limits are at most 1 hour earlier and less than 2 hours later.",
         "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm"
       },
       "steps": [
-        "Keep the boarding pass and any delay/cancellation confirmation.",
+        "Cancellation only: no cancellation compensation with at least 14 days of notice. For 7 to under 14 days, an offered alternative must leave at most 2 hours earlier and arrive less than 4 hours later to qualify for the notice exemption. With less notice the limits are at most 1 hour earlier and less than 2 hours later.",
+        "For cancellation or long delay, check whether the airline proves extraordinary circumstances unavoidable even with reasonable measures. Refund, rerouting and care rights have separate conditions.",
+        "Keep tickets, notices, replacement offers and receipts.",
         "Submit a written claim to the airline (EU261 form on their site).",
         "If refused or ignored after ~2 months, escalate to the national enforcement body or an approved ADR scheme.",
-        "Small-claims court is a further option — no lawyer needed in most states."
+        "Check local limitation periods before taking legal action."
       ],
       "documents": [
         "Boarding pass / booking confirmation",
@@ -3187,17 +3189,17 @@
       "category": "benefit",
       "agency": "Social Security Administration",
       "summary": "Monthly cash payments for people 65+ or with disabilities who have little income and few resources.",
-      "sourceUrl": "https://www.ssa.gov/benefits/ssi/",
+      "sourceUrl": "https://www.ssa.gov/oact/cola/SSIamts.html",
       "applyUrl": "https://www.ssa.gov/benefits/ssi/how-to-apply",
       "officialQuote": {
-        "text": "Federal base up to ~$967/month for an individual (2025) plus state supplements. Apply as soon as eligible — payments start after approval",
+        "text": "Federal monthly maximum for an individual by benefit month: $994 in 2026 and $1,029 in 2027. Income can reduce the payment. State supplements are separate. Apply as soon as eligible — payments start after approval",
         "verbatim": false,
         "basis": "verified-data-record",
         "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Federal base up to ~$967/month for an individual (2025) plus state supplements",
+      "amount": "Federal monthly maximum for an individual by benefit month: $994 in 2026 and $1,029 in 2027. Income can reduce the payment. State supplements are separate.",
       "deadlines": "Apply as soon as eligible — payments start after approval",
-      "checkedAt": "2026-12-11",
+      "checkedAt": "2026-12-29",
       "status": "verified",
       "nextStep": {
         "action": "Use the SSA BEST tool to screen eligibility.",
