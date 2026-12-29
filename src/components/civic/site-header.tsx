@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -17,7 +18,10 @@ import { useI18n } from "@/lib/i18n/context";
  * designed against.
  */
 
+const Assistant = dynamic(() => import("../recovery/ai-assistant").then(m => m.AiAssistant), {ssr:false});
+
 export function SiteHeader() {
+  const [chat, setChat] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { t, tArr } = useI18n();
@@ -34,9 +38,12 @@ export function SiteHeader() {
     { href: "/about", label: navLabels[7] ?? "About" },
   ];
   const light = pathname === "/";
+  const sections = tArr<string>("site.header.sections");
+  const items = light ? ["example","how","data","faq"].map((id,i)=>({href:"#"+id,label:sections[i]})) : NAV;
   const browse = t("site.header.cta");
 
   return (
+    <>
     <header className={`site-header no-print${light ? "" : " site-header--dark"}`} data-testid="site-header">
       <a className="skip-link" href="#content">
         {t("site.header.skip")}
@@ -48,7 +55,7 @@ export function SiteHeader() {
         </Link>
 
         <nav className="site-nav" aria-label={t("site.header.navLabel")}>
-          {NAV.map((item) => {
+          {items.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
@@ -65,7 +72,7 @@ export function SiteHeader() {
 
         <div className="site-header__tools">
           <LanguageSwitcher />
-          <Link href="/coverage#programs" className="browse" data-testid="header-browse">
+          <Link href="/coverage#programs" className="browse" aria-label={browse} data-testid="header-browse">
             <CatalogIcon />
             {browse}
           </Link>
@@ -88,10 +95,13 @@ export function SiteHeader() {
                   </Link>
                 ))}
               </nav>
+              <button type="button" className="mt-4 w-full rounded-lg border p-3 text-left font-bold" onClick={()=>{setOpen(false);setChat(true)}}>ARIA · {t("assistant.openChat")}</button>
             </SheetContent>
           </Sheet>
         </div>
       </div>
     </header>
+    {chat && <Assistant onDismiss={()=>setChat(false)} />}
+    </>
   );
 }

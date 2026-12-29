@@ -65,11 +65,12 @@ function AiGlyph({ className = "" }: { className?: string }) {
   );
 }
 
-export function AiAssistant() {
+export function AiAssistant({onDismiss}: {onDismiss?: () => void} = {}) {
   const { t, tArr, locale } = useI18n();
   const suggestions = tArr<string>("assistant.suggestions");
   const greeting = t("assistant.greeting");
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(Boolean(onDismiss));
+  useEffect(() => { if (!open) onDismiss?.(); }, [open, onDismiss]);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { role: "assistant", content: greeting },
   ]);
@@ -200,7 +201,7 @@ export function AiAssistant() {
             ? undefined
             : { duration: 3.2, repeat: Infinity, ease: "easeInOut" }
         }
-        className="fixed bottom-4 right-4 z-[60] group"
+        className={onDismiss ? "hidden" : "fixed bottom-4 right-4 z-[60] group"}
       >
         <span
           aria-hidden="true"
@@ -232,7 +233,7 @@ export function AiAssistant() {
             animate={reduceMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 380, damping: 32 }}
-            className="fixed bottom-[5.5rem] right-4 z-[60] flex h-[min(560px,calc(100dvh-7.5rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-amber-400/25 bg-cf-deep/97 shadow-[0_24px_70px_-18px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+            className="fixed bottom-4 right-4 z-[60] flex h-[min(560px,calc(100dvh-7.5rem))] w-[min(400px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-amber-400/25 bg-cf-deep/97 shadow-[0_24px_70px_-18px_rgba(0,0,0,0.85)] backdrop-blur-xl"
           >
             {/* Header */}
             <div className="relative flex items-center gap-3 border-b border-amber-400/15 bg-gradient-to-r from-amber-400/10 via-transparent to-transparent px-4 py-3">

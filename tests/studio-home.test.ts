@@ -152,8 +152,8 @@ describe("the first hero image is the largest-contentful paint candidate", () =>
   it("the first scene is in the markup with a mobile variant; the second waits", () => {
     const first = hero.match(/<img[\s\S]*?\/>/)?.[0] ?? "";
     expect(first).toContain('src="/media/family.webp"');
-    expect(first).toContain('srcSet="/media/family-m.webp 1120w, /media/family.webp 1923w"');
-    expect(first).toContain('sizes="(max-width: 700px) 122vw, 100vw"');
+    expect(hero).toContain('<source media="(max-width: 700px), (max-width: 1024px) and (max-resolution: 1dppx)" srcSet="/media/family-m.webp"');
+    expect(hero).not.toContain("devicePixelRatio");
     expect(first).toContain('fetchPriority="high"');
     expect(hero).toContain('data-file="adviser"');
     // Only the first scene has a static source.

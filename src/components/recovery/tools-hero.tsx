@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+
 import { ArrowRight, ArrowLeft, Users, Building2 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import {} from "./effects";
+
 
 const CITIZEN_JUMPS = [
   { key: "search", anchor: "search" },
@@ -18,34 +18,13 @@ const BUSINESS_JUMPS = [
   { key: "ieepa", anchor: "ieepa" },
 ] as const;
 
-const spring = { type: "spring" as const, stiffness: 92, damping: 18 };
-
-/** Compact hero of the /tools page — the same visual DNA as the main hero,
- *  scaled down: aurora glows, engineering grid, golden stream, one gold idea. */
 export function ToolsHero() {
   const { t } = useI18n();
 
   return (
-    <section className="relative overflow-hidden bg-cf-deep/70 pb-14 pt-24 text-white sm:pb-20 sm:pt-32">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(58% 42% at 26% 18%, rgba(251,191,36,0.13) 0%, transparent 62%), radial-gradient(42% 36% at 82% 76%, rgba(245,158,11,0.10) 0%, transparent 58%), radial-gradient(50% 40% at 55% 0%, rgba(251,191,36,0.04) 0%, transparent 60%)",
-        }}
-      />
-      <div aria-hidden="true" className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_38%,black,transparent)]" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-zinc-950 to-transparent"
-      />
-
+    <section className="tools-opening">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...spring, delay: 0.05 }}
+        <div
           className="mx-auto w-fit"
         >
           <Link
@@ -57,33 +36,24 @@ export function ToolsHero() {
             <span className="h-1 w-1 rounded-full bg-amber-400/70" aria-hidden="true" />
             <span className="font-semibold text-amber-300/90">{t("tools.hero.pill")}</span>
           </Link>
-        </motion.div>
+        </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 26 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...spring, delay: 0.14 }}
+        <h1
           className="mx-auto mt-8 max-w-4xl text-balance text-center text-5xl font-bold leading-[1.02] tracking-tighter text-white sm:text-6xl lg:text-7xl"
         >
           {t("tools.hero.titleA")}
           <span className="text-gradient-gold">{t("tools.hero.titleGold")}</span>
           {t("tools.hero.titleB")}
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...spring, delay: 0.24 }}
+        <p
           className="mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-zinc-400 sm:text-lg"
         >
           {t("tools.hero.subtitle")}
-        </motion.p>
+        </p>
 
         {/* Quick jumps — every form one tap away */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ ...spring, delay: 0.34 }}
+        <div
           className="mx-auto mt-10 max-w-3xl"
         >
           <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
@@ -115,7 +85,7 @@ export function ToolsHero() {
               </a>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

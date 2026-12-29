@@ -76,7 +76,7 @@ export function HeroStage() {
       const img = images()[index];
       if (!img) return;
       if (!img.hasAttribute("src")) {
-        const compact = window.innerWidth <= 700 && window.devicePixelRatio < 2.6;
+        const compact = window.innerWidth <= 700;
         img.src = `/media/${SCENES[index].file}${compact ? "-m" : ""}.webp`;
       }
       try {
@@ -193,22 +193,22 @@ export function HeroStage() {
   const title = tArr<string>("site.home.hero.title");
 
   return (
-    <section ref={sectionRef} className="stage" id="opening" aria-label={t("site.home.hero.label")} aria-roledescription="slideshow">
+    <section ref={sectionRef} className="stage" data-playing={playing} id="opening" aria-label={t("site.home.hero.label")} aria-roledescription="slideshow">
       <div className="images" aria-hidden="true">
-        {/* fixed artwork with a hand-written srcset, as approved */}
+        <picture>
+          <source media="(max-width: 700px), (max-width: 1024px) and (max-resolution: 1dppx)" srcSet="/media/family-m.webp" />
         <img
           ref={(el) => {
             imageRefs.current[0] = el;
           }}
           className={`hero-image${photo === 0 ? " shown" : ""}`}
           src="/media/family.webp"
-          srcSet="/media/family-m.webp 1120w, /media/family.webp 1923w"
-          sizes="(max-width: 700px) 122vw, 100vw"
           fetchPriority="high"
           width={SCENES[0].width}
           height={SCENES[0].height}
           alt=""
         />
+        </picture>
         {/* requested on first show, in the size the viewport needs */}
         <img
           ref={(el) => {
@@ -240,6 +240,7 @@ export function HeroStage() {
         </div>
       </div>
       <div ref={controlsRef} className="slide-controls" hidden={!ready}>
+        <span className="scene-count" aria-hidden="true">0{photo+1} <span>/ 02</span></span>
         <div className="track" role="group" aria-label={t("site.home.hero.slidesLabel")}>
           {SCENES.map((scene, index) => (
             <button

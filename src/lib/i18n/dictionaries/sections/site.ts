@@ -11,6 +11,7 @@
  */
 const siteDict = {
   header: {
+    sections: ["Try an example", "How it works", "Sources", "FAQ"],
     nav: ["Programs", "Coverage", "Method", "Data", "Health", "Embed", "Audit", "About"],
     /** the header's single outline action; the primary check lives in the hero */
     cta: "Browse programs",

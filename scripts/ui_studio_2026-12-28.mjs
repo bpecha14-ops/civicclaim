@@ -27,7 +27,7 @@
  */
 
 import { mkdirSync } from "node:fs";
-import { chromium } from "/home/z/.npm-global/lib/node_modules/playwright/index.mjs";
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 const BASE = process.env.BASE ?? "http://127.0.0.1:3100";
 const SHOTS = process.env.SHOTS ?? "";
@@ -150,7 +150,7 @@ async function openHome(browser, options, init) {
   return { context, page, state };
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try {
   for (const vp of WIDTHS) {
     const label = `${vp.width}`;
@@ -230,10 +230,10 @@ try {
     const { context, page, state } = await openHome(browser, { viewport: { width: 375, height: 812 }, deviceScaleFactor: 3 });
     await page.waitForTimeout(800);
     const lcp = await page.evaluate(() => window.__lcp.at(-1) ?? null);
-    record("375 @3x: the full-size first scene is chosen", askedFor(state, "/media/family.webp") === 1 && askedFor(state, "/media/family-m.webp") === 0 && lcp?.tag === "IMG", `${lcp?.url ?? "no entry"}`);
+    record("375 @3x: the compact first scene is chosen", askedFor(state, "/media/family.webp") === 0 && askedFor(state, "/media/family-m.webp") === 1 && lcp?.tag === "IMG", `${lcp?.url ?? "no entry"}`);
     await page.getByRole("button", { name: "Two people reviewing a letter" }).click();
     await waitScene(page, 1, 5000).catch(() => {});
-    record("375 @3x: the full-size second scene is chosen", askedFor(state, "/media/adviser.webp") === 1 && askedFor(state, "/media/adviser-m.webp") === 0);
+    record("375 @3x: the compact second scene is chosen", askedFor(state, "/media/adviser.webp") === 0 && askedFor(state, "/media/adviser-m.webp") === 1);
     await context.close();
   }
 
@@ -432,7 +432,7 @@ try {
     }));
     record("home: the header is light and the cursor halo is hidden", home.dark === false && home.halo === "none", `dark ${home.dark}, halo ${home.halo}`);
     record("home: Oswald and DM Sans are in use and loaded", home.oswald && home.dm400 && home.dm700 && /Oswald/.test(home.h1) && /DM Sans/.test(home.body), `${home.h1} | ${home.body}`);
-    record("home: the header carries the eight site links", home.nav === 8, `${home.nav}`);
+    record("home: four direct links to the home sections", home.nav === 4, `${home.nav}`);
     record("home: /for-organizations is linked once, in the footer only", home.forOrgs === 1 && home.forOrgsInHeader === 0, `${home.forOrgs} link(s), ${home.forOrgsInHeader} in the header`);
     const credits = ["Code · MIT", "Compiled data · CC BY 4.0", "Typefaces Oswald and DM Sans · SIL Open Font License 1.1", "AI-generated illustrations · People shown are fictional."];
     record("home: the credits name both licenses, both typefaces and the illustrations", credits.every((c) => home.credits.includes(c)), home.credits);

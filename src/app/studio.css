@@ -1419,3 +1419,46 @@ body {
 body:has(.studio) .cursor-fx {
   display: none;
 }
+
+/* The image moves inside its crop. Playback, scene changes and manual pause
+   share one state so a stopped slideshow really is still. */
+.studio .scene-count {font:500 13px/1 "IBM Plex Mono",monospace;letter-spacing:.035em;color:white}
+.studio .scene-count span {color:#d7e0e8}
+.studio .slide-controls {gap:16px}
+.studio .record {border-top:3px solid var(--st-accent);box-shadow:0 18px 55px -24px #0b284e40}
+.studio .trust {background:#f6f9fc}
+.studio .trust li+li {border-inline-start:1px solid #dce4ec}
+.studio .pill span {transition:transform .25s ease}
+.studio .pill:hover span {transform:translateX(4px)}
+.studio .stage .intro p {text-wrap:pretty}
+.studio .track button[aria-pressed=true]::after {transform-origin:left}
+@keyframes studio-drift {from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes studio-timer {from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference) {
+ .studio .hero-image.shown {animation:studio-drift 9s ease-out both}
+ .studio .stage:not([data-playing=true]) .hero-image {animation-play-state:paused}
+ .studio .stage[data-playing=true] .track button[aria-pressed=true]::after {animation:studio-timer 7.4s linear both}
+}
+@media(max-width:940px){.studio .trust li+li {border:0}}
+@media(max-width:700px){
+ .site-header .browse {font-size:0;display:inline-flex;justify-content:center;min-width:42px;min-height:44px;gap:0}
+ .site-header .browse svg {display:block;width:19px;height:19px}
+ .site-header__tools,.site-header__bar {gap:2px}
+ .studio .stage .display {font-size:clamp(44px,14.7vw,88px)}
+ .studio .slide-controls {justify-content:flex-start;gap:14px}
+ .studio .slide-controls .round {margin-left:auto}
+ .studio .stage .caption {font-size:clamp(11px,3.15vw,16px)}
+}
+.tools-opening {background:linear-gradient(90deg,#061629 0%,#061629f2 32%,#061629a1 57%,#06162914 90%),url(/media/adviser.webp) 70% 30%/cover;color:white;padding:clamp(42px,6vw,100px) 4vw}
+.tools-opening>div>* {margin-inline:0;text-align:left;max-width:min(62vw,780px)}
+.tools-opening h1 {font:700 clamp(46px,5vw,88px)/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:-.045em}
+.tools-opening .text-gradient-gold {background:none;color:#ff8a5d;-webkit-text-fill-color:currentColor}
+.tools-opening p {color:#eff5fd;max-width:54ch}
+.tools-opening .justify-center {justify-content:flex-start}
+.tools-opening .text-center {text-align:left}
+.tools-opening a {color:white;border-color:#ffffff61;background:#071c32c9}
+.tools-opening a:hover {background:#193452}
+@media(max-width:800px){
+ .tools-opening{background:linear-gradient(0deg,#061629 58%,#06162900 100%),url(/media/adviser-m.webp) top center/100% auto no-repeat,#061629;padding-top:45vw}
+ .tools-opening>div>* {max-width:100%}
+}

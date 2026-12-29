@@ -15,7 +15,7 @@
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
-import { chromium } from "/home/z/.npm-global/lib/node_modules/playwright/index.mjs";
+const { chromium, request: networkRequest } = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 const BASE = process.env.BASE ?? "http://127.0.0.1:3100";
 const SHOTS = "/tmp/cc-work/shots";
@@ -186,7 +186,9 @@ async function ukWalk(page, viewport) {
   await page.waitForTimeout(600);
   const apply = page.locator(`a[href="${APPLY_URL}"]`);
   record(page, viewport, "claim assistant reaches the GOV.UK application link", (await apply.count()) > 0 && (await apply.first().isVisible()), APPLY_URL);
-  const status = await page.request.get(APPLY_URL, { timeout: 30000 }).then((r) => r.status()).catch((e) => `error ${String(e).slice(0, 80)}`);
+  const net = await networkRequest.newContext(process.env.HTTPS_PROXY ? {proxy:{server:process.env.HTTPS_PROXY}} : {});
+  const status = await net.get(APPLY_URL, { timeout: 30000 }).then((r) => r.status()).catch((e) => `error ${String(e).slice(0, 80)}`);
+  await net.dispose();
   record(page, viewport, "GOV.UK application link answers 200", status === 200, String(status));
   await page.screenshot({ path: `${SHOTS}/tools-claim-${viewport}.jpg`, type: "jpeg", quality: 60 });
 }
@@ -266,7 +268,7 @@ async function auditBanner(page, vp) {
   await page.screenshot({ path: `${SHOTS}/audit-${viewport}.jpg`, type: "jpeg", quality: 60 });
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 // ONLY=walk|advice|audit and VIEWPORT=1440|375 narrow a debugging run.
 const ONLY = process.env.ONLY ?? "";
 const VIEWPORT = process.env.VIEWPORT ?? "";

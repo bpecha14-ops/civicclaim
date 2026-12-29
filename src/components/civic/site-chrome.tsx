@@ -1,11 +1,8 @@
 import { Toaster } from "@/components/ui/toaster";
 import { I18nProvider } from "@/lib/i18n/context";
-import { AmbientBackground } from "@/components/civic/ambient-background";
 import { InteractionFX } from "@/components/cursor/interaction-fx";
 import { SiteHeader } from "@/components/civic/site-header";
 import { SiteFooter } from "@/components/civic/site-footer";
-import { AiGuide } from "@/components/recovery/ai-guide";
-import { LazyAiAssistant } from "@/components/recovery/lazy-mounts";
 import { orgJsonLd } from "@/lib/organization-jsonld";
 
 /**
@@ -29,8 +26,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
           __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      {/* Living backdrop — shared by every page (aria-hidden). */}
-      <AmbientBackground />
       {/* Cursor glow + panel tilt engine (pointer-only, aria-hidden). */}
       <InteractionFX />
       <div className="relative z-10 flex min-h-screen flex-col">
@@ -40,9 +35,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         </main>
         <SiteFooter />
       </div>
-      {/* ARIA — the constrained AI guide, available from any page. */}
-      <AiGuide />
-      <LazyAiAssistant />
       <Toaster />
     </I18nProvider>
   );
