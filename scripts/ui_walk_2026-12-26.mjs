@@ -15,6 +15,7 @@
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 const { chromium, request: networkRequest } = await import(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 const BASE = process.env.BASE ?? "http://127.0.0.1:3100";
@@ -187,8 +188,18 @@ async function ukWalk(page, viewport) {
   const apply = page.locator(`a[href="${APPLY_URL}"]`);
   record(page, viewport, "claim assistant reaches the GOV.UK application link", (await apply.count()) > 0 && (await apply.first().isVisible()), APPLY_URL);
   const net = await networkRequest.newContext(process.env.HTTPS_PROXY ? {proxy:{server:process.env.HTTPS_PROXY}} : {});
-  const status = await net.get(APPLY_URL, { timeout: 30000 }).then((r) => r.status()).catch((e) => `error ${String(e).slice(0, 80)}`);
+  let status = await net.get(APPLY_URL, { timeout: 30000 }).then((r) => r.status()).catch((e) => `error ${String(e).slice(0, 80)}`);
   await net.dispose();
+  // Some enterprise proxies do not accept Playwright's CONNECT handshake.
+  // Only transport failures qualify. Never replace a real HTTP error.
+  if (typeof status !== "number") {
+    console.warn("GOV.UK transport error. Retrying via system TLS:", status);
+    try {
+      status = Number(execFileSync("curl", ["--silent","--show-error","--location","--proto","=https","--max-time","30",
+        ...(process.env.SSL_CERT_FILE ? ["--cacert",process.env.SSL_CERT_FILE] : []),
+        "--output","/dev/null","--write-out","%{http_code}",APPLY_URL], {encoding:"utf8"}));
+    } catch { /* retain the initial transport error */ }
+  }
   record(page, viewport, "GOV.UK application link answers 200", status === 200, String(status));
   await page.screenshot({ path: `${SHOTS}/tools-claim-${viewport}.jpg`, type: "jpeg", quality: 60 });
 }

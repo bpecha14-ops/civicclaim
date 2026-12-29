@@ -171,7 +171,7 @@ export default function SourceHealthPage() {
                     <span className="font-medium text-zinc-100">{d.title}</span>
                     <span className="text-zinc-500"> · {d.reasons.map((r) => DRIFT_REASON_LABELS[r]).join("; ")}</span>
                     {d.snapshotUrl && d.currentUrl && d.snapshotUrl !== d.currentUrl ? (
-                      <span className="mt-2 block font-mono text-xs leading-relaxed text-zinc-500">
+                      <span className="mt-2 block [overflow-wrap:anywhere] font-mono text-xs leading-relaxed text-zinc-400">
                         checked then: <span className="text-zinc-400">{d.snapshotUrl}</span>
                         <br />
                         linked now:{" "}

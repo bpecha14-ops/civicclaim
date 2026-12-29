@@ -174,7 +174,8 @@ export function InteractionFX() {
       const target = e.target as Element | null;
       interactive = !!target?.closest?.(INTERACTIVE_SEL);
 
-      const el = target?.closest?.(TILT_SEL) as HTMLElement | null;
+      // Moving form controls between pointerdown and click can swallow a step.
+      const el = target?.closest?.("#eligibility, #claim, #scanner, #ieepa") ? null : target?.closest?.(TILT_SEL) as HTMLElement | null;
       if (el !== card) {
         if (card) disengage();
         if (el) {

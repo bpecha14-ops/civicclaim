@@ -1462,3 +1462,8 @@ body:has(.studio) .cursor-fx {
  .tools-opening{background:linear-gradient(0deg,#061629 58%,#06162900 100%),url(/media/adviser-m.webp) top center/100% auto no-repeat,#061629;padding-top:45vw}
  .tools-opening>div>* {max-width:100%}
 }
+
+/* A form must not move under a stationary pointer. Keep long evidence URLs legible. */
+#eligibility .panel-black, #eligibility button {transform:none !important;translate:none !important;transition-property:color,background-color,border-color}
+[data-drift-id], main :where(a,code) {overflow-wrap:anywhere}
+@media (max-width:700px) {html:has(#eligibility){scroll-behavior:auto}}

@@ -283,7 +283,7 @@ try {
     await toggle.click();
     await page.waitForFunction(() => {
       const video = document.querySelector('[data-testid="film-video"]');
-      return video && !video.paused && video.currentTime > 0;
+      return video && !video.paused && !video.seeking && video.readyState >= 2 && video.currentTime > 0;
     }, null, { timeout: 5000 }).catch(() => {});
     const playing = await videoState(page);
     record(`${label}: Play resumes the film`, playLabel === "Play film" && !playing.paused && playing.ready >= 2, `${playing.time.toFixed(2)} s, readyState ${playing.ready}`);
