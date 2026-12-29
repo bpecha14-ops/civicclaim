@@ -283,12 +283,20 @@ export function ccbAmount(): string {
   );
 }
 
+/** Both periods remain explicit on printouts, downloads and tabs kept open over New Year.
+ * Source: OAS_TABLE, January–March table read 2026-12-29. Thresholds are annual and exclusive. */
+const pensionQuarters = [
+  { label: "Oct–Dec 2026 (Q4 2026)", oas: 762.50, high: GIS.singleMonth, low: GIS.coupleEachMonth,
+    single: 23112, neither: 55392, full: 30528, allowance: 42768 },
+  { label: "Jan–Mar 2027 (Q1 2027)", oas: 765.55, high: 1143.46, low: 688.30,
+    single: 23208, neither: 55632, full: 30672, allowance: 42960 },
+] as const;
+
 export function gisAmount(): string {
-  return (
-    `Up to ${cad(GIS.singleMonth)}/month for a single, widowed or divorced recipient (income under C$23,112), or a partner receiving neither OAS nor Allowance (combined income under C$55,392); ` +
-    `${cad(GIS.coupleEachMonth)}/month for each recipient whose partner receives the full Old Age Security pension (combined income under C$30,528) or the Allowance (under C$42,768 combined). ` +
-    `Oct–Dec 2026 (Q4 2026) only. Check the official table for later quarters (amounts published ${GIS.publishedOn})`
-  );
+  return pensionQuarters.map(q =>
+    `${q.label}: up to ${cad(q.high)}/month if single, widowed or divorced (annual income under ${cad(q.single)}) or if your partner gets neither OAS nor the Allowance (combined under ${cad(q.neither)}). ` +
+    `Up to ${cad(q.low)}/month if your partner gets full OAS (combined under ${cad(q.full)}) or the Allowance (combined under ${cad(q.allowance)}).`
+  ).join(" ");
 }
 
 /** The canonical one-line Kindergeld amount: the rate in force and the 2025 rate it replaced. */
@@ -332,7 +340,8 @@ export function ruralEmploymentDeadlines(): string {
 /** Period-labelled amounts deliberately survive a tab staying open across New Year. */
 export const OAS_TABLE = "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html";
 export const PERIOD_AMOUNTS = {
-  "ca-oas": "Oct–Dec 2026 (Q4 2026) only, age 65–74: up to C$762.50/month. Residence and income affect the payment. Check the official table for later quarters.",
+  "ca-oas": "Age 65–74. " + pensionQuarters.map(q => `${q.label}: up to ${cad(q.oas)}/month.`).join(" ") +
+    " Residence and income affect the payment. Check the official table for later quarters.",
   "ca-dtc": "2026 base amount C$10,341. Non-refundable federal tax reduction up to C$1,448, limited by tax payable. No cash payout.",
   "ca-cwb": "Tax year 2025: maximum basic benefit C$1,633 for a single individual. Income limits apply. Amounts vary in Alberta, Quebec and Nunavut.",
   "us-ssi": "Federal monthly maximum for an individual by benefit month: $994 in 2026 and $1,029 in 2027. Income can reduce the payment. State supplements are separate.",

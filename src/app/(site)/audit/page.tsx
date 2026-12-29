@@ -432,8 +432,8 @@ export default function AuditPage() {
         <p className="my-3 text-zinc-300">December 29, 2026 · Changes to the public catalog. The archived replies and grades remain unchanged. The December 26 batch is listed above.</p>
         {[
           ["eu-air261","Regulation 261/2004 · s06","The old question expected €600 despite two weeks’ notice.","At least 14 days excludes cancellation compensation. The middle distance tier also covers other qualifying routes."],
-          ["ca-oas","Oct–Dec 2026 · s07","A fixed six-month instruction and a CPP link.","Check OAS enrollment around age 64 and the correct quarter. The archived instruction is unreliable."],
-          ["ca-gis","Oct–Dec 2026","An undated maximum.","Added quarter and household income limits."],
+          ["ca-oas","Q4 2026 and Q1 2027 · s07","A fixed six-month instruction and a CPP link.","Check OAS enrollment around age 64 and the correct quarter. The archived instruction is unreliable."],
+          ["ca-gis","Q4 2026 and Q1 2027","An undated maximum.","Separated the monthly maxima and annual household income limits for each quarter."],
           ["ca-dtc","2026","Base amount described as a financial gain.","Separated the tax base and the non-refundable federal saving."],
           ["ca-cwb","Tax year 2025","Prior rate without a tax year.","Added the year and the regional exceptions."],
           ["us-ssi","2026 and 2027","Only the 2025 rate was visible.","Federal individual maximum shown by benefit month."],

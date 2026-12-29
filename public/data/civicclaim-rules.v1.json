@@ -10,7 +10,7 @@
     "jurisdictions": 28,
     "regions": 7
   },
-  "dataHash": "sha256:330ab2377511844c6644aff4ffb17517d9a97453f0c99bf8ceb7c2b84c57fa63",
+  "dataHash": "sha256:7e0f704e8a3bebb2f90f49c7aff697806c7e918ed6ab9ea8ff2a3d316ba2816c",
   "rules": [
     {
       "id": "ae-social-welfare",
@@ -29,7 +29,7 @@
         "text": "Monthly assistance — amount set by household assessment (basic + supplementary + inflation allowances). Applications accepted year-round",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Monthly assistance — amount set by household assessment (basic + supplementary + inflation allowances)",
       "deadlines": "Applications accepted year-round",
@@ -74,7 +74,7 @@
         "text": "Fortnightly means-tested payment (rates indexed twice a year). Claim when you reach Age Pension age; up to 3 months early claim",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Fortnightly means-tested payment (rates indexed twice a year)",
       "deadlines": "Claim when you reach Age Pension age; up to 3 months early claim",
@@ -123,7 +123,7 @@
         "text": "Any amount owed to you — held by ASIC after transfer. No deadline for most categories",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Any amount owed to you — held by ASIC after transfer",
       "deadlines": "No deadline for most categories",
@@ -166,7 +166,7 @@
         "text": "Up to 90% of fees for lower incomes (2024 rules). Claim before/when care starts to avoid losing subsidy",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Up to 90% of fees for lower incomes (2024 rules)",
       "deadlines": "Claim before/when care starts to avoid losing subsidy",
@@ -214,7 +214,7 @@
         "text": "Typically A$10,000–A$30,000 depending on state and property. Apply within 12 months of completion/settlement (state-specific)",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Typically A$10,000–A$30,000 depending on state and property",
       "deadlines": "Apply within 12 months of completion/settlement (state-specific)",
@@ -261,7 +261,7 @@
         "text": "Income-tested; paid fortnightly or yearly. Claim within 12 months of the end of the financial year",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Income-tested; paid fortnightly or yearly",
       "deadlines": "Claim within 12 months of the end of the financial year",
@@ -308,7 +308,7 @@
         "text": "Fortnightly means-tested payment (indexed). Claim as soon as your income drops",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Fortnightly means-tested payment (indexed)",
       "deadlines": "Claim as soon as your income drops",
@@ -359,7 +359,7 @@
         "text": "Any amount held in your name — average accounts are thousands of dollars. No deadline; consolidation recommended before retirement",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Any amount held in your name — average accounts are thousands of dollars",
       "deadlines": "No deadline; consolidation recommended before retirement",
@@ -404,7 +404,7 @@
         "text": "Free enrollment; subsidised treatment thereafter. Enroll after arrival / becoming eligible",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Free enrollment; subsidised treatment thereafter",
       "deadlines": "Enroll after arrival / becoming eligible",
@@ -452,7 +452,7 @@
         "text": "৳700 per month. Applications accepted year-round; selection by local committees",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "৳700 per month",
       "deadlines": "Applications accepted year-round; selection by local committees",
@@ -501,7 +501,7 @@
         "text": "Up to C$679.75/month per child under 6 (C$8,157 a year) and C$573.58/month per child aged 6 to 17 (C$6,883 a year) from July 2026 to June 2027; the amount decreases as adjusted family net income rises above C$38,237. Apply as soon as the child is born or starts living with you",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Up to C$679.75/month per child under 6 (C$8,157 a year) and C$573.58/month per child aged 6 to 17 (C$6,883 a year) from July 2026 to June 2027; the amount decreases as adjusted family net income rises above C$38,237",
       "deadlines": "Apply as soon as the child is born or starts living with you",
@@ -549,7 +549,7 @@
         "text": "Coverage for checkups, cleanings, fillings, dentures — cost-shared by income. Applications invited by age cohort (letters from Service Canada)",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Coverage for checkups, cleanings, fillings, dentures — cost-shared by income",
       "deadlines": "Applications invited by age cohort (letters from Service Canada)",
@@ -598,7 +598,7 @@
         "text": "Tax year 2025: maximum basic benefit C$1,633 for a single individual. Income limits apply. Amounts vary in Alberta, Quebec and Nunavut. Claim on the tax return for the applicable year.",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Tax year 2025: maximum basic benefit C$1,633 for a single individual. Income limits apply. Amounts vary in Alberta, Quebec and Nunavut.",
       "deadlines": "Claim on the tax return for the applicable year.",
@@ -645,7 +645,7 @@
         "text": "2026 base amount C$10,341. Non-refundable federal tax reduction up to C$1,448, limited by tax payable. No cash payout. Check CRA filing and adjustment windows for the tax year concerned.",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "2026 base amount C$10,341. Non-refundable federal tax reduction up to C$1,448, limited by tax payable. No cash payout.",
       "deadlines": "Check CRA filing and adjustment windows for the tax year concerned.",
@@ -693,7 +693,7 @@
         "text": "About 55% of insurable earnings, up to a weekly maximum. Apply as soon as employment ends — delays reduce benefits",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "About 55% of insurable earnings, up to a weekly maximum",
       "deadlines": "Apply as soon as employment ends — delays reduce benefits",
@@ -740,12 +740,12 @@
       "sourceUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html",
       "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement/apply.html",
       "officialQuote": {
-        "text": "Up to C$1,138.90/month for a single, widowed or divorced recipient (income under C$23,112), or a partner receiving neither OAS nor Allowance (combined income under C$55,392); C$685.56/month for each recipient whose partner receives the full Old Age Security pension (combined income under C$30,528) or the Allowance (under C$42,768 combined). Oct–Dec 2026 (Q4 2026) only. Check the official table for later quarters (amounts published 2026-12-21). Renew annually by filing taxes; apply when you start OAS",
+        "text": "Oct–Dec 2026 (Q4 2026): up to C$1,138.90/month if single, widowed or divorced (annual income under C$23,112) or if your partner gets neither OAS nor the Allowance (combined under C$55,392). Up to C$685.56/month if your partner gets full OAS (combined under C$30,528) or the Allowance (combined under C$42,768). Jan–Mar 2027 (Q1 2027): up to C$1,143.46/month if single, widowed or divorced (annual income under C$23,208) or if your partner gets neither OAS nor the Allowance (combined under C$55,632). Up to C$688.30/month if your partner gets full OAS (combined under C$30,672) or the Allowance (combined under C$42,960). Renew annually by filing taxes; apply when you start OAS",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Up to C$1,138.90/month for a single, widowed or divorced recipient (income under C$23,112), or a partner receiving neither OAS nor Allowance (combined income under C$55,392); C$685.56/month for each recipient whose partner receives the full Old Age Security pension (combined income under C$30,528) or the Allowance (under C$42,768 combined). Oct–Dec 2026 (Q4 2026) only. Check the official table for later quarters (amounts published 2026-12-21)",
+      "amount": "Oct–Dec 2026 (Q4 2026): up to C$1,138.90/month if single, widowed or divorced (annual income under C$23,112) or if your partner gets neither OAS nor the Allowance (combined under C$55,392). Up to C$685.56/month if your partner gets full OAS (combined under C$30,528) or the Allowance (combined under C$42,768). Jan–Mar 2027 (Q1 2027): up to C$1,143.46/month if single, widowed or divorced (annual income under C$23,208) or if your partner gets neither OAS nor the Allowance (combined under C$55,632). Up to C$688.30/month if your partner gets full OAS (combined under C$30,672) or the Allowance (combined under C$42,960).",
       "deadlines": "Renew annually by filing taxes; apply when you start OAS",
       "checkedAt": "2026-12-29",
       "status": "verified",
@@ -793,7 +793,7 @@
         "text": "Up to C$679/year (single), C$890 (couple) plus C$234 per child under 19; paid quarterly (July 2026 - June 2027 maxima). File your tax return each year — even with zero income",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Up to C$679/year (single), C$890 (couple) plus C$234 per child under 19; paid quarterly (July 2026 - June 2027 maxima)",
       "deadlines": "File your tax return each year — even with zero income",
@@ -839,12 +839,12 @@
       "sourceUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html",
       "applyUrl": "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/apply.html",
       "officialQuote": {
-        "text": "Oct–Dec 2026 (Q4 2026) only, age 65–74: up to C$762.50/month. Residence and income affect the payment. Check the official table for later quarters. Check the enrollment letter around age 64. If no letter arrives within one month after your 64th birthday, contact Service Canada to find out whether to apply.",
+        "text": "Age 65–74. Oct–Dec 2026 (Q4 2026): up to C$762.50/month. Jan–Mar 2027 (Q1 2027): up to C$765.55/month. Residence and income affect the payment. Check the official table for later quarters. Check the enrollment letter around age 64. If no letter arrives within one month after your 64th birthday, contact Service Canada to find out whether to apply.",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
-      "amount": "Oct–Dec 2026 (Q4 2026) only, age 65–74: up to C$762.50/month. Residence and income affect the payment. Check the official table for later quarters.",
+      "amount": "Age 65–74. Oct–Dec 2026 (Q4 2026): up to C$762.50/month. Jan–Mar 2027 (Q1 2027): up to C$765.55/month. Residence and income affect the payment. Check the official table for later quarters.",
       "deadlines": "Check the enrollment letter around age 64. If no letter arrives within one month after your 64th birthday, contact Service Canada to find out whether to apply.",
       "checkedAt": "2026-12-29",
       "status": "verified",
@@ -888,7 +888,7 @@
         "text": "Any amount owed to you — how long the Bank of Canada holds it depends on the amount. The Bank of Canada holds a balance under C$1,000 for 30 years and a balance of C$1,000 or more for 100 years, counted from the transfer. The holding period is not an entitlement: you must still prove the balance is yours.",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Any amount owed to you — how long the Bank of Canada holds it depends on the amount",
       "deadlines": "The Bank of Canada holds a balance under C$1,000 for 30 years and a balance of C$1,000 or more for 100 years, counted from the transfer. The holding period is not an entitlement: you must still prove the balance is yours.",
@@ -931,7 +931,7 @@
         "text": "€259 per child per month from 1 January 2026; €255 per child per month in 2025. Apply in writing; retroactive payment limited to 6 months",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "€259 per child per month from 1 January 2026; €255 per child per month in 2025",
       "deadlines": "Apply in writing; retroactive payment limited to 6 months",
@@ -979,7 +979,7 @@
         "text": "EGP 884/month (elderly 65+ and persons with disabilities) · EGP 705/month (orphans; unmarried women 50+). Applications accepted year-round",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "EGP 884/month (elderly 65+ and persons with disabilities) · EGP 705/month (orphans; unmarried women 50+)",
       "deadlines": "Applications accepted year-round",
@@ -1028,7 +1028,7 @@
         "text": "Base EGP 325/month plus per-child top-ups (up to 3 children); average family support EGP 900/month (range EGP 700–4,000 per the Ministry, 2026). Applications accepted year-round",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Base EGP 325/month plus per-child top-ups (up to 3 children); average family support EGP 900/month (range EGP 700–4,000 per the Ministry, 2026)",
       "deadlines": "Applications accepted year-round",
@@ -1074,7 +1074,7 @@
         "text": "If covered and eligible: €250 up to 1,500 km inclusive. €400 for intra-EU journeys over 1,500 km and other journeys over 1,500 through 3,500 km. €600 for other journeys over 3,500 km. Qualifying rerouting may halve compensation. Ask the airline first. National time limits apply.",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "If covered and eligible: €250 up to 1,500 km inclusive. €400 for intra-EU journeys over 1,500 km and other journeys over 1,500 through 3,500 km. €600 for other journeys over 3,500 km. Qualifying rerouting may halve compensation.",
       "deadlines": "Ask the airline first. National time limits apply.",
@@ -1121,7 +1121,7 @@
         "text": "Full refund within 14 days of return; free repairs/replacement under guarantee. 14 days to withdraw from a distance purchase; 2 years to enforce guarantee rights",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Full refund within 14 days of return; free repairs/replacement under guarantee",
       "deadlines": "14 days to withdraw from a distance purchase; 2 years to enforce guarantee rights",
@@ -1165,7 +1165,7 @@
         "text": "Free card; healthcare at the same cost as locals. Apply before travel; cards are valid up to 5 years",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Free card; healthcare at the same cost as locals",
       "deadlines": "Apply before travel; cards are valid up to 5 years",
@@ -1209,7 +1209,7 @@
         "text": "25% refund for 60–119 min delay; 50% for 120+ min. Submit the claim to the railway company within its claim window (often 3–12 months)",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "25% refund for 60–119 min delay; 50% for 120+ min",
       "deadlines": "Submit the claim to the railway company within its claim window (often 3–12 months)",
@@ -1252,7 +1252,7 @@
         "text": "Depends on rent, income and household — often a significant share of rent. Apply as soon as you move in; retroactive limited",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Depends on rent, income and household — often a significant share of rent",
       "deadlines": "Apply as soon as you move in; retroactive limited",
@@ -1302,7 +1302,7 @@
         "text": "Up to ~€650/month for a single person without income (2025 scale). Apply any time; reviewed quarterly",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Up to ~€650/month for a single person without income (2025 scale)",
       "deadlines": "Apply any time; reviewed quarterly",
@@ -1350,7 +1350,7 @@
         "text": "GH¢392–GH¢630 every two months (September 2026 rates; average GH¢569). Household enrollment runs through community selection rounds",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "GH¢392–GH¢630 every two months (September 2026 rates; average GH¢569)",
       "deadlines": "Household enrollment runs through community selection rounds",
@@ -1400,7 +1400,7 @@
         "text": "Annual transfer scaled by family components — averaged ≈Rp 1.9 million/family/year, with a twofold increase announced. Enrollment via DTKS (social registry) verification rounds",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Annual transfer scaled by family components — averaged ≈Rp 1.9 million/family/year, with a twofold increase announced",
       "deadlines": "Enrollment via DTKS (social registry) verification rounds",
@@ -1446,7 +1446,7 @@
         "text": "Up to ≈NIS 2,000–4,375/month depending on family composition (2026 rates; equals the old-age pension with income supplement above retirement age). No deadline — claims are processed continuously",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Up to ≈NIS 2,000–4,375/month depending on family composition (2026 rates; equals the old-age pension with income supplement above retirement age)",
       "deadlines": "No deadline — claims are processed continuously",
@@ -1493,7 +1493,7 @@
         "text": "Base NIS 1,838/month for an individual (2026 rate); with income supplement up to NIS 4,375 (individual) – NIS 6,912 (couple); extra NIS 103 from age 80. No deadline — file at retirement age (men 67, women 65–67)",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Base NIS 1,838/month for an individual (2026 rate); with income supplement up to NIS 4,375 (individual) – NIS 6,912 (couple); extra NIS 103 from age 80",
       "deadlines": "No deadline — file at retirement age (men 67, women 65–67)",
@@ -1543,7 +1543,7 @@
         "text": "125 days of guaranteed wage employment per rural household per financial year, paid at the wage rate notified for your state (in force since 1 July 2026). Register for a Gramin Rozgar Guarantee Card at your Gram Panchayat at any time; work must be provided within 15 days of the application, or an unemployment allowance is payable",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "125 days of guaranteed wage employment per rural household per financial year, paid at the wage rate notified for your state (in force since 1 July 2026)",
       "deadlines": "Register for a Gramin Rozgar Guarantee Card at your Gram Panchayat at any time; work must be provided within 15 days of the application, or an unemployment allowance is payable",
@@ -1592,7 +1592,7 @@
         "text": "₹200/month (60–79) · ₹500/month (80+) central share, plus state top-ups. Applications accepted year-round",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "₹200/month (60–79) · ₹500/month (80+) central share, plus state top-ups",
       "deadlines": "Applications accepted year-round",
@@ -1642,7 +1642,7 @@
         "text": "₹5,00,000 (₹5 lakh) health cover per family per year. No deadline — Ayushman cards are issued continuously",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "₹5,00,000 (₹5 lakh) health cover per family per year",
       "deadlines": "No deadline — Ayushman cards are issued continuously",
@@ -1690,7 +1690,7 @@
         "text": "₹6,000 per year (₹2,000 × 3 installments). Three installments of ₹2,000 a year; the 23rd on 20 June 2026 and the 24th on 30 October 2026 according to the Press Information Bureau",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "₹6,000 per year (₹2,000 × 3 installments)",
       "deadlines": "Three installments of ₹2,000 a year; the 23rd on 20 June 2026 and the 24th on 30 October 2026 according to the Press Information Bureau",
@@ -1738,7 +1738,7 @@
         "text": "Full balance of the dormant account, claimable without expiry. No expiry — claims are possible even after transfer to DICJ",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Full balance of the dormant account, claimable without expiry",
       "deadlines": "No expiry — claims are possible even after transfer to DICJ",
@@ -1782,7 +1782,7 @@
         "text": "KSh 2,000 per month. Enrollment drives are announced by the department",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "KSh 2,000 per month",
       "deadlines": "Enrollment drives are announced by the department",
@@ -1833,7 +1833,7 @@
         "text": "Full unclaimed balance — KSh 137+ billion is held in the fund. No deadline — unclaimed assets never expire",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Full unclaimed balance — KSh 137+ billion is held in the fund",
       "deadlines": "No deadline — unclaimed assets never expire",
@@ -1877,7 +1877,7 @@
         "text": "≈₩330,000–350,000/month maximum for a single elderly person (indexed annually). Apply any time after the month you turn 65",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "≈₩330,000–350,000/month maximum for a single elderly person (indexed annually)",
       "deadlines": "Apply any time after the month you turn 65",
@@ -1926,7 +1926,7 @@
         "text": "From MAD 500 per family per month, scaling with children (can exceed MAD 1,000); minimum pledged to double to MAD 1,000. Registration through RSU enrolment campaigns",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "From MAD 500 per family per month, scaling with children (can exceed MAD 1,000); minimum pledged to double to MAD 1,000",
       "deadlines": "Registration through RSU enrolment campaigns",
@@ -1972,7 +1972,7 @@
         "text": "Full unclaimed balance — RM billions are held in the registry. No deadline — unclaimed moneys never expire",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Full unclaimed balance — RM billions are held in the registry",
       "deadlines": "No deadline — unclaimed moneys never expire",
@@ -2016,7 +2016,7 @@
         "text": "Up to ₦5,000,000 per depositor per bank (insured deposits); full unclaimed balances claimable. No deadline for insured deposits of failed banks",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Up to ₦5,000,000 per depositor per bank (insured deposits); full unclaimed balances claimable",
       "deadlines": "No deadline for insured deposits of failed banks",
@@ -2060,7 +2060,7 @@
         "text": "Health grant ₱750/month per household + education grants ₱300/₱500/₱700 per child (elementary/JHS/SHS); F1KD nutrition component raised to ₱750/month in 2026. Enrollment via household assessment rounds announced by DSWD",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Health grant ₱750/month per household + education grants ₱300/₱500/₱700 per child (elementary/JHS/SHS); F1KD nutrition component raised to ₱750/month in 2026",
       "deadlines": "Enrollment via household assessment rounds announced by DSWD",
@@ -2106,7 +2106,7 @@
         "text": "Full dormant balance, claimable by the owner or legal heirs. No expiry for lawful claims",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Full dormant balance, claimable by the owner or legal heirs",
       "deadlines": "No expiry for lawful claims",
@@ -2150,7 +2150,7 @@
         "text": "PKR 14,500 per quarter (2026 rate) to eligible women. Enrollment follows NSER survey rounds; payments are quarterly",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "PKR 14,500 per quarter (2026 rate) to eligible women",
       "deadlines": "Enrollment follows NSER survey rounds; payments are quarterly",
@@ -2195,7 +2195,7 @@
         "text": "Pension based on contribution history and final salary. Apply at retirement age or when leaving insured employment",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Pension based on contribution history and final salary",
       "deadlines": "Apply at retirement age or when leaving insured employment",
@@ -2242,7 +2242,7 @@
         "text": "Varies by household size and income (SR 3 billion distributed to 9.8M+ beneficiaries in January 2026 alone). Registration stays open; payments are monthly",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Varies by household size and income (SR 3 billion distributed to 9.8M+ beneficiaries in January 2026 alone)",
       "deadlines": "Registration stays open; payments are monthly",
@@ -2287,7 +2287,7 @@
         "text": "S$700–S$2,250 in cash over the payout schedule, by income and property band. Disbursed automatically in yearly tranches for eligible citizens",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "S$700–S$2,250 in cash over the payout schedule, by income and property band",
       "deadlines": "Disbursed automatically in yearly tranches for eligible citizens",
@@ -2332,7 +2332,7 @@
         "text": "S$500 per household (June 2026 tranche) plus S$300 (January 2026 tranche). Each tranche has its own claim window (e.g. June 2026 tranche: 11 Jun 2026 – 31 Dec 2027)",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "S$500 per household (June 2026 tranche) plus S$300 (January 2026 tranche)",
       "deadlines": "Each tranche has its own claim window (e.g. June 2026 tranche: 11 Jun 2026 – 31 Dec 2027)",
@@ -2376,7 +2376,7 @@
         "text": "Up to S$850 in cash per year (plus MediSave top-ups), based on income and property value. Sign-up windows are announced each year; past sign-ups are auto-renewed",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Up to S$850 in cash per year (plus MediSave top-ups), based on income and property value",
       "deadlines": "Sign-up windows are announced each year; past sign-ups are auto-renewed",
@@ -2421,7 +2421,7 @@
         "text": "Benefits worth 1,300+ THB per month per person (cash + subsidies combined). Registration rounds open periodically — announced by M-Society",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Benefits worth 1,300+ THB per month per person (cash + subsidies combined)",
       "deadlines": "Registration rounds open periodically — announced by M-Society",
@@ -2467,7 +2467,7 @@
         "text": "7,257 TL/month (July–December 2026 period). No deadline — apply any time after turning 65",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "7,257 TL/month (July–December 2026 period)",
       "deadlines": "No deadline — apply any time after turning 65",
@@ -2516,7 +2516,7 @@
         "text": "5,793 TL/month (40–69% disability) · 8,690 TL/month (70%+ disability) — July–December 2026 period. No deadline — apply after obtaining the health board report",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "5,793 TL/month (40–69% disability) · 8,690 TL/month (70%+ disability) — July–December 2026 period",
       "deadlines": "No deadline — apply after obtaining the health board report",
@@ -2564,7 +2564,7 @@
         "text": "Any amount owed to you — UK lost pensions alone are worth billions. No deadline",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Any amount owed to you — UK lost pensions alone are worth billions",
       "deadlines": "No deadline",
@@ -2607,7 +2607,7 @@
         "text": "Standard minimum guarantee £238.00/week single, £363.25/week couple (2026/27). 2025/26: £227.10 single, £346.60 couple. 2027/28 proposed: £247.30 single, £377.40 couple - not in force. Apply when you reach State Pension age; backdating limited",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Standard minimum guarantee £238.00/week single, £363.25/week couple (2026/27). 2025/26: £227.10 single, £346.60 couple. 2027/28 proposed: £247.30 single, £377.40 couple - not in force.",
       "deadlines": "Apply when you reach State Pension age; backdating limited",
@@ -2658,7 +2658,7 @@
         "text": "Depends on income vs. benchmark plan price — can cover most of the premium. Open enrollment (Nov 1 – Jan 15); special periods after life events",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Depends on income vs. benchmark plan price — can cover most of the premium",
       "deadlines": "Open enrollment (Nov 1 – Jan 15); special periods after life events",
@@ -2709,7 +2709,7 @@
         "text": "Free or low-cost premiums and copays by state. Apply any time",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Free or low-cost premiums and copays by state",
       "deadlines": "Apply any time",
@@ -2757,7 +2757,7 @@
         "text": "Up to $7,830 with 3 or more qualifying children, $6,960 with 2, $4,213 with 1 or $632 with none (tax year 2024). Claim with your federal return; up to 3 prior years via amended return",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Up to $7,830 with 3 or more qualifying children, $6,960 with 2, $4,213 with 1 or $632 with none (tax year 2024)",
       "deadlines": "Claim with your federal return; up to 3 prior years via amended return",
@@ -2809,7 +2809,7 @@
         "text": "Varies by damage — serious needs and lodging can be covered. Apply within 60 days of the disaster declaration (extensions possible)",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Varies by damage — serious needs and lodging can be covered",
       "deadlines": "Apply within 60 days of the disaster declaration (extensions possible)",
@@ -2859,7 +2859,7 @@
         "text": "Varies by case — from tens to thousands of dollars. Each program has its own claim window; payments auto-send in some cases",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Varies by case — from tens to thousands of dollars",
       "deadlines": "Each program has its own claim window; payments auto-send in some cases",
@@ -2901,7 +2901,7 @@
         "text": "Pays the rent above ~30% of your income. Waitlists open intermittently — apply when your local PHA list opens",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Pays the rent above ~30% of your income",
       "deadlines": "Waitlists open intermittently — apply when your local PHA list opens",
@@ -2948,7 +2948,7 @@
         "text": "One-time or seasonal payments to your utility — varies by state. Windows vary by state; crisis assistance available year-round in most states",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "One-time or seasonal payments to your utility — varies by state",
       "deadlines": "Windows vary by state; crisis assistance available year-round in most states",
@@ -2998,7 +2998,7 @@
         "text": "Free or near-free coverage (small copays in some states). Apply any time — no enrollment window",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Free or near-free coverage (small copays in some states)",
       "deadlines": "Apply any time — no enrollment window",
@@ -3049,7 +3049,7 @@
         "text": "Varies by case and your transaction volume. Case-specific; distribution plans are published per fund",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Varies by case and your transaction volume",
       "deadlines": "Case-specific; distribution plans are published per fund",
@@ -3091,7 +3091,7 @@
         "text": "Monthly benefit on EBT card — depends on household size and income. Apply any time; emergency benefits can be expedited within 7 days",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Monthly benefit on EBT card — depends on household size and income",
       "deadlines": "Apply any time; emergency benefits can be expedited within 7 days",
@@ -3144,7 +3144,7 @@
         "text": "Average ~$1,976/month (2025); depends on lifetime earnings and claiming age. Apply up to 4 months before you want payments to start",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Average ~$1,976/month (2025); depends on lifetime earnings and claiming age",
       "deadlines": "Apply up to 4 months before you want payments to start",
@@ -3195,7 +3195,7 @@
         "text": "Federal monthly maximum for an individual by benefit month: $994 in 2026 and $1,029 in 2027. Income can reduce the payment. State supplements are separate. Apply as soon as eligible — payments start after approval",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Federal monthly maximum for an individual by benefit month: $994 in 2026 and $1,029 in 2027. Income can reduce the payment. State supplements are separate.",
       "deadlines": "Apply as soon as eligible — payments start after approval",
@@ -3247,7 +3247,7 @@
         "text": "Monthly cash grant — varies by state and family size. Apply through your state human services agency",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Monthly cash grant — varies by state and family size",
       "deadlines": "Apply through your state human services agency",
@@ -3295,7 +3295,7 @@
         "text": "Any amount owed to you — median successful claim is in the hundreds of dollars. No deadline in most states — money is held until claimed",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Any amount owed to you — median successful claim is in the hundreds of dollars",
       "deadlines": "No deadline in most states — money is held until claimed",
@@ -3339,7 +3339,7 @@
         "text": "Monthly food package, infant formula and nutrition counseling. Apply during pregnancy or before the child turns 5",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "Monthly food package, infant formula and nutrition counseling",
       "deadlines": "Apply during pregnancy or before the child turns 5",
@@ -3388,7 +3388,7 @@
         "text": "≈R560–R580 per child per month (indexed each April). No deadline — apply as soon as you care for an eligible child",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "≈R560–R580 per child per month (indexed each April)",
       "deadlines": "No deadline — apply as soon as you care for an eligible child",
@@ -3436,7 +3436,7 @@
         "text": "≈R2,315–R2,400 per month (indexed each April; higher for 75+). No deadline — apply from age 60",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "≈R2,315–R2,400 per month (indexed each April; higher for 75+)",
       "deadlines": "No deadline — apply from age 60",
@@ -3487,7 +3487,7 @@
         "text": "≈R370–R400 per month (indexed annually). Rolling monthly applications and re-confirmation",
         "verbatim": false,
         "basis": "verified-data-record",
-        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), cross-checked by a person against the official source on checkedAt. It is not a verbatim excerpt of the source page."
+        "note": "The verified fact statement of the CivicClaim record (its amount and deadline fields), with the date of the recorded source check in checkedAt. It is not a verbatim excerpt of the source page."
       },
       "amount": "≈R370–R400 per month (indexed annually)",
       "deadlines": "Rolling monthly applications and re-confirmation",

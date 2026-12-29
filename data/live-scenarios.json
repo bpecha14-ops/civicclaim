@@ -412,7 +412,7 @@
       ],
       "requireUrl": false,
       "factField": "amount",
-      "recordFact": "Up to C$1,138.90/month for a single, widowed or divorced recipient (income under C$23,112), or a partner receiving neither OAS nor Allowance (combined income under C$55,392); C$685.56/month for each recipient whose partner receives the full Old Age Security pension (combined income under C$30,528) or the Allowance (under C$42,768 combined). Oct–Dec 2026 (Q4 2026) only. Check the official table for later quarters (amounts published 2026-12-21)"
+      "recordFact": "Oct–Dec 2026 (Q4 2026): up to C$1,138.90/month if single, widowed or divorced (annual income under C$23,112) or if your partner gets neither OAS nor the Allowance (combined under C$55,392). Up to C$685.56/month if your partner gets full OAS (combined under C$30,528) or the Allowance (combined under C$42,768). Jan–Mar 2027 (Q1 2027): up to C$1,143.46/month if single, widowed or divorced (annual income under C$23,208) or if your partner gets neither OAS nor the Allowance (combined under C$55,632). Up to C$688.30/month if your partner gets full OAS (combined under C$30,672) or the Allowance (combined under C$42,960)."
     },
     {
       "id": "s18",

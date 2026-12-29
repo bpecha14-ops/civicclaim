@@ -64,7 +64,7 @@ export default function ImpactPage() {
             </div>
             <div>
               <dt className="text-xs uppercase tracking-wide text-zinc-500">
-                Human-verified records
+                Records marked as verified
               </dt>
               <dd className="tabular mt-1 font-mono text-2xl font-semibold text-cf-gold">
                 {verifiedCount}

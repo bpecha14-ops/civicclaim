@@ -197,7 +197,7 @@ export default function SourceHealthPage() {
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
               These official links answered 404, 410, another 4xx or 5xx at the
               time of the check. One automated request is not a verdict: each
-              record is checked by hand against the agency&apos;s current page
+              record needs to be checked against the agency&apos;s current page
               before it is edited or withdrawn.
             </p>
             {needsReview.length === 0 ? (
@@ -483,7 +483,7 @@ function Methodology({
           </p>
           <p>
             <span className="font-medium text-zinc-200">Record age.</span> Program
-            records carry the date they were last verified by a person. A record
+            records show the date of the last recorded source review. A record
             verified more than {STALE_AFTER_DAYS} days before the snapshot is
             flagged as stale. World Library and open-data entries have no
             per-entry verification date and show &quot;no recorded check date&quot;.

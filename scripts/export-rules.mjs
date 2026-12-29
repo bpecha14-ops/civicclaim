@@ -44,7 +44,7 @@ export function canRunTypeScript() {
 
 const QUOTE_NOTE =
   "The verified fact statement of the CivicClaim record (its amount and deadline fields), " +
-  "cross-checked by a person against the official source on checkedAt. It is not a verbatim " +
+  "with the date of the recorded source check in checkedAt. It is not a verbatim " +
   "excerpt of the source page.";
 
 export const SCHEMA = {

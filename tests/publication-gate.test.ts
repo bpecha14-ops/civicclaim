@@ -54,11 +54,29 @@ describe("Publication controls",()=>{
       vi.setSystemTime(new Date(at));
       const amounts=new Map(buildWidgetData().programs.map(p=>[p.id,p.amount]));
       expect(amounts.get("us-ssi")).toContain("$994 in 2026 and $1,029 in 2027");
-      for (const id of ["ca-oas","ca-gis"]) expect(amounts.get(id)).toContain("Q4 2026");
+      for (const id of ["ca-oas","ca-gis"]) {
+        expect(amounts.get(id)).toContain("Q4 2026");
+        expect(amounts.get(id)).toContain("Q1 2027");
+      }
       expect(amounts.get("ca-dtc")).toContain("reduction up to C$1,448");
       expect(amounts.get("uk-pension-credit")).toContain("£238.00");
     }
    }finally{vi.useRealTimers()}
+ });
+ it("pairs each Canadian maximum with its own quarter and income thresholds in the widget and export",()=>{
+   const pack=JSON.parse(readFileSync("public/data/civicclaim-rules.v1.json","utf8"));
+   const widget=buildWidgetData().programs;
+   for (const [id,oldRates,newRates] of [
+     ["ca-oas",["762.50"],["765.55"]],
+     ["ca-gis",["1,138.90","23,112","55,392","685.56","30,528","42,768"],["1,143.46","23,208","55,632","688.30","30,672","42,960"]]
+   ] as const) {
+     const amount=widget.find(p=>p.id===id)!.amount!;
+     const [oldPeriod,newPeriod]=amount.split("Jan–Mar 2027 (Q1 2027)");
+     expect(oldPeriod).toContain("Oct–Dec 2026 (Q4 2026)");
+     for(const value of oldRates) expect(oldPeriod).toContain("C$"+value);
+     for(const value of newRates) expect(newPeriod).toContain("C$"+value);
+     expect(JSON.stringify(pack)).toContain(amount);
+   }
  });
  it("includes middle tier and exact notice boundaries",()=>{
    expect([1500,1501,3500,3501].map(km=>flightTier(km,false))).toEqual([250,400,400,600]);
