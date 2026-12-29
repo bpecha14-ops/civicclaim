@@ -281,11 +281,14 @@ try {
     const toggle = page.locator("#how .cuebar .round");
     const playLabel = await toggle.getAttribute("aria-label");
     await toggle.click();
-    await page.waitForFunction(() => {
+    // Chapter four is only 190ms from the loop. Do not read the last
+    // still as "playing" or sample readyState between separate frames.
+    const playing = await page.waitForFunction(() => {
       const video = document.querySelector('[data-testid="film-video"]');
-      return video && !video.paused && !video.seeking && video.readyState >= 2 && video.currentTime > 0;
-    }, null, { timeout: 5000 }).catch(() => {});
-    const playing = await videoState(page);
+      if (!video || video.paused || video.seeking || video.readyState < 2 ||
+          video.currentTime <= 0 || video.currentTime >= 11.81) return false;
+      return { paused: video.paused, time:video.currentTime, ready:video.readyState };
+    }, null, { timeout: 5000 }).then(h=>h.jsonValue()).catch(() => videoState(page));
     record(`${label}: Play resumes the film`, playLabel === "Play film" && !playing.paused && playing.ready >= 2, `${playing.time.toFixed(2)} s, readyState ${playing.ready}`);
     const t0 = playing.time;
     await page.waitForTimeout(700);
