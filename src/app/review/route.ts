@@ -10,7 +10,7 @@ import type { NextRequest } from "next/server";
  * deployment (`/check-advice`) instead of the production domain, so a
  * preview serves its own advice page. It has no form that submits, no
  * storage, no analytics and no automatic request of any kind; a visitor
- * shares the prepared reply only by copying it. It is not indexed.
+ * saves the local notes only by copying it. It is not indexed.
  */
 
 export const dynamic = "force-static";

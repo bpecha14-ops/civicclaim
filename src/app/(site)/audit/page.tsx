@@ -400,8 +400,7 @@ export default function AuditPage() {
           The independent review worksheet asks for the official Pension Credit
           and Bank of Canada figures first, then for a comparison with the
           fictional examples on the advice page. It runs on this site, keeps
-          your entries in the page and sends nothing: you share your reply only
-          by copying it yourself.
+          your entries in this tab and sends nothing. Copying local notes is optional.
         </p>
         <Link
           href="/review"

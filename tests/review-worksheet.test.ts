@@ -21,7 +21,7 @@ const html = bytes.toString("utf8");
 
 describe("the review worksheet is the verified file", () => {
   it("byte-for-byte as verified", () => {
-    expect(createHash("sha256").update(bytes).digest("hex")).toBe("fdd43c54e21dd5542f5bcd23e20ba1e289f6fc75f7aba7bede831daf737aad1d");
+    expect(createHash("sha256").update(bytes).digest("hex")).toBe("4c7e4055597c38d8632444c42535af7defa00f68df57004d6fe32ff47d2f3a8c");
   });
 
   it("self-contained: inline style and script only, no external asset", () => {
@@ -45,12 +45,12 @@ describe("the review worksheet is the verified file", () => {
     expect(html).not.toMatch(/eval\(|new Function\(/);
   });
 
-  it("keeps the manual steps: lock, prepare, start over, copy, consent", () => {
-    for (const id of ["old", "current", "below", "at", "unknown", "lock", "observe", "ratings", "issue", "consent", "make", "again", "send", "summary", "copy", "copyResult", "fields"]) {
+  it("keeps the manual steps: lock, prepare, start over, copy without collecting responses", () => {
+    for (const id of ["old", "current", "below", "at", "lock", "observe", "make", "again", "send", "summary", "copy", "copyResult", "fields"]) {
       expect(html.includes(`id="${id}"`), id).toBe(true);
     }
-    expect(html).toContain("No permission granted");
-    expect(html).toContain("Yes, counts only, no name or quotation");
+    expect(html).not.toMatch(/invitation|permission granted|ratings|reply to|consent|aggregate/i);
+    expect(html).toContain("Unknown · keep both branches");
     expect(html).toContain("This brief check is not a certification.");
     expect(html).toContain("Please do not include personal details or names.");
   });
